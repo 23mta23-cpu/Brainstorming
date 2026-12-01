@@ -28,7 +28,7 @@
 - **Cliffhanger (G):** Deniz ruft flüsternd an, eine fremde Stimme sagt „Leg auf", die Verbindung bricht ab.
 - **Abstimmung:** A Deniz' Handy orten · B Elias' Server-Spur folgen.
 - **Wirkung:**
-  - A → Yasmin und Elias fahren zusammen los.
+  - A → Yasmin fährt los, Elias folgt im eigenen Wagen (nie zu zweit im Auto).
   - B → Elias geht zuerst allein, Yasmin folgt.
 - **Fixpunkt:** Tiefgarage Ostend, 22:40 Uhr (F3).
 
@@ -99,7 +99,7 @@
 - **Fixpunkt:** „Sie haben bis Tag 7." (F9)
 
 ### F9 · Archiv · Tag 4
-- **Ereignis:** Yasmin und Elias schleichen nachts ins Klinikarchiv und finden die Akte Haddad 2007.
+- **Ereignis:** Yasmin, Elias und Deniz schleichen nachts ins Klinikarchiv. Deniz öffnet das Zugangssystem, sie finden die Akte Haddad 2007. Zu dritt, nie Yasmin und Elias allein.
 - **Entscheidung:** Sie nehmen die Akte mit. Das ist ein Regelbruch mit Folgen.
 - **Wendung:** Die entscheidende Seite ist herausgerissen, auf dem Deckblatt steht nur Selmas Unterschrift.
 - **Cliffhanger (E):** Elias' Handy: „Lass die Finger davon, kleiner Bruder."
@@ -143,10 +143,10 @@
 - **Fixpunkt:** Konfrontation auf dem Dach (F13).
 
 ### F13 · Zwei Familien · Tag 6
-- **Ereignis:** Auf dem Dach kommt alles auf den Tisch: ihre Mutter hat unterschrieben, sein Bruder ist NULL.
+- **Ereignis:** Auf der offenen Dachterrasse des Lofts (einsehbar, Stadtlichter) kommt alles auf den Tisch: ihre Mutter hat unterschrieben, sein Bruder ist NULL.
 - **Entscheidung:** Yasmin: „Geh. Bitte."
 - **Wendung:** Beide Familien haben einander verletzt. Die Romanze bricht.
-- **Cliffhanger (G):** Die Polizei steht vor der Tür: Haftbefehl gegen Deniz, neue Beweise auf dem gestohlenen Laptop.
+- **Cliffhanger (G):** Die Polizei steht vor der Tür: Haftbefehl gegen Deniz. Der gestohlene Laptop wurde anonym bei der Polizei abgegeben, mit zusätzlichen Dateien.
 - **Abstimmung:** A Yasmin bittet Elias trotz allem um Hilfe · B Yasmin kämpft allein.
 - **Wirkung:**
   - A → Elias arbeitet offen an Deniz' Fall.
@@ -218,9 +218,9 @@
 - **Fixpunkt:** Malik stellt sich (F20).
 
 ### F20 · Tag 8 · Finale
-- **Ereignis:** Malik stellt sich, Fernweg ist gerettet, und die Familie fängt neu an.
+- **Ereignis:** Malik stellt sich. Der Verkauf an Behr ist nichtig, weil er durch Betrug herbeigeführt wurde. Fernweg ist gerettet, die Familie fängt neu an.
 - **Entscheidung:** Selma gibt ihre Approbation zurück und arbeitet in einer kostenlosen Sprechstunde. Yasmin startet neu mit ehrlichen Zahlen.
-- **Wendung:** Elias auf dem Dach: „Darf ich dich richtig kennenlernen? Ohne Akten." Yasmin: „Frag mich in einer Woche nochmal."
+- **Wendung:** Elias auf der offenen Dachterrasse, Kollegen in Sichtweite: „Darf ich dich richtig kennenlernen? Ohne Akten." Yasmin: „Frag mich in einer Woche nochmal."
 - **Cliffhanger (E):** Yasmins Handy: „NULL: Danke. Aber ich war nicht der Einzige." Malik sitzt in Haft. Wer schreibt?
 - **Abstimmung (für Staffel 2):** A Jemand aus Behrs Fonds · B Jemand aus Yasmins Umfeld.
 
@@ -234,9 +234,10 @@
 | Cliffhanger-Typen nacheinander | E G E G B E G D E G A E G E B E A G D E: nie zweimal derselbe Typ |
 | Jede Saat hat eine Ernte | 12 von 12 (Tabelle in `bibel.md`) |
 | Rollen und Orte | 6 Sprechrollen, 6 Orte, 3 Gäste |
+| Abgeschiedenheit | Yasmin und Elias nie allein in geschlossenen Räumen (F2 abends mit Mitarbeitern, F2-A zwei Autos, F9 zu dritt, Dach immer offen und einsehbar) |
 | Halal F1–F3 | bestanden: kein Alkohol (Behrs Büro mit Wasserkaraffe), kein Körperkontakt zwischen Nicht-Verheirateten (Elias reicht Selma die Dose, ohne ihre Hand zu berühren; Yasmin fasst nur ihren Bruder an), Verfolgung ohne Waffen, Kleidung nach Sperrtexten |
 | Erster Satz orientiert Neueinsteiger | F1–F3 ja. Ab F4 beim Schreiben prüfen |
-| Länge und Wortbudget (geplant, vor Vertonung) | F1 71 s / 98 Wörter · F2 68–69 s / 122–124 · F3 67 s / 102–106 (Budget 130–170, alle über 60 s) |
+| Länge und Wortbudget (geplant, vor Vertonung) | F1 75 s / 106 Wörter · F2 68–69 s / 122–124 · F3 67 s / 102–106 (Budget 130–170, alle über 60 s) |
 
 **Einschätzung (ehrlich, nicht geschönt):**
 - **Struktur und Spannungsbogen:** 8/10. Klare Staffelfrage, Enthüllungsleiter mit Umdeutung in F19, Liebe gegen Loyalität.

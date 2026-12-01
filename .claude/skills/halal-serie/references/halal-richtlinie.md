@@ -33,6 +33,7 @@ Lüge, Betrug, Neid, Intrige und Hochmut beim Gegenspieler sind der Motor der Sp
 ## 3. Gefühle und Beziehungen (moderne Welt)
 
 - Romantik ist Nebenstrang, nie Hauptmotor. Kein Körperkontakt zwischen Nicht-Verheirateten.
+- Keine Abgeschiedenheit: Nicht-Verheiratete nie allein in geschlossenen Räumen (Archiv, leeres Büro bei Nacht, Auto). Offene, einsehbare Orte sind erlaubt.
 - Ehepaare dürfen sich die Hand halten.
 - Spannung durch Zurückhaltung: ein Blick, ein Zögern, ein Gespräch im Beisein anderer.
 - Nicht erzählen: Verwandten-/Cousin-Ehe, arrangierte Ehe, Brautwerbung über die Familien.

@@ -29,7 +29,7 @@ Muster: `serien/null/folgen/01/script.json`.
 | Feld | Inhalt |
 |---|---|
 | `id` | fortlaufend; in `eroeffnung` `A1`, `B1` … |
-| `quelle` | `ki` (Videomodell) oder `code` (Insert aus Code: Bildschirme, Nachrichten, Karten, Ident). **Text im Bild nie `ki`** |
+| `quelle` | `ki` (Videomodell), `code` (Insert aus Code: Bildschirme, Nachrichten, Karten, Ident) oder `ki+code` (KI-Bild mit Code-UI darüber, z. B. Handy mit Video einer Figur). **Text im Bild nie `ki`** |
 | `ort`, `figuren` | IDs aus der Bibel; `stadt` = Establishing ohne Figuren, `null` = Karte oder Ident |
 | `kamera`, `visual` | englisch, für das Bild-/Videomodell (nur bei `ki`) |
 | `insert` | Inhalt des Code-Inserts, deutsch (nur bei `code`) |

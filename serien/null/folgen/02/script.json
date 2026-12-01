@@ -350,7 +350,7 @@
       "figuren": [
         "yasmin"
       ],
-      "kamera": "the loft is dark now; she snatches the phone",
+      "kamera": "late evening, the loft still lit, two employees working at distant desks in the background; she snatches the phone",
       "emotion": "Erleichterung, Panik",
       "zeile": {
         "figur": "yasmin",
@@ -408,7 +408,7 @@
         "yasmin",
         "elias"
       ],
-      "kamera": "she lowers the phone; behind her, at a distance, Elias is already standing with his coat in hand",
+      "kamera": "she lowers the phone; across the open office Elias is already standing with his coat in hand; two employees in the background look up",
       "emotion": "Entschluss",
       "zeile": null,
       "dauer_s": 1.6
@@ -426,7 +426,7 @@
     "frage": "Wie soll Yasmin Deniz finden?",
     "a": "Sein Handy orten – sofort hin",
     "b": "Elias' Spur folgen – zum Server",
-    "wirkung_a": "Yasmin und Elias fahren zusammen los.",
+    "wirkung_a": "Yasmin fährt los, Elias folgt im eigenen Wagen (zwei Autos, nie zu zweit im Auto).",
     "wirkung_b": "Elias geht zuerst allein, Yasmin folgt ihm.",
     "fixpunkt": "Tiefgarage Ostend, 22:40 (F3)."
   },

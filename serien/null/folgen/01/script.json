@@ -84,7 +84,22 @@
       "figuren": [
         "behr"
       ],
-      "kamera": "close-up, he ignores the question",
+      "kamera": "close-up, unbothered",
+      "emotion": "glatt",
+      "zeile": {
+        "figur": "behr",
+        "text": "Meine Bank überwacht Ihr Konto. Steht im Vertrag."
+      },
+      "dauer_s": 3.4
+    },
+    {
+      "id": 7,
+      "quelle": "ki",
+      "ort": "behr_buero",
+      "figuren": [
+        "behr"
+      ],
+      "kamera": "close-up, he leans closer to the phone",
       "emotion": "kalt",
       "zeile": {
         "figur": "behr",
@@ -93,7 +108,7 @@
       "dauer_s": 3.6
     },
     {
-      "id": 7,
+      "id": 8,
       "quelle": "ki",
       "ort": "loft",
       "figuren": [
@@ -108,7 +123,7 @@
       "dauer_s": 2.2
     },
     {
-      "id": 8,
+      "id": 9,
       "quelle": "ki",
       "ort": "behr_buero",
       "figuren": [
@@ -123,7 +138,7 @@
       "dauer_s": 3.0
     },
     {
-      "id": 9,
+      "id": 10,
       "quelle": "ki",
       "ort": "loft",
       "figuren": [
@@ -139,7 +154,7 @@
       "dauer_s": 3.8
     },
     {
-      "id": 10,
+      "id": 11,
       "quelle": "ki",
       "ort": "loft",
       "figuren": [
@@ -154,7 +169,7 @@
       "dauer_s": 2.2
     },
     {
-      "id": 11,
+      "id": 12,
       "quelle": "code",
       "ort": "loft",
       "figuren": [],
@@ -163,7 +178,7 @@
       "dauer_s": 2.0
     },
     {
-      "id": 12,
+      "id": 13,
       "quelle": "ki",
       "ort": "loft",
       "figuren": [
@@ -178,7 +193,7 @@
       "dauer_s": 1.6
     },
     {
-      "id": 13,
+      "id": 14,
       "quelle": "code",
       "ort": null,
       "figuren": [],
@@ -187,7 +202,7 @@
       "dauer_s": 2.0
     },
     {
-      "id": 14,
+      "id": 15,
       "quelle": "ki",
       "ort": "stadt",
       "figuren": [],
@@ -197,7 +212,7 @@
       "dauer_s": 2.0
     },
     {
-      "id": 15,
+      "id": 16,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -210,7 +225,7 @@
       "dauer_s": 2.0
     },
     {
-      "id": 16,
+      "id": 17,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [],
@@ -219,7 +234,7 @@
       "dauer_s": 2.0
     },
     {
-      "id": 17,
+      "id": 18,
       "quelle": "code",
       "ort": "wohnung",
       "figuren": [],
@@ -227,13 +242,13 @@
       "dauer_s": 1.5
     },
     {
-      "id": 18,
+      "id": 19,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
         "selma"
       ],
-      "kamera": "Selma in the doorway, coat over navy scrubs, keys in hand, just back from a night shift",
+      "kamera": "Selma in the doorway, coat over long-sleeved navy scrubs, keys in hand, just back from a night shift",
       "emotion": "müde, wachsam",
       "zeile": {
         "figur": "selma",
@@ -242,7 +257,7 @@
       "dauer_s": 2.8
     },
     {
-      "id": 19,
+      "id": 20,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -257,7 +272,7 @@
       "dauer_s": 2.8
     },
     {
-      "id": 20,
+      "id": 21,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -272,7 +287,7 @@
       "dauer_s": 3.6
     },
     {
-      "id": 21,
+      "id": 22,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -288,7 +303,7 @@
       "dauer_s": 3.6
     },
     {
-      "id": 22,
+      "id": 23,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -303,7 +318,7 @@
       "dauer_s": 2.6
     },
     {
-      "id": 23,
+      "id": 24,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -318,7 +333,7 @@
       "dauer_s": 2.2
     },
     {
-      "id": 24,
+      "id": 25,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -333,7 +348,7 @@
       "dauer_s": 3.2
     },
     {
-      "id": 25,
+      "id": 26,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -344,7 +359,7 @@
       "dauer_s": 1.2
     },
     {
-      "id": 26,
+      "id": 27,
       "quelle": "code",
       "ort": "wohnung",
       "figuren": [],
@@ -353,7 +368,7 @@
       "dauer_s": 2.0
     },
     {
-      "id": 27,
+      "id": 28,
       "quelle": "ki",
       "ort": "wohnung",
       "figuren": [
@@ -365,7 +380,7 @@
       "dauer_s": 1.6
     },
     {
-      "id": 28,
+      "id": 29,
       "quelle": "code",
       "ort": null,
       "figuren": [],
@@ -382,12 +397,12 @@
     "fixpunkt": "Behr schickt Elias Haddad (F2)."
   },
   "saaten": [
-    "Behr weiß es zu früh (Ernte F19)",
+    "Behr weiß es zu früh; seine Ausrede 'Meine Bank überwacht Ihr Konto' (Ernte F19: sein 'Jetzt.' um 03:11 Uhr)",
     "Selmas halb wahre Lüge (Ernte F12)"
   ],
   "pruefung": {
-    "woerter": 98,
-    "dauer_s": 71.3,
+    "woerter": 106,
+    "dauer_s": 74.7,
     "halal_drehbuch": "bestanden (Claude, 01.12.2026)",
     "gegengelesen_von": null
   }

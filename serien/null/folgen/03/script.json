@@ -24,7 +24,7 @@
           "yasmin",
           "elias"
         ],
-        "kamera": "they hurry down a concrete ramp under flickering lights, side by side at arm's length",
+        "kamera": "they hurry down the ramp of a public garage under flickering lights, at arm's length",
         "emotion": "gehetzt",
         "zeile": {
           "figur": "yasmin",
@@ -119,7 +119,7 @@
         "kurier",
         "elias"
       ],
-      "kamera": "chase between pillars; the figure jumps into a black limousine with a small golden emblem on the rear door (no letters); it screeches away; Elias stops short, breathing hard",
+      "kamera": "chase between pillars; the figure jumps into a black limousine with a small golden emblem on the rear door (no letters), no license plate; it screeches away; Elias stops short, breathing hard",
       "zeile": null,
       "sfx": "Reifen quietschen",
       "dauer_s": 3.0
@@ -247,11 +247,14 @@
     },
     {
       "id": 13,
-      "quelle": "code",
+      "quelle": "ki+code",
       "ort": "tiefgarage",
-      "figuren": [],
-      "insert": "Handy: Videovorschau – Deniz (Deepfake) in einem Hörsaal, Untertitel 'PRÜFUNGSANTWORTEN – 50 €'",
-      "dauer_s": 2.2
+      "figuren": [
+        "deniz"
+      ],
+      "insert": "Code-UI darüber: Handy-Rahmen mit Videovorschau, Untertitel 'PRÜFUNGSANTWORTEN – 50 €'",
+      "dauer_s": 2.2,
+      "kamera": "still image: Deniz's double in a lecture hall, handing out sheets of paper, faintly uncanny lighting"
     },
     {
       "id": 14,
@@ -413,7 +416,7 @@
       "quelle": "ki",
       "ort": "tiefgarage",
       "figuren": [],
-      "kamera": "wide from behind the three of them: beyond the garage exit, the black limousine with the golden emblem glides slowly past on the street",
+      "kamera": "wide from behind the three of them: beyond the garage exit, the black limousine with the golden emblem and no license plate glides slowly past on the street",
       "zeile": null,
       "dauer_s": 1.8
     },

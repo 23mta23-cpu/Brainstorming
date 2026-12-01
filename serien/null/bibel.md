@@ -45,7 +45,7 @@ Die Entscheidung stützt sich auf Recherche vom 01.12.2026; Quellen im Chatberic
 |---|---|---|---|---|---|
 | yasmin | **Yasmin Kaya** (29), Gründerin und Chefin von Fernweg (Logistik-Startup) | Firma retten / Kontrolle abgeben, vertrauen lernen | hat im Pitch an Behr eine Wachstumszahl geschönt (Seite 12) | Kontrollzwang, lässt niemanden rein | camel wool coat over cream turtleneck, wide black trousers, white sneakers, navy hijab |
 | deniz | **Deniz Kaya** (22), ihr Bruder, Informatikstudent | raus aus Yasmins Schatten / um Hilfe bitten lernen | wird mit einem Deepfake erpresst und hat deshalb das Skript laufen lassen | Stolz | oversized grey hoodie, dark cargo trousers, black sneakers |
-| selma | **Dr. Selma Kaya** (54), Oberärztin Kardiologie, verwitwet | ihre Kinder schützen / die Wahrheit aussprechen | 2007 unterschrieb sie einen geschönten Todesbericht; seitdem zahlt sie anonym an die Witwe | schweigt zu lange | long dark-green coat over cream blouse, wide trousers, black hijab; at work: navy scrubs under the coat |
+| selma | **Dr. Selma Kaya** (54), Oberärztin Kardiologie, verwitwet | ihre Kinder schützen / die Wahrheit aussprechen | 2007 unterschrieb sie einen geschönten Todesbericht; seitdem zahlt sie anonym an die Witwe | schweigt zu lange | long dark-green coat over cream blouse, wide trousers, black hijab; at work: long-sleeved navy scrub top and trousers under the coat |
 | elias | **Elias Haddad** (31), IT-Forensiker, von Behr geschickt | das Geld finden, sauber arbeiten / der eigenen Familie ins Gesicht sehen | ab F10: weiß, dass NULL sein Bruder ist | Loyalität zum Bruder | charcoal wool coat, black knit sweater, dark trousers, thin metal glasses |
 | malik | **Malik Haddad** (34), „NULL", früher Sicherheitsingenieur einer Bank | dass die Schuldigen öffentlich gestehen / Frieden finden | bekommt Akte und Zugang von einem anonymen „Freund" (Behr) | Hass | black hooded parka, dark jeans, short beard, tired eyes |
 | behr | **Dr. Konstantin Behr** (58), Investor (Behr Capital), 2007 Oberarzt im Mainklinikum | seine Vergangenheit begraben, Fernweg billig übernehmen | gab 2007 die tödliche Anordnung, diktierte den Bericht, steuert Maliks Rache | Hochmut | navy three-piece suit, white shirt, no tie, silver hair, silver watch |
@@ -61,7 +61,7 @@ Die Entscheidung stützt sich auf Recherche vom 01.12.2026; Quellen im Chatberic
 
 | ID | Ort | Halal-Risiko und Vorgabe im Prompt |
 |---|---|---|
-| loft | Fernweg-Loft (Großraumbüro mit Glaswand, Dachterrasse) | keine Flaschen und kein Bierkühlschrank; Tee, Kaffee, Wasser. Yasmin und Elias nie allein in geschlossenen Räumen: offenes Loft, Glaswände, Terrasse |
+| loft | Fernweg-Loft (Großraumbüro mit Glaswand, offene Dachterrasse) | keine Flaschen und kein Bierkühlschrank; Tee, Kaffee, Wasser. Yasmin und Elias abends nur mit Mitarbeitern im Hintergrund; Dachterrasse im Prompt immer `open public roof terrace, city lights, visible from the office` |
 | wohnung | Wohnung Kaya (Küche, Deniz' Zimmer, Flur) | keine Poster mit Frauen, Alkohol oder Wetten; Selma trägt im Bild immer Kopftuch |
 | tiefgarage | Tiefgarage Ostend | Verfolgung ohne Waffen, ohne Schlägerei; keine Graffiti-Schrift (KI-Schrift) |
 | klinik | Mainklinikum (Flur, Archiv im Keller) | kein Blut, keine Nadeln in Großaufnahme, keine OP-Szenen |
@@ -94,6 +94,12 @@ Etablierende Stadtaufnahmen (Skyline, Brücke, Straße) zählen nicht als Figure
   - Deniz hat Fernwegs IT als Studentenjob gebaut; sein Laptop hat Zugriff. Er lässt um 03:12 Uhr das Skript laufen.
   - Gegen 04:00 Uhr kommt er zitternd zu seiner Mutter in die Klinik: „Frag nicht. Bitte."
   - Selma lügt später, um ihn zu schützen. Ihr Satz ist halb wahr.
+- **Warum Behr ausgerechnet Elias schickt:**
+  - Elias soll am Ende seinen eigenen Bruder als Täter überführen.
+  - Dann ist der Fall „gelöst" (Rache eines Hinterbliebenen), Behr bleibt unsichtbar.
+  - Dass ein Bruder den anderen überführt, macht Maliks Vorwürfe gegen Selma und Behr unglaubwürdig.
+  - Behrs Satz in F2 („nicht zufällig ausgewählt") ist wörtlich gemeint.
+- **Behrs Ausrede in F1:** „Meine Bank überwacht Ihr Konto. Steht im Vertrag." Das klingt plausibel. F19: Maliks Chat zeigt Behrs „Jetzt." um 03:11 Uhr, eine Minute **vor** der Freigabe.
 - **Maliks Forderung:** Selma gesteht am Tag 7 live beim Festakt. Sonst werden die 2,4 Mio. vernichtet und Deniz' Video geht online.
 - **Auflösung:**
   - Brigittes Kopie beweist Behrs Anordnung.
@@ -118,7 +124,7 @@ Etablierende Stadtaufnahmen (Skyline, Brücke, Straße) zählen nicht als Figure
 
 - **Regeln:**
   - Kein Körperkontakt.
-  - Nie allein in geschlossenen privaten Räumen.
+  - Nie allein in geschlossenen Räumen: nicht im Archiv, nicht nachts im leeren Büro, nicht zu zweit im Auto. Erlaubt sind offene, einsehbare Orte: Großraumbüro mit anderen, offene Dachterrasse, Tiefgarage, Klinikflur.
   - Spannung durch Blicke, Schutz und Loyalitätskonflikt (ihre Mutter, sein Bruder).
   - Kein Liebesdreieck, kein Flirt mit Dritten.
   - Modern und direkt, nie über die Familien arrangiert.
@@ -139,7 +145,7 @@ Etablierende Stadtaufnahmen (Skyline, Brücke, Straße) zählen nicht als Figure
 
 | Saat | Folge | Ernte |
 |---|---|---|
-| Behr weiß vom Diebstahl, bevor Yasmin es ihm sagt | F1 | F19 |
+| Behr weiß vom Diebstahl, bevor Yasmin es ihm sagt; Ausrede „Meine Bank überwacht Ihr Konto" | F1 | F19 (sein „Jetzt." um 03:11 Uhr) |
 | „Ich habe ihn nicht zufällig ausgewählt." (Behr über Elias) | F2 | F15 |
 | Selma erstarrt beim Namen Haddad | F2 | F6, F12 |
 | Schwarze Limousine mit goldenem Emblem, ohne Kennzeichen (Kurier) | F3, F8 | F19 |
