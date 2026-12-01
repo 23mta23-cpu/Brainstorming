@@ -1,2 +1,14 @@
 .claude-flow/
 .swarm/
+# Serienproduktion: öffentliches Repo, nur Texte committen (Bibel, Skripte, QA)
+serien/**/figuren/
+serien/**/orte/
+serien/**/audio/
+serien/**/frames/
+serien/**/clips/
+serien/**/karten/
+serien/**/subs/
+serien/**/final/
+*.mp4
+*.mp3
+*.wav

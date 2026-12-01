@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abstimmungskarte</title>
+<!--
+  Abstimmungskarte 9:16 (bang-motion-Vertrag: window.OPENER, ?clean=1 für Export, ?debug=1 zeigt Zeit).
+  ?modus=ergebnis&frage=…&a=…&b=…&pa=73&teil=4   → Ergebnis der letzten Abstimmung (Folgenanfang)
+  ?modus=frage&frage=…&a=…&b=…&teil=4             → Frage am Folgenende
+  &lang=de|tr|ar   &akzent=e8a33d (Hex ohne #)
+  Alle Texte kommen als textContent ins DOM (keine HTML-Einschleusung über Parameter).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg1:#0f2a2e; --bg2:#1d4a4f; --ink:#fdf8ef; --dim:#b9c9c6; --akzent:#e8a33d; --b:#7fb7c9; }
+  html,body { margin:0; height:100%; background:#081a1d; overflow:hidden; }
+  #stage { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0;
+           font-family:'Rubik',system-ui,sans-serif; color:var(--ink); overflow:hidden;
+           background:radial-gradient(120% 80% at 50% 30%, var(--bg2), var(--bg1)); }
+  .blob { position:absolute; width:900px; height:900px; border-radius:50%; filter:blur(120px); opacity:.55; }
+  #b1 { background:var(--akzent); left:-300px; top:-200px; }
+  #b2 { background:#2f7f86; right:-350px; bottom:-250px; }
+  #grain { position:absolute; inset:0; opacity:.10; mix-blend-mode:overlay;
+           background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  #world { position:absolute; inset:0; padding:0 90px; display:flex; flex-direction:column; justify-content:center; }
+  #titel { font-weight:800; font-size:112px; line-height:1.02; letter-spacing:-.02em; margin:0 0 70px; }
+  #titel .w { display:inline-block; margin-inline-end:.24em; }
+  .opt { position:relative; margin:0 0 46px; }
+  .lab { font-weight:700; font-size:50px; line-height:1.15; margin-bottom:20px; display:flex; gap:24px; align-items:baseline; }
+  .tag { flex:none; display:inline-grid; place-items:center; width:84px; height:84px; border-radius:24px;
+         font-weight:800; font-size:52px; background:var(--ink); color:var(--bg1); }
+  .bar { height:120px; border-radius:30px; background:rgba(253,248,239,.12); overflow:hidden; position:relative; }
+  .fill { position:absolute; inset:0 auto 0 0; width:0; border-radius:30px; background:var(--b); }
+  html[dir=rtl] .fill { inset:0 0 0 auto; }
+  .pct { position:absolute; inset-inline-end:34px; top:50%; transform:translateY(-50%); font-weight:800; font-size:76px; }
+  .card { border-radius:40px; padding:44px 48px; background:rgba(253,248,239,.10); border:3px solid rgba(253,248,239,.22); }
+  .card .lab { margin:0; font-size:54px; }
+  #cta { margin-top:40px; font-weight:700; font-size:54px; color:var(--akzent); text-align:center; }
+  #teil { position:absolute; bottom:150px; inset-inline:0; text-align:center; font-weight:700; font-size:44px;
+          letter-spacing:.18em; text-transform:uppercase; color:var(--dim); }
+  #dbg { position:fixed; left:8px; top:8px; font:14px monospace; color:#fff; background:#0008; padding:4px 8px; display:none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="blob" id="b1"></div><div class="blob" id="b2"></div><div id="grain"></div>
+  <div id="world">
+    <h1 id="titel"></h1>
+    <div id="optA" class="opt"></div>
+    <div id="optB" class="opt"></div>
+    <div id="cta"></div>
+  </div>
+  <div id="teil"></div>
+</div>
+<div id="dbg"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const q = new URLSearchParams(location.search);
+const W = 1080, H = 1920;
+const L = { de:{erg:'Ihr habt entschieden', cta:'Schreib A oder B in die Kommentare', teil:'Teil'},
+            tr:{erg:'Siz karar verdiniz',   cta:'Yorumlara A veya B yaz',             teil:'Bölüm'},
+            ar:{erg:'لقد قررتم',             cta:'اكتب A أو B في التعليقات',           teil:'الحلقة'} };
+const lang = L[q.get('lang')] ? q.get('lang') : 'de', T = L[lang];
+document.documentElement.lang = lang; if (lang === 'ar') document.documentElement.dir = 'rtl';
+if (/^[0-9a-f]{6}$/i.test(q.get('akzent') || '')) document.documentElement.style.setProperty('--akzent', '#' + q.get('akzent'));
+const modus = q.get('modus') === 'frage' ? 'frage' : 'ergebnis';
+const pa = Math.max(0, Math.min(100, parseInt(q.get('pa') || '50', 10) || 0)), pb = 100 - pa;
+const $ = s => document.querySelector(s), el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+
+// Titel: Ergebnis-Überschrift oder die Frage selbst, Wort für Wort
+const titel = modus === 'ergebnis' ? T.erg : (q.get('frage') || 'Was soll passieren?');
+titel.split(/\s+/).forEach(w => $('#titel').append(el('span', 'w', w)));
+function option(box, tag, text, pct) {
+  const lab = el('div', 'lab'); lab.append(el('span', 'tag', tag), el('span', '', text || tag));
+  if (modus === 'frage') { const c = el('div', 'card'); c.append(lab); box.append(c); return; }
+  const bar = el('div', 'bar'), fill = el('div', 'fill'), num = el('div', 'pct', '0 %');
+  bar.append(fill, num); box.append(lab, bar); box.dataset.pct = pct;
+}
+option($('#optA'), 'A', q.get('a'), pa); option($('#optB'), 'B', q.get('b'), pb);
+if (modus === 'frage') $('#cta').textContent = T.cta;
+if (q.get('teil')) $('#teil').textContent = T.teil + ' ' + q.get('teil');
+
+// Timeline: alles ist Funktion von tl.time() (deterministisch, scrub- und exportfähig)
+const tl = gsap.timeline({ paused: true });
+const DUR = modus === 'ergebnis' ? 4.2 : 4.6;
+tl.fromTo('#b1', { x: 0, y: 0 }, { x: 260, y: 180, duration: DUR, ease: 'none' }, 0)
+  .fromTo('#b2', { x: 0, y: 0 }, { x: -220, y: -160, duration: DUR, ease: 'none' }, 0)
+  .fromTo('#world', { scale: 1.06 }, { scale: 1, duration: DUR, ease: 'power1.out' }, 0)
+  .from('#titel .w', { yPercent: 120, opacity: 0, rotate: 4, duration: .5, stagger: .09, ease: 'back.out(1.7)' }, .1)
+  .from('#teil', { opacity: 0, y: 30, duration: .4 }, .2);
+const dir = lang === 'ar' ? 1 : -1;
+['#optA', '#optB'].forEach((s, i) => {
+  const box = $(s), at = .7 + i * .18;
+  tl.from(box, { xPercent: dir * 40 * (i ? -1 : 1), opacity: 0, duration: .55, ease: 'power3.out' }, at);
+  if (modus === 'ergebnis') {
+    const p = +box.dataset.pct, fill = box.querySelector('.fill'), num = box.querySelector('.pct'), o = { v: 0 };
+    tl.to(fill, { width: p + '%', duration: 1.1, ease: 'power2.out' }, at + .35)
+      .to(o, { v: p, duration: 1.1, ease: 'power2.out', onUpdate: () => num.textContent = Math.round(o.v) + ' %' }, at + .35);
+  }
+});
+if (modus === 'ergebnis') {
+  const win = pa >= pb ? '#optA' : '#optB';
+  const akzent = getComputedStyle(document.documentElement).getPropertyValue('--akzent').trim();
+  tl.to(win, { scale: 1.05, duration: .35, ease: 'back.out(3)' }, 2.4)
+    .to(win + ' .fill', { backgroundColor: akzent, duration: .3 }, 2.4)   // Tween statt Klasse: rückwärts scrubbar
+    .to(pa >= pb ? '#optB' : '#optA', { opacity: .45, duration: .35 }, 2.4);
+} else {
+  tl.from('#cta', { opacity: 0, y: 40, duration: .45, ease: 'power2.out' }, 1.4)
+    .to('#cta', { scale: 1.06, duration: .45, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 1.9);
+}
+tl.to({}, { duration: Math.max(0, DUR - tl.duration()) });
+
+function fit() { const s = Math.min(innerWidth / W, innerHeight / H);
+  $('#stage').style.transform = `translate(${(innerWidth - W * s) / 2}px,${(innerHeight - H * s) / 2}px) scale(${s})`; }
+addEventListener('resize', fit); fit();
+window.OPENER = { W, H, DURATION: DUR, tl, ready: false, seek(t) { tl.pause(t, false); } };
+if (q.has('debug')) { $('#dbg').style.display = 'block'; gsap.ticker.add(() => $('#dbg').textContent = tl.time().toFixed(2) + 's'); }
+document.fonts.ready.then(() => {
+  window.OPENER.ready = true;
+  if (q.has('clean')) return;
+  tl.eventCallback('onComplete', () => tl.play(0)); tl.play(0);
+});
+</script>
+</body>
+</html>
