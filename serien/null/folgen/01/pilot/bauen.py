@@ -205,9 +205,15 @@ def untertitel(m=None):
 def endmischung():
     fonts = os.path.join(SKILL, "assets", "fonts")
     o = lambda n: os.path.join(HIER, "out", n)
+    # Lautheit in zwei Durchgängen (ein Durchgang lag bei -15,2 statt -14 LUFS)
+    mess = subprocess.run(["ffmpeg", "-hide_banner", "-i", o("mix.wav"), "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
+                           "-f", "null", "-"], capture_output=True, text=True).stderr
+    j = json.loads(mess[mess.rindex("{"):mess.rindex("}") + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", o("video.mp4"), "-i", o("mix.wav"),
                     "-vf", f"subtitles={o('untertitel.ass')}:fontsdir={fonts}",
-                    "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-af", ln, "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ar", "44100", "-movflags", "+faststart", "-shortest", o("pilot_f1.mp4")], check=True)
     print("fertig: out/pilot_f1.mp4")
 
