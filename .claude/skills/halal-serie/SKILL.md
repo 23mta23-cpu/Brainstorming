@@ -57,6 +57,8 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | Lippensynchronität | Mundöffnung = RMS der Stimmzeile pro Bild (1 Bild Vorlauf), ein Manifest steuert Bild **und** Ton | eigener Code | im Piloten rechnerisch geprüft: Korrelation Mund/Ton 0,76–0,93, Versatz wie geplant |
 | Bilder per KI, kostenlos aus dieser Cloud (Test 01.12.2026) | Hugging-Face-Space FLUX.1-schnell (Apache-2.0) | Modell kommerziell ok | anonym gesperrt („ZeroGPU runs limit"); mit kostenlosem HF-Konto/Token gibt es ein kleines Tageskontingent (Menge nicht geprüft) |
 | – nicht nutzen | pollinations.ai (ohne Key) | Modell laut EXIF „sana", Lizenz ungeklärt | Wasserzeichen, ignorierte Kleidungsvorgaben (nackte Schultern) → ungeeignet |
+| Geräusche (besser als eigene numpy-Synthese) | earshot (github.com/Leonxlnx/earshot, MIT): 922 Designs aus Public-Domain-Aufnahmen, als Code gerendert, nur CPU | MIT, Ausgaben frei nutzbar | getestet 01.12.2026: Handy-Vibration, Serverraum, Warnton, tiefer Schlag. Installation in eigenem venv: `pip install "earshot @ git+https://github.com/Leonxlnx/earshot"`, dann `earshot make "<Beschreibung>" -o x.wav` |
+| Figuren-Stile aus Code (Referenz) | lemo-opuscar: `cel-anime-80s` (bester Code-Figurenstil, alles Canvas/WebGL), `scifi-toon`, `midcentury-toon`, `silent-film`, `spy-titles` (Silhouetten), `rubber-hose` | Code MIT, Doku CC BY-NC, eigene Filme kommerziell frei | **Nicht** kostenlos nachbaubar: `manga-panels`, `text-flash-cuts`, `comic-history` (Figuren per Codex-Bildgenerierung, nicht im Git) |
 | Untertitel | Wortzeiten per faster-whisper je Zeile, Schreibweise aus dem Drehbuch | – | `bauen.py untertitel`: korrigiert z. B. „ihr" → „Ihr" |
 
 **Nicht verwenden:**
