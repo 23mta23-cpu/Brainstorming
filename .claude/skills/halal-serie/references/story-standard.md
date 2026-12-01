@@ -48,6 +48,7 @@ Messlatte: Das Drehbuch muss sich lesen wie eine gute Streaming-Serie, nur in Fo
 
 1. **Staffelfrage in einem Satz.** Sie wird erst im Finale beantwortet und steht in `bibel.md`.
 2. **Kaltstart.** Jede Folge beginnt im Moment höchster Spannung. Erster Satz = Haken, erstes Bild = stärkstes Bild.
+   Der erste Satz orientiert auch Neueinsteiger (viele sehen zuerst Teil 7): wer will was, was steht auf dem Spiel. Kein Rückblick-Monolog.
 3. **Figuren mit Widerspruch.**
    - Jede Hauptfigur hat ein Ziel (will), ein Bedürfnis (braucht), ein Geheimnis und eine Schwäche.
    - Der Gegenspieler hält sich für den Guten und hat ein nachvollziehbares Motiv. Kein reines Böses.

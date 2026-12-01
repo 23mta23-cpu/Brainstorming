@@ -1,0 +1,394 @@
+{
+  "serie": "null",
+  "folge": 1,
+  "titel": "Minus",
+  "tag": 1,
+  "ergebnis_vorher": null,
+  "musik": "Dunkler Synth-Puls ab E1; Streicher-Ostinato ab E11; Bass-Schlag auf dem Ident (E13); Klavier-Motiv (Familie) bei E16; ab E26 Stille, nur ein Herzschlag.",
+  "eroeffnung": null,
+  "einstellungen": [
+    {
+      "id": 1,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "extreme close-up on her eyes, lit only by laptop glow, slow push-in",
+      "emotion": "Schock",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Das kann nicht sein."
+      },
+      "visual": "dark startup loft before dawn, city lights through a glass wall, a cup of tea beside the laptop",
+      "sfx": "Server-Lüfter, ferne S-Bahn",
+      "overlay": "TAG 1 · 05:58",
+      "dauer_s": 2.5
+    },
+    {
+      "id": 2,
+      "quelle": "code",
+      "ort": "loft",
+      "figuren": [],
+      "insert": "Banking-Dashboard: 'Fernweg GmbH · Kontostand −2.400.000,00 €' in Rot, Cursor blinkt",
+      "sfx": "Warnton",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 3,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "medium shot, she stands up abruptly, the office chair rolls back, her phone on the desk lights up with a call",
+      "emotion": "Alarm",
+      "zeile": null,
+      "dauer_s": 1.5
+    },
+    {
+      "id": 4,
+      "quelle": "ki",
+      "ort": "behr_buero",
+      "figuren": [
+        "behr"
+      ],
+      "kamera": "cross-cut: Behr standing at the glass wall of his top-floor office, speaking into his phone",
+      "emotion": "ruhig, beinahe amüsiert",
+      "zeile": {
+        "figur": "behr",
+        "text": "Guten Morgen, Frau Kaya. Ich habe es schon gehört."
+      },
+      "visual": "sunrise over the Frankfurt skyline, water carafe on the desk",
+      "dauer_s": 4.0
+    },
+    {
+      "id": 5,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, phone at her ear, her eyes narrow",
+      "emotion": "Misstrauen",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Woher? Ich weiß es seit zwei Minuten."
+      },
+      "dauer_s": 3.2
+    },
+    {
+      "id": 6,
+      "quelle": "ki",
+      "ort": "behr_buero",
+      "figuren": [
+        "behr"
+      ],
+      "kamera": "close-up, he ignores the question",
+      "emotion": "kalt",
+      "zeile": {
+        "figur": "behr",
+        "text": "Sie haben sieben Tage. Dann gehört Fernweg mir."
+      },
+      "dauer_s": 3.6
+    },
+    {
+      "id": 7,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, jaw set",
+      "emotion": "Trotz",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Ich finde das Geld."
+      },
+      "dauer_s": 2.2
+    },
+    {
+      "id": 8,
+      "quelle": "ki",
+      "ort": "behr_buero",
+      "figuren": [
+        "behr"
+      ],
+      "kamera": "close-up, a thin smile, he ends the call",
+      "emotion": "Drohung hinter Höflichkeit",
+      "zeile": {
+        "figur": "behr",
+        "text": "Das hoffe ich. Für Ihre Familie."
+      },
+      "dauer_s": 3.0
+    },
+    {
+      "id": 9,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "medium shot, she paces along the glass wall, phone at her ear",
+      "emotion": "Ungeduld",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Hier ist Deniz. Sprich nach dem Piep. Oder lass es.",
+        "vo": "Mailbox"
+      },
+      "dauer_s": 3.8
+    },
+    {
+      "id": 10,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up",
+      "emotion": "Sorge",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Deniz. Ruf mich an. Sofort."
+      },
+      "dauer_s": 2.2
+    },
+    {
+      "id": 11,
+      "quelle": "code",
+      "ort": "loft",
+      "figuren": [],
+      "insert": "Zugriffsprotokoll: Zeile 'Freigabe 03:12 · Gerät DENIZ-LAPTOP' wird gelb markiert",
+      "sfx": "Klick",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 12,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "extreme close-up, the colour drains from her face",
+      "emotion": "Fassungslosigkeit",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Deniz…?"
+      },
+      "dauer_s": 1.6
+    },
+    {
+      "id": 13,
+      "quelle": "code",
+      "ort": null,
+      "figuren": [],
+      "insert": "Serien-Ident 'NULL' (bang-motion, in jeder Folge gleich)",
+      "sfx": "Bass-Schlag",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 14,
+      "quelle": "ki",
+      "ort": "stadt",
+      "figuren": [],
+      "kamera": "aerial: a single car speeds across a Main bridge at dawn",
+      "visual": "Frankfurt skyline at sunrise, no readable signs",
+      "overlay": "06:20",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 15,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "she bursts into Deniz's room: empty unmade bed, gaming chair, laptop open with a dark screen",
+      "emotion": "atemlos",
+      "zeile": null,
+      "visual": "student room, plain walls, no posters",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 16,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [],
+      "kamera": "close-up on a framed photo on the desk: teenage Yasmin carrying her little brother piggyback, both laughing",
+      "zeile": null,
+      "dauer_s": 2.0
+    },
+    {
+      "id": 17,
+      "quelle": "code",
+      "ort": "wohnung",
+      "figuren": [],
+      "insert": "Laptop erwacht: Terminal-Fenster 'Übertragung abgeschlossen · 03:12'",
+      "dauer_s": 1.5
+    },
+    {
+      "id": 18,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "Selma in the doorway, coat over navy scrubs, keys in hand, just back from a night shift",
+      "emotion": "müde, wachsam",
+      "zeile": {
+        "figur": "selma",
+        "text": "Was machst du in seinem Zimmer?"
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 19,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up",
+      "emotion": "Angst um den Bruder",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Wo war Deniz heute Nacht, Mama?"
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 20,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "close-up, perfectly calm, too calm",
+      "emotion": "kontrolliert",
+      "zeile": {
+        "figur": "selma",
+        "text": "Bei mir. In der Klinik. Die ganze Nacht."
+      },
+      "dauer_s": 3.6
+    },
+    {
+      "id": 21,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "yasmin",
+        "selma"
+      ],
+      "kamera": "over-the-shoulder: Yasmin turns the open laptop toward her mother",
+      "emotion": "Beweis",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Sein Laptop war um 3:12 Uhr hier online."
+      },
+      "dauer_s": 3.6
+    },
+    {
+      "id": 22,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "she holds the gaze, then turns toward the hallway",
+      "emotion": "Mauer",
+      "zeile": {
+        "figur": "selma",
+        "text": "Dann irrt sich der Laptop."
+      },
+      "dauer_s": 2.6
+    },
+    {
+      "id": 23,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, her voice breaks slightly",
+      "emotion": "verletzt",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Mama. Sieh mich an."
+      },
+      "dauer_s": 2.2
+    },
+    {
+      "id": 24,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "from behind in the hallway, she does not turn around",
+      "emotion": "Flucht",
+      "zeile": {
+        "figur": "selma",
+        "text": "Ich hatte eine lange Nacht. Lass mich."
+      },
+      "dauer_s": 3.2
+    },
+    {
+      "id": 25,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "close-up on her hand in the coat pocket, a phone screen lights up through the fabric",
+      "zeile": null,
+      "dauer_s": 1.2
+    },
+    {
+      "id": 26,
+      "quelle": "code",
+      "ort": "wohnung",
+      "figuren": [],
+      "insert": "Sperrbildschirm: Nachricht von 'NULL': 'Du weißt, warum.'",
+      "sfx": "ein einzelner Herzschlag, dann Stille",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 27,
+      "quelle": "ki",
+      "ort": "wohnung",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "extreme close-up, she closes her eyes",
+      "emotion": "Angst, Schuld",
+      "zeile": null,
+      "dauer_s": 1.6
+    },
+    {
+      "id": 28,
+      "quelle": "code",
+      "ort": null,
+      "figuren": [],
+      "insert": "Endkarte: assets/abstimmung-9x16.html?modus=frage (Texte siehe abstimmung)",
+      "dauer_s": 4.6
+    }
+  ],
+  "abstimmung": {
+    "frage": "Was soll Yasmin tun?",
+    "a": "Polizei rufen – auch wenn es Deniz trifft",
+    "b": "Selbst ermitteln – 7 Tage, kein Wort",
+    "wirkung_a": "F2 beginnt mit der Kommissarin im Loft; die Ermittlung ist offiziell.",
+    "wirkung_b": "F2 beginnt damit, dass Yasmin die Jalousien schließt und schweigt.",
+    "fixpunkt": "Behr schickt Elias Haddad (F2)."
+  },
+  "saaten": [
+    "Behr weiß es zu früh (Ernte F19)",
+    "Selmas halb wahre Lüge (Ernte F12)"
+  ],
+  "pruefung": {
+    "woerter": 98,
+    "dauer_s": 71.3,
+    "halal_drehbuch": "bestanden (Claude, 01.12.2026)",
+    "gegengelesen_von": null
+  }
+}

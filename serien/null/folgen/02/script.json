@@ -1,0 +1,444 @@
+{
+  "serie": "null",
+  "folge": 2,
+  "titel": "Der Forensiker",
+  "tag": 1,
+  "ergebnis_vorher": "Abstimmung F1 – erst nach Auswertung festlegen, dann passende Eröffnung (A oder B) verwenden",
+  "musik": "Leiser Synth-Puls; Streicher-Ostinato ab E6; Klavier-Motiv kurz bei E13; ab E19 schneller Puls, Schnitt in Stille nach E23.",
+  "eroeffnung": {
+    "A": [
+      {
+        "id": "A1",
+        "quelle": "ki",
+        "ort": "loft",
+        "figuren": [
+          "kommissarin"
+        ],
+        "kamera": "medium shot: a plainclothes detective (woman, about 45, short dark hair, grey blazer) closes her notebook",
+        "emotion": "sachlich",
+        "zeile": {
+          "figur": "kommissarin",
+          "text": "Wenn Ihr Bruder es war, kann ich ihn nicht schützen."
+        },
+        "overlay": "TAG 1 · 08:40",
+        "dauer_s": 3.6
+      },
+      {
+        "id": "A2",
+        "quelle": "ki",
+        "ort": "loft",
+        "figuren": [
+          "yasmin"
+        ],
+        "kamera": "close-up",
+        "emotion": "fest",
+        "zeile": {
+          "figur": "yasmin",
+          "text": "Ich will keinen Schutz. Ich will die Wahrheit."
+        },
+        "dauer_s": 3.0
+      }
+    ],
+    "B": [
+      {
+        "id": "B1",
+        "quelle": "ki",
+        "ort": "loft",
+        "figuren": [
+          "yasmin"
+        ],
+        "kamera": "she lowers the loft blinds one by one, phone pressed to her ear",
+        "emotion": "angespannt",
+        "zeile": {
+          "figur": "yasmin",
+          "text": "Sieben Tage. Zwei Komma vier Millionen. Und mein Bruder geht nicht ran."
+        },
+        "overlay": "TAG 1 · 08:40",
+        "dauer_s": 4.4
+      },
+      {
+        "id": "B2",
+        "quelle": "ki",
+        "ort": "loft",
+        "figuren": [
+          "yasmin"
+        ],
+        "kamera": "close-up",
+        "emotion": "Entschluss",
+        "zeile": {
+          "figur": "yasmin",
+          "text": "Kein Wort zu niemandem."
+        },
+        "dauer_s": 2.0
+      }
+    ]
+  },
+  "einstellungen": [
+    {
+      "id": 1,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "the loft door opens; a man in a charcoal coat enters carrying a hard-shell case; Yasmin's phone lies on the desk on speaker",
+      "emotion": "ruhig",
+      "zeile": {
+        "figur": "behr",
+        "text": "Das ist Herr Haddad, mein Forensiker. Er findet meine 2,4 Millionen.",
+        "vo": "Telefon-Lautsprecher"
+      },
+      "dauer_s": 4.4
+    },
+    {
+      "id": 2,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up on Elias, observant, setting down the case",
+      "emotion": "undurchschaubar",
+      "zeile": {
+        "figur": "behr",
+        "text": "Ich habe ihn nicht zufällig ausgewählt.",
+        "vo": "Telefon-Lautsprecher"
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 3,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias",
+        "yasmin"
+      ],
+      "kamera": "two-shot across the desk, respectful distance",
+      "emotion": "kühl",
+      "zeile": {
+        "figur": "elias",
+        "text": "Ich bin nicht hier, um Ihnen zu glauben."
+      },
+      "dauer_s": 3.0
+    },
+    {
+      "id": 4,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up",
+      "emotion": "trocken",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Gut. Dann sind wir schon zwei."
+      },
+      "dauer_s": 2.6
+    },
+    {
+      "id": 5,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up: lines of code reflected in his glasses as he types, cables running to a laptop",
+      "zeile": null,
+      "sfx": "Tastatur, Lüfter",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 6,
+      "quelle": "code",
+      "ort": "loft",
+      "figuren": [],
+      "insert": "Forensik-Ansicht: Prozessbaum, eine Zeile rot: 'remote_payload.sh · Quelle: extern'",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 7,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "he turns the screen toward her",
+      "emotion": "sachlich",
+      "zeile": {
+        "figur": "elias",
+        "text": "Das Skript lief auf dem Laptop Ihres Bruders."
+      },
+      "dauer_s": 3.2
+    },
+    {
+      "id": 8,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up",
+      "emotion": "sachlich",
+      "zeile": {
+        "figur": "elias",
+        "text": "Geschrieben hat es jemand anders."
+      },
+      "dauer_s": 2.4
+    },
+    {
+      "id": 9,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, a flicker of hope",
+      "emotion": "Hoffnung",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Also ist er unschuldig."
+      },
+      "dauer_s": 2.0
+    },
+    {
+      "id": 10,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up, unmoved",
+      "emotion": "nüchtern",
+      "zeile": {
+        "figur": "elias",
+        "text": "Oder er hat jemanden reingelassen."
+      },
+      "dauer_s": 2.4
+    },
+    {
+      "id": 11,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "he looks up from the logs",
+      "emotion": "prüfend",
+      "zeile": {
+        "figur": "elias",
+        "text": "Warum hat Ihr Bruder überhaupt Zugriff?"
+      },
+      "dauer_s": 2.6
+    },
+    {
+      "id": 12,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, a trace of guilt",
+      "emotion": "Schuldgefühl",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Er hat unser System gebaut. Als Studentenjob."
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 13,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "Selma enters with a food container, still in her coat",
+      "emotion": "mütterlich, müde",
+      "zeile": {
+        "figur": "selma",
+        "text": "Du hast seit gestern nichts gegessen."
+      },
+      "dauer_s": 2.6
+    },
+    {
+      "id": 14,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin",
+        "selma"
+      ],
+      "kamera": "two-shot",
+      "emotion": "angespannt",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Mama, das ist Herr Haddad. Er sucht das Geld."
+      },
+      "dauer_s": 3.4
+    },
+    {
+      "id": 15,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "close-up: the name hits her; the container slips from her hands",
+      "emotion": "Erschrecken",
+      "zeile": null,
+      "sfx": "Deckel klappert auf dem Boden",
+      "dauer_s": 1.6
+    },
+    {
+      "id": 16,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "elias",
+        "selma"
+      ],
+      "kamera": "he picks up the container and holds it out to her without touching her hand, studying her face",
+      "emotion": "aufmerksam",
+      "zeile": {
+        "figur": "elias",
+        "text": "Kennen wir uns?"
+      },
+      "dauer_s": 1.8
+    },
+    {
+      "id": 17,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "selma"
+      ],
+      "kamera": "close-up, recovering too quickly",
+      "emotion": "Fassade",
+      "zeile": {
+        "figur": "selma",
+        "text": "Nein. Der Name erinnert mich nur an jemanden."
+      },
+      "dauer_s": 3.2
+    },
+    {
+      "id": 18,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "Selma leaves quickly; Yasmin watches the door close, puzzled",
+      "zeile": null,
+      "dauer_s": 1.6
+    },
+    {
+      "id": 19,
+      "quelle": "code",
+      "ort": "loft",
+      "figuren": [],
+      "insert": "Handy: eingehender Anruf 'Deniz'",
+      "sfx": "Vibration",
+      "overlay": "TAG 1 · 22:15",
+      "dauer_s": 1.4
+    },
+    {
+      "id": 20,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "the loft is dark now; she snatches the phone",
+      "emotion": "Erleichterung, Panik",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Deniz! Wo bist du?"
+      },
+      "dauer_s": 1.8
+    },
+    {
+      "id": 21,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up on her listening, terrified",
+      "emotion": "Angst",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Yasi, ich hab Mist gebaut. Sag Mama nichts…",
+        "vo": "Telefon, geflüstert, Hall"
+      },
+      "dauer_s": 3.4
+    },
+    {
+      "id": 22,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "same close-up; off-screen a car door slams",
+      "emotion": "Entsetzen",
+      "zeile": {
+        "figur": "kurier",
+        "text": "Leg auf.",
+        "vo": "Telefon, verzerrte Männerstimme"
+      },
+      "sfx": "Autotür knallt",
+      "dauer_s": 1.4
+    },
+    {
+      "id": 23,
+      "quelle": "code",
+      "ort": "loft",
+      "figuren": [],
+      "insert": "Anruf beendet · 00:07",
+      "sfx": "Besetztzeichen",
+      "dauer_s": 1.4
+    },
+    {
+      "id": 24,
+      "quelle": "ki",
+      "ort": "loft",
+      "figuren": [
+        "yasmin",
+        "elias"
+      ],
+      "kamera": "she lowers the phone; behind her, at a distance, Elias is already standing with his coat in hand",
+      "emotion": "Entschluss",
+      "zeile": null,
+      "dauer_s": 1.6
+    },
+    {
+      "id": 25,
+      "quelle": "code",
+      "ort": null,
+      "figuren": [],
+      "insert": "Endkarte: assets/abstimmung-9x16.html?modus=frage (Texte siehe abstimmung)",
+      "dauer_s": 4.6
+    }
+  ],
+  "abstimmung": {
+    "frage": "Wie soll Yasmin Deniz finden?",
+    "a": "Sein Handy orten – sofort hin",
+    "b": "Elias' Spur folgen – zum Server",
+    "wirkung_a": "Yasmin und Elias fahren zusammen los.",
+    "wirkung_b": "Elias geht zuerst allein, Yasmin folgt ihm.",
+    "fixpunkt": "Tiefgarage Ostend, 22:40 (F3)."
+  },
+  "saaten": [
+    "'Nicht zufällig ausgewählt' (Ernte F15)",
+    "Selma erstarrt beim Namen Haddad (Ernte F6, F12)",
+    "Deniz baute das System (Ernte F17)"
+  ],
+  "pruefung": {
+    "woerter": "122–124",
+    "dauer_s": "68.4–68.6",
+    "halal_drehbuch": "bestanden (Claude, 01.12.2026)",
+    "gegengelesen_von": null
+  }
+}

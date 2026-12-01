@@ -1,0 +1,448 @@
+{
+  "serie": "null",
+  "folge": 3,
+  "titel": "Tiefgarage",
+  "tag": 1,
+  "ergebnis_vorher": "Abstimmung F2 – passende Eröffnung (A oder B) verwenden",
+  "musik": "Pulsierender Synth-Bass; Verfolgung (E3–E4) mit Percussion; ab E11 nur noch Klavier-Motiv, leise; nach E18 Stille, Schlag auf E19.",
+  "eroeffnung": {
+    "A": [
+      {
+        "id": "A1",
+        "quelle": "code",
+        "ort": null,
+        "figuren": [],
+        "insert": "Ortungs-App: stilisierte Karte, Punkt blinkt 'Tiefgarage Ostend · vor 20 Min.'",
+        "overlay": "TAG 1 · 22:40",
+        "dauer_s": 1.8
+      },
+      {
+        "id": "A2",
+        "quelle": "ki",
+        "ort": "tiefgarage",
+        "figuren": [
+          "yasmin",
+          "elias"
+        ],
+        "kamera": "they hurry down a concrete ramp under flickering lights, side by side at arm's length",
+        "emotion": "gehetzt",
+        "zeile": {
+          "figur": "yasmin",
+          "text": "Sein Handy war zuletzt hier. Vor zwanzig Minuten."
+        },
+        "dauer_s": 3.4
+      }
+    ],
+    "B": [
+      {
+        "id": "B1",
+        "quelle": "ki",
+        "ort": "tiefgarage",
+        "figuren": [
+          "elias",
+          "yasmin"
+        ],
+        "kamera": "Elias at the garage entrance with a tablet; Yasmin arrives behind him",
+        "emotion": "konzentriert",
+        "zeile": {
+          "figur": "elias",
+          "text": "Der Server hinter dem Skript sendet von hier."
+        },
+        "overlay": "TAG 1 · 22:40",
+        "dauer_s": 3.0
+      },
+      {
+        "id": "B2",
+        "quelle": "ki",
+        "ort": "tiefgarage",
+        "figuren": [
+          "yasmin"
+        ],
+        "kamera": "close-up",
+        "emotion": "Angst",
+        "zeile": {
+          "figur": "yasmin",
+          "text": "Dann ist Deniz hier."
+        },
+        "dauer_s": 1.8
+      }
+    ]
+  },
+  "einstellungen": [
+    {
+      "id": 1,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz",
+        "kurier"
+      ],
+      "kamera": "wide: between concrete pillars, Deniz in a grey hoodie hands a USB stick to a hooded figure whose face stays in shadow",
+      "emotion": "verstohlen",
+      "zeile": null,
+      "sfx": "Neonröhre surrt",
+      "dauer_s": 2.4
+    },
+    {
+      "id": 2,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "she shouts across the garage",
+      "emotion": "Schreck",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Deniz!"
+      },
+      "dauer_s": 1.2
+    },
+    {
+      "id": 3,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "kurier",
+        "elias"
+      ],
+      "kamera": "handheld: the hooded figure bolts, Elias sprints after him",
+      "zeile": null,
+      "sfx": "Schritte hallen",
+      "dauer_s": 2.0
+    },
+    {
+      "id": 4,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "kurier",
+        "elias"
+      ],
+      "kamera": "chase between pillars; the figure jumps into a black limousine with a small golden emblem on the rear door (no letters); it screeches away; Elias stops short, breathing hard",
+      "zeile": null,
+      "sfx": "Reifen quietschen",
+      "dauer_s": 3.0
+    },
+    {
+      "id": 5,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up, out of breath",
+      "emotion": "Frust",
+      "zeile": {
+        "figur": "elias",
+        "text": "Weg."
+      },
+      "dauer_s": 1.2
+    },
+    {
+      "id": 6,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up, he stares at the empty exit ramp",
+      "emotion": "Misstrauen",
+      "zeile": {
+        "figur": "elias",
+        "text": "Kein Kennzeichen. Wer fährt so ein Auto ohne Kennzeichen?"
+      },
+      "dauer_s": 3.4
+    },
+    {
+      "id": 7,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin",
+        "deniz"
+      ],
+      "kamera": "Yasmin grips her brother's sleeve",
+      "emotion": "Wut aus Angst",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Was hast du ihm gegeben?"
+      },
+      "dauer_s": 2.2
+    },
+    {
+      "id": 8,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "close-up, red eyes",
+      "emotion": "erschöpft",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Alles, was er wollte. Damit er aufhört."
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 9,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up",
+      "emotion": "drängend",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Wer ist er?"
+      },
+      "dauer_s": 1.4
+    },
+    {
+      "id": 10,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "close-up",
+      "emotion": "Angst",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Er nennt sich NULL. Ich hab ihn nie gesehen."
+      },
+      "dauer_s": 3.4
+    },
+    {
+      "id": 11,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "walking back into frame, keeping his distance",
+      "emotion": "prüfend",
+      "zeile": {
+        "figur": "elias",
+        "text": "Warum hast du das Skript laufen lassen?"
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 12,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "he holds up his phone with a shaking hand",
+      "emotion": "Scham",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Wegen dem hier."
+      },
+      "dauer_s": 1.6
+    },
+    {
+      "id": 13,
+      "quelle": "code",
+      "ort": "tiefgarage",
+      "figuren": [],
+      "insert": "Handy: Videovorschau – Deniz (Deepfake) in einem Hörsaal, Untertitel 'PRÜFUNGSANTWORTEN – 50 €'",
+      "dauer_s": 2.2
+    },
+    {
+      "id": 14,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "close-up",
+      "emotion": "verzweifelt",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Das bin nicht ich. Aber es sieht aus wie ich."
+      },
+      "dauer_s": 3.4
+    },
+    {
+      "id": 15,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "close-up, professional coldness, a slight frown",
+      "emotion": "beunruhigt",
+      "zeile": {
+        "figur": "elias",
+        "text": "Ein Deepfake. Gut gemacht. Zu gut."
+      },
+      "dauer_s": 2.6
+    },
+    {
+      "id": 16,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "close-up",
+      "emotion": "Panik",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Wenn das rausgeht, flieg ich von der Uni. Und Mama…"
+      },
+      "dauer_s": 3.6
+    },
+    {
+      "id": 17,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, her voice softens",
+      "emotion": "Schmerz",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Du hättest zu mir kommen müssen."
+      },
+      "dauer_s": 2.4
+    },
+    {
+      "id": 18,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "a bitter half-laugh",
+      "emotion": "alte Wunde",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Zu dir? Du hättest mich nur angeschrien."
+      },
+      "dauer_s": 2.8
+    },
+    {
+      "id": 19,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "close-up, she looks away, hurt, says nothing",
+      "emotion": "getroffen",
+      "zeile": null,
+      "dauer_s": 1.4
+    },
+    {
+      "id": 20,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "elias"
+      ],
+      "kamera": "medium shot, he steps half a pace closer to both, keeping his distance, voice low",
+      "emotion": "ruhig, bestimmt",
+      "zeile": {
+        "figur": "elias",
+        "text": "Später. Nicht hier."
+      },
+      "dauer_s": 1.8
+    },
+    {
+      "id": 21,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin",
+        "deniz",
+        "elias"
+      ],
+      "kamera": "silence; all three phones light up and buzz at the same moment",
+      "zeile": null,
+      "sfx": "dreifaches Summen",
+      "dauer_s": 1.6
+    },
+    {
+      "id": 22,
+      "quelle": "code",
+      "ort": "tiefgarage",
+      "figuren": [],
+      "insert": "Nachricht von 'NULL': 'Tag 1 von 7. Frag deine Mutter, was 2007 passiert ist.'",
+      "sfx": "Schlag",
+      "dauer_s": 2.8
+    },
+    {
+      "id": 23,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "yasmin"
+      ],
+      "kamera": "extreme close-up",
+      "emotion": "Ahnung",
+      "zeile": {
+        "figur": "yasmin",
+        "text": "Mama…?"
+      },
+      "dauer_s": 1.4
+    },
+    {
+      "id": 24,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [
+        "deniz"
+      ],
+      "kamera": "close-up, confused",
+      "emotion": "Verwirrung",
+      "zeile": {
+        "figur": "deniz",
+        "text": "Was hat Mama damit zu tun?"
+      },
+      "dauer_s": 2.4
+    },
+    {
+      "id": 25,
+      "quelle": "ki",
+      "ort": "tiefgarage",
+      "figuren": [],
+      "kamera": "wide from behind the three of them: beyond the garage exit, the black limousine with the golden emblem glides slowly past on the street",
+      "zeile": null,
+      "dauer_s": 1.8
+    },
+    {
+      "id": 26,
+      "quelle": "code",
+      "ort": null,
+      "figuren": [],
+      "insert": "Endkarte: assets/abstimmung-9x16.html?modus=frage (Texte siehe abstimmung)",
+      "dauer_s": 4.6
+    }
+  ],
+  "abstimmung": {
+    "frage": "Was soll Yasmin jetzt tun?",
+    "a": "Mama sofort zur Rede stellen",
+    "b": "Erst heimlich Beweise sammeln",
+    "wirkung_a": "F4 beginnt mit Streit in der Küche; Selma blockt ab.",
+    "wirkung_b": "F4 beginnt nachts an Mamas Schreibtisch: eine verschlossene Schublade (Saat für F6).",
+    "fixpunkt": "Schlagzeile am Morgen von Tag 2 (F4)."
+  },
+  "saaten": [
+    "Limousine ohne Kennzeichen (Ernte F19)",
+    "Schwarze Limousine mit goldenem Emblem (Ernte F19)",
+    "Deepfake (Ernte F19: Malik löscht es)"
+  ],
+  "pruefung": {
+    "woerter": "102–106",
+    "dauer_s": "67.0–67.4",
+    "halal_drehbuch": "bestanden (Claude, 01.12.2026)",
+    "gegengelesen_von": null
+  }
+}

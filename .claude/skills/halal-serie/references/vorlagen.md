@@ -2,72 +2,50 @@
 
 ## 1. Serienbibel (`serien/<serie>/bibel.md`)
 
-Das Beispiel ist ausgefüllt. Titel, Plot und Figuren sind Platzhalter, bis der Nutzer ein Konzept freigibt.
+Muster: `serien/null/bibel.md`. Pflichtteile:
+- Logline, Staffelfrage, Genre-Begründung
+- Ton, Look (Stil-Baustein), Musik
+- Figuren (höchstens 6 Sprechrollen): will/braucht, Geheimnis, Schwäche, Stimme, Outfit-Sperrtext
+- Gäste
+- Orte (höchstens 6) mit Halal-Risiko pro Ort
+- Die Wahrheit (nur für Autoren), Enthüllungsleiter
+- Romanze-Regeln
+- Saaten und Ernte
+- Stereotypen-Check
+- Regeln der Welt
 
-```markdown
-# Das Konto (Arbeitstitel)
-
-Logline: Am Morgen der großen Finanzierungsrunde fehlen 2,4 Mio. € auf dem Konto
-von Yasmins Logistik-Startup. Der Zugriff kam vom Laptop ihres kleinen Bruders,
-und ihre Mutter lügt, um ihn zu decken. Der Investor gibt ihr 7 Tage.
-Staffelfrage: Wer hat das Geld genommen, und warum lügt Mama?
-Welt: Frankfurt heute · Sprache: nur Deutsch · Zielgruppe: Familien, Schwerpunkt Frauen 35+
-Strenge: Mainstream-familienfreundlich · Musik: instrumentale Hintergrundmusik · Positionierung: Familienserie mit Werten
-Stil-Baustein: stylized 3D animated drama, cinematic lighting, modern German city, expressive faces,
-9:16 vertical framing, consistent character design
-Musik-Stil: pulsierende Thriller-Underscore (Synth-Bass, Streicher-Ostinato), ruhige Klavier-Momente für Familie
-
-## Figuren
-| ID | Name | Rolle · Ziel / Bedürfnis · Geheimnis · Schwäche | Stimme | Outfit-Sperrtext |
-|---|---|---|---|---|
-| yasmin | Yasmin (29) | Gründerin · will die Firma retten / muss lernen zu vertrauen · hat eine Zahl im Pitch geschönt · Kontrollzwang | <voice-id> | camel wool coat over cream turtleneck, wide black trousers, white sneakers, navy hijab |
-| deniz | Deniz (22) | Bruder, Informatikstudent · will raus aus Yasmins Schatten · wird erpresst · Stolz | … | oversized grey hoodie, dark cargo trousers, black sneakers |
-| selma | Selma (54) | Mutter, Oberärztin · will die Familie schützen · kennt den Erpresser · schweigt zu lange | … | long dark-green coat, cream blouse, wide trousers, black hijab |
-| daniel | Daniel (36) | Mitgründer und Finanzchef, Gegenspieler · hält Yasmins Expansion für den Untergang und will die Firma „retten" · hat mit dem Investor einen Nebendeal · charmant, kalt | … | navy suit, white shirt, no tie, silver watch |
-
-## Orte (Anker-Bilder in orte/)
-startup_loft · glasbuero_daniel · wohnung_familie · klinik_flur · tiefgarage
-
-## Saaten (offen → Folge der Ernte)
-- Deniz' zweites Handy (F1 → F5)
-- Selmas verpasster Anruf um 3:12 Uhr (F2 → F10)
-```
+Dazu `beatsheet.md` (Muster: `serien/null/beatsheet.md`), pro Folge:
+- Ereignis, Entscheidung, Wendung
+- Cliffhanger mit Typ
+- Abstimmung A/B mit Wirkung und Fixpunkt
+- Am Ende: Selbstprüfung
 
 ## 2. `script.json`
 
-```json
-{
-  "serie": "das-konto",
-  "folge": 1,
-  "ergebnis_vorher": null,
-  "hook": "Yasmin starrt um 6 Uhr morgens auf das Firmenkonto: minus 2,4 Millionen.",
-  "musik": "dunkler Synth-Puls, ab der Wendung Streicher-Ostinato",
-  "einstellungen": [
-    {
-      "id": 1,
-      "ort": "startup_loft",
-      "figuren": ["yasmin"],
-      "kamera": "extreme close-up on her eyes lit by laptop glow, slow push-in",
-      "emotion": "Schock, dann eiskalte Konzentration",
-      "zeile": {"figur": "yasmin", "text": "Das kann nicht sein. Nicht heute."},
-      "visual": "empty startup loft before dawn, city lights through glass wall, coffee cup next to laptop",
-      "sfx": "Server-Lüfter, entfernte S-Bahn"
-    }
-  ],
-  "abstimmung": {
-    "frage": "Was soll Yasmin tun?",
-    "a": "Polizei rufen – auch wenn es Deniz trifft",
-    "b": "Selbst ermitteln – 7 Tage, kein Wort zu niemandem"
-  },
-  "halal_check": {"drehbuch": null, "gegengelesen_von": null}
-}
-```
+Muster: `serien/null/folgen/01/script.json`.
 
-Regeln:
-- **`zeile.text`:** höchstens ~12 Wörter, 2–6 s gesprochen. Untertext statt Erklärung (`story-standard.md`).
-- **`visual` und `kamera`:** englisch, weil Bildmodelle Englisch am besten verstehen.
-- **`abstimmung`:** beide Optionen vertretbar. Ein echtes Dilemma, nicht „gut gegen böse".
-  Die Abstimmung entscheidet den Weg, nicht den nächsten großen Wendepunkt.
+**Felder pro Einstellung:**
+
+| Feld | Inhalt |
+|---|---|
+| `id` | fortlaufend; in `eroeffnung` `A1`, `B1` … |
+| `quelle` | `ki` (Videomodell) oder `code` (Insert aus Code: Bildschirme, Nachrichten, Karten, Ident). **Text im Bild nie `ki`** |
+| `ort`, `figuren` | IDs aus der Bibel; `stadt` = Establishing ohne Figuren, `null` = Karte oder Ident |
+| `kamera`, `visual` | englisch, für das Bild-/Videomodell (nur bei `ki`) |
+| `insert` | Inhalt des Code-Inserts, deutsch (nur bei `code`) |
+| `emotion` | Spielanweisung, deutsch |
+| `zeile` | `{figur, text, vo?}`; höchstens ~12 Wörter; `vo` = Stimme aus dem Off (Telefon, Mailbox, Lautsprecher) |
+| `sfx`, `overlay`, `dauer_s` | Geräusch; Text-Einblendung in der Postproduktion (z. B. „TAG 1 · 05:58"); geplante Dauer |
+
+**Felder pro Folge:**
+- `eroeffnung`: `null` oder `{A: [...], B: [...]}`. Nur die ersten 5–10 s hängen von der letzten Abstimmung ab, der Rest ist fest.
+- `abstimmung`: `{frage, a, b, wirkung_a, wirkung_b, fixpunkt}`. Beide Optionen sind vertretbar; die Abstimmung entscheidet den Weg, nicht den nächsten Fixpunkt.
+- `saaten`
+- `pruefung`: `{woerter, dauer_s, halal_drehbuch, gegengelesen_von}`
+
+**Budget:**
+- Deutsche Sprache läuft mit ca. 2,5 Wörtern pro Sekunde. Pro Folge höchstens ~130–170 gesprochene Wörter.
+- Gesamtdauer 60–90 s. Ist sie zu lang, werden Zeilen gestrichen, keine Pausen.
 
 ## 3. Aufbau einer Folge (60–90 s)
 
