@@ -114,7 +114,10 @@ Quelle: Google-Flow-Hilfe (support.google.com/flow und /labs), gelesen am 01.12.
 
 - **Kontingent:** ohne Abo 50 Credits pro Tag, verfallen täglich. Zwischen 14 und 17 Uhr UTC kann Video ohne Abo gesperrt sein.
 - **Veo 3.1 Lite:** 4, 6 oder 8 s, 720p, 10 Credits pro Clip. Mit Ingredients (Figuren-Referenz) nur 8 s. Also 5 Clips pro Tag.
-- **Omni Flash 1.2:** 3–10 s, 360p 1 Credit/s, 720p 3 Credits/s. Text-, Frames-, Ingredients- und Video-zu-Video.
+- **Omni Flash 1.2:** 3–10 s, 360p 1 Credit/s, 720p 3 Credits/s. Text-, Frames-, Ingredients- und Video-zu-Video. Nur hier sind Zutaten im Gratis-Tarif ausdrücklich genannt.
+- **Bilder (Nano Banana):** kosten keine Credits; Pro bis 20 pro Tag, 2.x bis 400 pro Tag. Anker-Bilder also gratis.
+- **Kosten je Ausgabe:** Flow berechnet jede erzeugte Variante. Anzahl Ausgaben bei Videos auf 1.
+- **Figuren:** „Characters“ (Web) speichert 1–2 Bilder plus Name und Stimme; im Prompt `@Name`. Ob die Stimme so über Clips gleich bleibt, testen.
 - **Eingestellt am 05.12.2026:** Veo 3.1 Fast, Veo 3.1 Quality, Omni Flash 1.1. Verlängern (Extend) seit 05.11.2026 nur mit Abo.
 - **App und Web:** Deutschland unterstützt, ab 18. Frames-to-Video nur im Web. Im EWR keine Bearbeitung hochgeladener Videos und keine Avatare.
 - **Wasserzeichen:** unsichtbares SynthID immer. Sichtbares per Schalter „Visible watermarking" (Pflicht nur in Indien, Südkorea, Vietnam).

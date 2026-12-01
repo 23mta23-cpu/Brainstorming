@@ -8,6 +8,10 @@ Ziel: 2 Anker-Bilder und 4 Clips (E1, E4, E5, E7) für eine Probe von 15–20 s.
 - Gratis: 50 Credits pro Tag, sie verfallen täglich. Das reicht für 4 Clips plus 1 Neuversuch.
 - Nicht zwischen 15 und 18 Uhr (Winterzeit; 14–17 UTC). Dann kann Flow ohne Abo gesperrt sein.
 - Sichtbares Wasserzeichen ausschalten, falls angeboten: Profilbild → „Visible watermarking".
+- **Anzahl Ausgaben bei Videos immer 1.** Jede Ausgabe kostet Credits.
+- **Bilder kosten keine Credits** (Nano Banana Pro bis 20 pro Tag, Nano Banana 2.x bis 400 pro Tag).
+- App: Typ unten rechts (Standard „Image“, für Clips „Video“); Zutat über „Add“ → „Library“ (Bild aus dem Projekt).
+- Ob Veo 3.1 Lite im Gratis-Tarif Zutaten annimmt, sagt Google nicht. Sonst Omni Flash 1.2, 720p, 5 s = 15 Credits.
 - Lässt Flow das Anker-Bild als Figur speichern: Namen „Yasmin" und „Behr" geben.
 - Prompts auf Englisch, weil die Modelle Englisch am zuverlässigsten umsetzen. Gesprochen wird Deutsch.
 
