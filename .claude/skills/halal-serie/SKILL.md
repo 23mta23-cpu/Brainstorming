@@ -52,7 +52,10 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | Stimme, männlich | Piper `de_DE-thorsten-high` | CC0 (Modellkarte) | verständlich; Firmenname als „Fern-Weg" schreiben (sonst „verwegt") |
 | Stimme, beide Geschlechter | Chatterbox Multilingual (`chatterbox-tts` 0.1.7, eigenes venv mit CPU-torch 2.6.0) | MIT; seit Aug. 2026 ohne Wartung | ~10–17 s Rechenzeit pro Zeile. Ohne Referenz klingt die Standardstimme tief (F0 ~110 Hz), für Frauen also eine **CC0-Referenz** nutzen (Piper `kerstin`, F0 ~158 Hz). Wiederholungs-Fehler kommen vor: jede Zeile per Whisper gegen das Skript prüfen und neu erzeugen |
 | Stimme, weiblich (Piper) | Piper `de_DE-kerstin-low` | CC0 | schwach: Zeile 2 unverständlich. Nur als Klon-Referenz nutzen |
-| Musik | als Code synthetisieren (Ansatz wie mg-styles-15 / lemo-opuscar) | eigener Code | noch nicht gebaut |
+| Musik und Geräusche | numpy-Synthese (Bass-Puls, Fläche, Warnton, Vibration, Schlag); Musik per Sidechain unter Dialog | eigener Code | gebaut im Piloten: `serien/null/folgen/01/pilot/bauen.py` (`ton`) |
+| Animation (Weg B2) | SVG-Figuren in HTML, eine Figur = ein Rig, jede Einstellung = Kamera-Kadrierung; Export mit `scripts/export-mp4.cjs` | eigener Code | Muster: `serien/null/folgen/01/pilot/scene.html`. Viel schneller als p5.brush (dort ~10 s/Bild). Noir-Licht (Silhouetten, Kantenlicht, Laptop-Licht) verdeckt die Grenzen gezeichneter Gesichter |
+| Lippensynchronität | Mundöffnung = RMS der Stimmzeile pro Bild (1 Bild Vorlauf), ein Manifest steuert Bild **und** Ton | eigener Code | im Piloten rechnerisch geprüft: Korrelation Mund/Ton 0,76–0,93, Versatz wie geplant |
+| Untertitel | Wortzeiten per faster-whisper je Zeile, Schreibweise aus dem Drehbuch | – | `bauen.py untertitel`: korrigiert z. B. „ihr" → „Ihr" |
 
 **Nicht verwenden:**
 - XTTS v2 (CPML, nicht kommerziell), F5-TTS-Gewichte mit CC-BY-NC, MusicGen-Gewichte (nicht kommerziell)

@@ -11,3 +11,6 @@ serien/**/final/
 *.mp3
 *.wav
 node_modules/
+serien/**/pilot/out/
+serien/**/pilot/assets/
+__pycache__/
