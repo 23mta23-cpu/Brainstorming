@@ -36,7 +36,7 @@ Alle unter MIT-Lizenz, je mit `LICENSE`. Kopiert und gekürzt am 01.12.2026:
 
 | Repo | Warum nicht kopiert | Nutzung |
 |---|---|---|
-| lemomo-ai/lemo-opuscar (99 Code-Filmstile) | Dokumente unter CC BY-NC, 257 MB. Selbst gemachte Filme dürfen kommerziell genutzt werden | Als Plugin: `claude plugin marketplace add lemomo-ai/lemo-opuscar`, dann `claude plugin install lemo-opuscar@lemolab`. In Cloud-Sitzungen lädt sich der Marketplace nicht automatisch aus den Projekteinstellungen |
+| lemomo-ai/lemo-opuscar (99 Code-Filmstile) | Dokumente unter CC BY-NC, 257 MB. Selbst gemachte Filme dürfen kommerziell genutzt werden | Als Plugin: `claude plugin marketplace add lemomo-ai/lemo-opuscar`, dann `claude plugin install lemo-opuscar@lemolab`. In Cloud-Sitzungen lädt sich der Marketplace nicht automatisch aus den Projekteinstellungen. Ausnahme: zwei Code-Dateien (MIT) aus `styles/cel-anime-80s/demo` liegen in `serien/null/anime/` (`cel.js` unverändert, `kopf.js` geändert, Commit 439b98a) |
 | debpalash/VoiceStudio (lokale TTS) | AGPL, Desktop-App | Kostenlose Stimmen nur auf dem PC des Nutzers (`localhost:3900`). Diese Cloud-Sitzung erreicht das nicht |
 | wide-trace/open-higgsfield | keine Lizenzdatei | Kostenlose Oberfläche für einen **bezahlten** Plattform-Key, gut für manuelle Tests |
 | Leonxlnx/earshot (Geräusche aus Code) | MIT, Python-Paket | Per pip in eigenem venv installieren (siehe `halal-serie/SKILL.md`), Ausgaben frei nutzbar |

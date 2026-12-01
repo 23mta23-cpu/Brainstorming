@@ -1,0 +1,107 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>NULL Stiltest Yasmin</title>
+<style>
+@font-face { font-family: Rubik; font-weight: 700; src: url(../../../.claude/skills/halal-serie/assets/fonts/Rubik-700.ttf); }
+html, body { margin: 0; background: #000; } canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script type="module">
+// Stiltest F1 Einstellung 1: Yasmin, Loft vor Sonnenaufgang, nur Laptop-Licht. Figur: kopf.js (lemo-opuscar, MIT).
+import { canvas, cel, line, rgba, mix, hex, rng, vgrad, LWK, TAU } from './cel.js';
+import { head80 } from './kopf.js';
+
+const W = 1080, H = 1920, HOR = 1250;          // Horizont auf Höhe der Schultern (Loft im oberen Stockwerk)
+const LIGHT = [1.6, 1.1];                       // Laptop unten rechts
+const SO = k => [LIGHT[0] * k, LIGHT[1] * k];
+
+// Farbmodell Tag -> Laptop-Nacht (wie pal.js: Licht, Schatten, Linie getrennt multiplizieren)
+const BASE = {
+  skin: { f: '#f4cfb0', s: '#d59a80', h: '#fff0e2', l: '#5c2f24' }, blush: '#f29a8a',
+  hair: { f: '#3a2b33', s: '#211820', h: '#2c2a3e', l: '#140c12' }, lash: '#170d12',
+  eye: { f: '#7b4a2b', s: '#3f2414', h: '#d39a62', l: '#1c0d05' }, white_eye: '#fbf8ff', mouth: '#9a3b4a',
+  coat: { f: '#c68c52', s: '#94622f', h: '#e7b682', l: '#4c2c12' },
+  knit: { f: '#efe5d2', s: '#c8b597', h: '#fffaf0', l: '#6b5741' },
+  gold: { f: '#e2b24e', s: '#9a6c28', h: '#fff0b0', l: '#4d3210' },
+};
+const LT = { lit: [.84, .9, 1.04], shade: [.42, .38, .62], line: [.6, .55, .85] };
+const mul = (c, m) => '#' + hex(c).map((x, i) => Math.max(0, Math.min(255, Math.round(x * m[i]))).toString(16).padStart(2, '0')).join('');
+const P = {};
+for (const [k, v] of Object.entries(BASE)) P[k] = typeof v === 'string' ? mul(v, LT.lit)
+  : Object.fromEntries(Object.entries(v).map(([kk, c]) => [kk, mul(c, kk === 's' ? LT.shade : kk === 'l' ? LT.line : LT.lit)]));
+P.hair.halo = '#3f3650';
+Object.assign(P.skin, { f: '#d8b8ac', s: '#6e5a84', h: '#f0dcd8' });   // Haut von Hand (Multiplizieren macht sie grau)
+
+// Mantel über Rollkragenpullover (q-Ansicht, wie body() im Original um dx versetzt)
+function mantel(g) {
+  const dx = -14;
+  cel(g, [[-205 + dx, 470], [-198 + dx, 226], [-156 + dx, 166], [-70 + dx, 140], [56 + dx, 140], [134 + dx, 160], [180 + dx, 214], [190 + dx, 470]],
+    { f: P.coat.f, s: P.coat.s, so: SO(18), sh: [[[-230 + dx, 470], [-230 + dx, 150], [-120 + dx, 150], [-70 + dx, 300], [-60 + dx, 470]]], h: P.coat.h, l: P.coat.l, lw: 1.6 });
+  line(g, [[-150 + dx, 175], [-140 + dx, 260], [-150 + dx, 360]], P.coat.l, .9); line(g, [[128 + dx, 168], [120 + dx, 250]], P.coat.l, .9);
+  cel(g, [[-40 + dx, 146], [40 + dx, 148], [26 + dx, 470], [-18 + dx, 470]], { f: P.knit.f, s: P.knit.s, so: SO(8), l: P.knit.l, lw: 1.2 });
+  for (let k = -2; k <= 2; k++) line(g, [[k * 8 + 2 + dx, 160], [k * 6 + 4 + dx, 460]], mix(P.knit.s, P.knit.f, .4), .7);
+  const rev = { f: P.coat.f, s: P.coat.s, so: SO(6), h: P.coat.h, l: P.coat.l, lw: 1.4 };
+  cel(g, [[-72 + dx, 142], [-40 + dx, 146], [-10 + dx, 330], [-30 + dx, 340], [-96 + dx, 214], [-84 + dx, 190, 1], [-98 + dx, 176, 1]], rev);
+  cel(g, [[58 + dx, 142], [40 + dx, 148], [20 + dx, 330], [34 + dx, 336], [80 + dx, 206], [70 + dx, 186, 1], [82 + dx, 174, 1]], rev);
+}
+function kragen(g) {
+  cel(g, [[-46, 106], [-14, 102], [18, 112], [24, 148], [-16, 154], [-52, 146]], { f: P.knit.f, s: P.knit.s, so: SO(5), h: P.knit.h, l: mix(P.knit.l, P.knit.s, .4), lw: 1,
+    clipFn: k => { k.strokeStyle = mix(P.knit.s, P.knit.f, .35); k.lineWidth = .7; for (let x = -50; x < 30; x += 7) { k.beginPath(); k.moveTo(x, 100); k.lineTo(x + 2, 156); k.stroke(); } } });
+  line(g, [[-48, 126], [-14, 121], [21, 130]], mix(P.knit.s, P.knit.l, .3), .8);
+}
+
+// Glaswand mit Stadt vor Sonnenaufgang; Lichter zusätzlich in e (Glühen)
+function stadt(g, e) {
+  vgrad(g, 0, 0, W, HOR, [[0, '#060918'], [.6, '#0d1530'], [1, '#2a2552']]);
+  vgrad(g, 0, HOR, W, H - HOR, [[0, '#14142c'], [1, '#07080f']]);
+  const R = rng(7);
+  for (const [x, w, h] of [[30, 130, 560], [175, 80, 380], [420, 110, 300], [760, 150, 640], [925, 120, 440]]) {
+    g.fillStyle = '#10173a'; g.fillRect(x, HOR - h, w, h + 30);
+    g.fillStyle = rgba('#6a78c0', .3); g.fillRect(x + w - 3, HOR - h, 3, h);
+    for (let y = HOR - h + 14; y < HOR + 10; y += 18) for (let xx = x + 8; xx < x + w - 8; xx += 14) if (R() < .22) {
+      const c = R() < .8 ? '#ffd08a' : '#a8e6ff'; g.fillStyle = rgba(c, .85); g.fillRect(xx, y, 6, 8); e.fillStyle = rgba(c, .35); e.fillRect(xx - 3, y - 3, 12, 14);
+    }
+    g.fillStyle = '#ff5050'; g.beginPath(); g.arc(x + w / 2, HOR - h - 6, 4, 0, TAU); g.fill();
+    e.fillStyle = '#ff2020'; e.beginPath(); e.arc(x + w / 2, HOR - h - 6, 12, 0, TAU); e.fill();
+  }
+  for (let i = 0; i < 2600; i++) {   // Lichterteppich unter dem Horizont, dichter zur Ferne hin
+    const v = Math.pow(R(), 1.8), y = HOR + 8 + v * 560, x = R() * W, s = 1.2 + v * 3.2;
+    const c = R() < .7 ? '#ffc778' : R() < .5 ? '#9fe3ff' : '#ff8a5a';
+    g.fillStyle = rgba(c, .45 + R() * .5); g.fillRect(x, y, s * 1.5, s);
+    e.fillStyle = rgba(c, .35); e.fillRect(x - s, y - s, s * 3.5, s * 3);
+  }
+  vgrad(g, 0, HOR - 260, W, 300, [[0, rgba('#5a3f8a', 0)], [1, rgba('#5a3f8a', .35)]]);   // Dunst über der Stadt
+  g.fillStyle = '#04050b'; g.fillRect(318, 0, 24, H); g.fillRect(0, 1338, W, 16);         // Fensterrahmen
+  g.fillStyle = rgba('#8fa8ff', .05); g.beginPath(); g.moveTo(560, 0); g.lineTo(760, 0); g.lineTo(240, H); g.lineTo(40, H); g.fill();   // Spiegelung im Glas
+}
+
+const [bg, b] = canvas(W, H), [gl, e] = canvas(W, H);
+e.fillStyle = '#000'; e.fillRect(0, 0, W, H);
+stadt(b, e);
+const g = document.getElementById('c').getContext('2d');
+g.filter = 'blur(2.5px)'; g.drawImage(bg, 0, 0); g.filter = 'blur(14px)'; g.globalCompositeOperation = 'lighter'; g.drawImage(gl, 0, 0);
+g.filter = 'none'; g.globalCompositeOperation = 'source-over';
+
+// Figur
+g.save(); g.translate(520, 860); g.scale(2.95, 2.95); LWK.k = .75;
+head80(g, P, { view: 'q', expr: 'neutral', E: { open: 1.05, lid: 0, brow: [-5, 2, 1.5], mouth: 'talk', look: [.5, .45] }, reflect: '#ff3b3b',
+  light: LIGHT, skinRim: '#cdf7ff',
+  ponytail: false, headset: false, goggles: false, bun: true, ear: 'stud', body: mantel, collar: kragen, wind: 0, detail: true });
+g.restore(); LWK.k = 1;
+
+// Laptop-Licht, Laptopdeckel im Vordergrund, Vignette
+const lg = g.createRadialGradient(960, 1560, 40, 960, 1560, 1000);
+lg.addColorStop(0, rgba('#bff4ff', .45)); lg.addColorStop(.5, rgba('#7fd0ff', .12)); lg.addColorStop(1, rgba('#7fd0ff', 0));
+g.globalCompositeOperation = 'screen'; g.fillStyle = lg; g.fillRect(0, 0, W, H); g.globalCompositeOperation = 'source-over';
+g.save(); g.filter = 'blur(5px)';
+g.fillStyle = '#06070d'; g.beginPath(); g.moveTo(690, 1610); g.lineTo(1120, 1520); g.lineTo(1120, 1960); g.lineTo(640, 1960); g.fill();
+g.strokeStyle = '#d8fbff'; g.lineWidth = 4; g.beginPath(); g.moveTo(690, 1610); g.lineTo(1120, 1520); g.stroke();
+g.filter = 'blur(22px)'; g.globalCompositeOperation = 'lighter'; g.strokeStyle = rgba('#7fe6ff', .8); g.lineWidth = 26; g.stroke();
+g.restore();
+const vg = g.createRadialGradient(W / 2, H * .45, H * .3, W / 2, H * .5, H * .75);
+vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,.6)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+
+await document.fonts.load('700 48px Rubik');
+g.font = '700 46px Rubik'; g.letterSpacing = '6px'; g.fillStyle = '#f2f5ff'; g.shadowColor = 'rgba(120,200,255,.6)'; g.shadowBlur = 18;
+g.fillText('TAG 1 · 05:58', 72, 250);
+window.READY = true;
+</script></body></html>
