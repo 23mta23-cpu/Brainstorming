@@ -8,6 +8,7 @@ Analysen und Entscheidungsgrundlagen liegen in `analysen/`.
 - Alles Produktive läuft über den Skill **`halal-serie`** (`.claude/skills/halal-serie/SKILL.md`): Serie, Folge, Karte, Thumbnail, Erklärvideo.
 - Pflicht dort: `halal-richtlinie.md`, `story-standard.md`, `review-rubrik.md`.
 - Entscheidungen des Nutzers (Stand 01.12.2026): nur Deutsch, moderne Welt, Hintergrundmusik erlaubt, Plot auf Netflix-Niveau, Kopftuch oder Abaya keine Pflicht (bescheidene Kleidung für alle).
+- **Nutzer hat nur ein Handy, keinen PC** (01.12.2026): kein lokaler GPU-Weg, kein Remote Control. Alles läuft kostenlos in der Cloud-Sitzung. Nicht erneut nach Grafikkarte fragen.
 - **Keine bezahlten Dienste oder APIs** (Nutzer, 01.12.2026). Nicht nach API-Keys fragen und kein Key-Formular öffnen, außer der Nutzer wünscht es ausdrücklich. Kostenlose Werkzeuge stehen in `halal-serie/SKILL.md`.
 - Ausgeschlossen: Cousin- und arrangierte Ehen, Clan- und Dorfklischees.
 - Positionierung und Strenge sind Standardwerte, bis der Nutzer entscheidet. Nicht stillschweigend ändern.

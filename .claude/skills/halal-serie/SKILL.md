@@ -42,7 +42,7 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 **Stand 01.12.2026: Der Nutzer will nichts bezahlen.**
 - Kostenlos in dieser Cloud: Weg B (2D, einfachere Gesichter, Renderzeit in Stunden).
 - Kostenlos und näher am Kino-Look: nur mit offenen KI-Modellen auf einem eigenen PC des Nutzers mit NVIDIA-Grafikkarte (Weg C, steuerbar per Remote Control).
-- Ob ein solcher PC existiert, ist offen. Remote Control erst nach seinem Ja anfragen.
+- **Geklärt 01.12.2026: Der Nutzer hat nur ein Handy.** Weg C (eigener PC) entfällt; alles in der Cloud, kostenlos.
 - Lizenzen jedes Modells vor Nutzung auf der Modellkarte prüfen (siehe „Kostenlose Werkzeuge").
 
 ## Kostenlose Werkzeuge (getestet am 01.12.2026 in dieser Cloud, nur CPU)
