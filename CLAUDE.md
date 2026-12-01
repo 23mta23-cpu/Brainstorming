@@ -9,7 +9,7 @@ Analysen und Entscheidungsgrundlagen liegen in `analysen/`.
 - Pflicht dort: `halal-richtlinie.md`, `story-standard.md`, `review-rubrik.md`.
 - Entscheidungen des Nutzers (Stand 01.12.2026): nur Deutsch, moderne Welt, Hintergrundmusik erlaubt, Plot auf Netflix-Niveau, Kopftuch oder Abaya keine Pflicht (bescheidene Kleidung für alle).
 - **Nutzer hat nur ein Handy, keinen PC** (01.12.2026): kein lokaler GPU-Weg, kein Remote Control. Alles läuft kostenlos in der Cloud-Sitzung. Nicht erneut nach Grafikkarte fragen.
-- **KI-Szenen erzeugt der Nutzer selbst auf dem Handy mit dem Gratis-Kontingent von Google Flow** (01.12.2026). Claude schreibt die Prompts und macht den Rest. Gezeichnete Gesichter aus Code hat der Nutzer zweimal abgelehnt.
+- **Claude erzeugt die Bilder selbst, hier in der Cloud** (Nutzer, 01.12.2026): offenes Modell FLUX.2 klein 4B (Apache 2.0) auf CPU, siehe `halal-serie/SKILL.md` Weg B4. Google Flow auf dem Handy des Nutzers nur als Ausweichweg. Gezeichnete Gesichter aus Code hat der Nutzer zweimal abgelehnt.
 - **Keine bezahlten Dienste oder APIs** (Nutzer, 01.12.2026). Nicht nach API-Keys fragen und kein Key-Formular öffnen, außer der Nutzer wünscht es ausdrücklich. Kostenlose Werkzeuge stehen in `halal-serie/SKILL.md`.
 - Ausgeschlossen: Cousin- und arrangierte Ehen, Clan- und Dorfklischees.
 - Positionierung und Strenge sind Standardwerte, bis der Nutzer entscheidet. Nicht stillschweigend ändern.
