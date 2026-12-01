@@ -7,7 +7,7 @@ Analysen und Entscheidungsgrundlagen liegen in `analysen/`.
 
 - Alles Produktive läuft über den Skill **`halal-serie`** (`.claude/skills/halal-serie/SKILL.md`): Serie, Folge, Karte, Thumbnail, Erklärvideo.
 - Pflicht dort: `halal-richtlinie.md`, `story-standard.md`, `review-rubrik.md`.
-- Entscheidungen des Nutzers (Stand 01.12.2026): nur Deutsch, moderne Welt, Hintergrundmusik erlaubt, Plot auf Netflix-Niveau.
+- Entscheidungen des Nutzers (Stand 01.12.2026): nur Deutsch, moderne Welt, Hintergrundmusik erlaubt, Plot auf Netflix-Niveau, Kopftuch oder Abaya keine Pflicht (bescheidene Kleidung für alle).
 - Ausgeschlossen: Cousin- und arrangierte Ehen, Clan- und Dorfklischees.
 - Positionierung und Strenge sind Standardwerte, bis der Nutzer entscheidet. Nicht stillschweigend ändern.
 

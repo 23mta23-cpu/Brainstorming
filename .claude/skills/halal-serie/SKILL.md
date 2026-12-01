@@ -23,6 +23,7 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | Sprache | **Nur Deutsch** (Nutzer). Andere Sprachen erst nach ausdrücklichem Auftrag |
 | Welt | **Modernes Deutschland** (Nutzer). Keine Cousin- oder arrangierten Ehen, keine Clan- oder Dorfklischees (`story-standard.md` §1) |
 | Anspruch | **Plot auf Netflix-Niveau** (Nutzer). Freigabe erst ab Rubrik-Wert 7, Ziel 8+ |
+| Kleidung | **Kopftuch oder Abaya keine Pflicht** (Nutzer). Pro Figur in der Bibel festgelegt; bescheidene Kleidung für alle |
 | Musik | **Hintergrundmusik erlaubt** (Nutzer). Instrumental, unter Dialog 12–15 dB leiser, nur mit kommerziellen Rechten |
 | Positionierung | Standard: „Familienserie mit Werten", halal umgesetzt, ohne Halal-Etikett |
 | Strenge | Standard: Mainstream-familienfreundlich. Die ersten 10 Drehbücher liest eine religiös kundige Person gegen |

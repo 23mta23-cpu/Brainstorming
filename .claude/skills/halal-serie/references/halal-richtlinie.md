@@ -43,7 +43,9 @@ Lüge, Betrug, Neid, Intrige und Hochmut beim Gegenspieler sind der Motor der Sp
 
 - **Getränke:** Tee, Kaffee, Wasser, Saft, Ayran.
 - **Orte:** moderne Großstadt; Wohnung, Büro, Startup-Loft, Klinik, Kanzlei, Café (ohne Alkohol), Uni, Park, Auto, Tiefgarage.
-- **Kleidung:** locker, lange Ärmel und Hosen bzw. Röcke. Kopftuch, wo es zur Figur passt (Figurenentscheidung in der Bibel).
+- **Kleidung:** locker, lange Ärmel und Hosen bzw. Röcke, für alle Figuren.
+  - Kopftuch oder Abaya sind **keine Pflicht** (Nutzerentscheidung 01.12.2026).
+  - Wer eines trägt, legt die Bibel pro Figur fest, und dann konsequent in jedem Bild.
 
 ## 5. Prompt-Bausteine (in jedem Bild- und Videoprompt)
 

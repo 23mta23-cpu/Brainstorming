@@ -43,12 +43,17 @@ Die Entscheidung stützt sich auf Recherche vom 01.12.2026; Quellen im Chatberic
 
 | ID | Figur | Will / braucht | Geheimnis | Schwäche | Outfit-Sperrtext |
 |---|---|---|---|---|---|
-| yasmin | **Yasmin Kaya** (29), Gründerin und Chefin von Fernweg (Logistik-Startup) | Firma retten / Kontrolle abgeben, vertrauen lernen | hat im Pitch an Behr eine Wachstumszahl geschönt (Seite 12) | Kontrollzwang, lässt niemanden rein | camel wool coat over cream turtleneck, wide black trousers, white sneakers, navy hijab |
+| yasmin | **Yasmin Kaya** (29), Gründerin und Chefin von Fernweg (Logistik-Startup) | Firma retten / Kontrolle abgeben, vertrauen lernen | hat im Pitch an Behr eine Wachstumszahl geschönt (Seite 12) | Kontrollzwang, lässt niemanden rein | camel wool coat over cream turtleneck, wide black trousers, white sneakers, dark hair in a low bun, small gold earrings |
 | deniz | **Deniz Kaya** (22), ihr Bruder, Informatikstudent | raus aus Yasmins Schatten / um Hilfe bitten lernen | wird mit einem Deepfake erpresst und hat deshalb das Skript laufen lassen | Stolz | oversized grey hoodie, dark cargo trousers, black sneakers |
 | selma | **Dr. Selma Kaya** (54), Oberärztin Kardiologie, verwitwet | ihre Kinder schützen / die Wahrheit aussprechen | 2007 unterschrieb sie einen geschönten Todesbericht; seitdem zahlt sie anonym an die Witwe | schweigt zu lange | long dark-green coat over cream blouse, wide trousers, black hijab; at work: long-sleeved navy scrub top and trousers under the coat |
 | elias | **Elias Haddad** (31), IT-Forensiker, von Behr geschickt | das Geld finden, sauber arbeiten / der eigenen Familie ins Gesicht sehen | ab F10: weiß, dass NULL sein Bruder ist | Loyalität zum Bruder | charcoal wool coat, black knit sweater, dark trousers, thin metal glasses |
 | malik | **Malik Haddad** (34), „NULL", früher Sicherheitsingenieur einer Bank | dass die Schuldigen öffentlich gestehen / Frieden finden | bekommt Akte und Zugang von einem anonymen „Freund" (Behr) | Hass | black hooded parka, dark jeans, short beard, tired eyes |
 | behr | **Dr. Konstantin Behr** (58), Investor (Behr Capital), 2007 Oberarzt im Mainklinikum | seine Vergangenheit begraben, Fernweg billig übernehmen | gab 2007 die tödliche Anordnung, diktierte den Bericht, steuert Maliks Rache | Hochmut | navy three-piece suit, white shirt, no tie, silver hair, silver watch |
+
+**Kleidung:**
+- Kopftuch oder Abaya sind keine Pflicht (Nutzerentscheidung 01.12.2026).
+- Selma trägt Kopftuch, Yasmin nicht.
+- Bescheidene Kleidung (lange Ärmel, nicht eng, nicht kurz) gilt für alle Figuren, Frauen wie Männer.
 
 **Stimmen:** pro Figur eine feste TTS-Stimme. Wird im Piloten ausgewählt, der Nutzer hört gegen (Claude kann keinen Ton hören).
 
