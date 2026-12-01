@@ -25,6 +25,7 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | Anspruch | **Plot auf Netflix-Niveau** (Nutzer). Freigabe erst ab Rubrik-Wert 7, Ziel 8+ |
 | Kleidung | **Kopftuch oder Abaya keine Pflicht** (Nutzer). Pro Figur in der Bibel festgelegt; bescheidene Kleidung für alle |
 | Kosten | **Keine bezahlten Dienste oder APIs** (Nutzer, 01.12.2026). Weg A nur auf ausdrücklichen Wunsch; kein Key-Formular ohne diesen Wunsch |
+| Produktion | **KI-Szenen erzeugt der Nutzer auf dem Handy mit dem Gratis-Kontingent von Google Flow** (Nutzer, 01.12.2026; Weg A-frei unten). Claude schreibt Prompts, prüft Clips, macht Ton, Schnitt, Untertitel, Karten |
 | Musik | **Hintergrundmusik erlaubt** (Nutzer). Instrumental, unter Dialog 12–15 dB leiser, nur mit kommerziellen Rechten |
 | Positionierung | Standard: „Familienserie mit Werten", halal umgesetzt, ohne Halal-Etikett |
 | Strenge | Standard: Mainstream-familienfreundlich. Die ersten 10 Drehbücher liest eine religiös kundige Person gegen |
@@ -106,6 +107,22 @@ serien/<serie>/
 **Das Repo ist öffentlich.**
 - Ins Git kommen nur Texte und Anker-Bilder.
 - Große Medien nach jeder Folge auf Google Drive sichern (Drive-Connector). Der Cloud-Container ist vergänglich.
+
+## Weg A-frei: Google Flow auf dem Handy des Nutzers
+
+Quelle: Google-Flow-Hilfe (support.google.com/flow und /labs), gelesen am 01.12.2026. Vor jeder Staffel neu prüfen.
+
+- **Kontingent:** ohne Abo 50 Credits pro Tag, verfallen täglich. Zwischen 14 und 17 Uhr UTC kann Video ohne Abo gesperrt sein.
+- **Veo 3.1 Lite:** 4, 6 oder 8 s, 720p, 10 Credits pro Clip. Mit Ingredients (Figuren-Referenz) nur 8 s. Also 5 Clips pro Tag.
+- **Omni Flash 1.2:** 3–10 s, 360p 1 Credit/s, 720p 3 Credits/s. Text-, Frames-, Ingredients- und Video-zu-Video.
+- **Eingestellt am 05.12.2026:** Veo 3.1 Fast, Veo 3.1 Quality, Omni Flash 1.1. Verlängern (Extend) seit 05.11.2026 nur mit Abo.
+- **App und Web:** Deutschland unterstützt, ab 18. Frames-to-Video nur im Web. Im EWR keine Bearbeitung hochgeladener Videos und keine Avatare.
+- **Wasserzeichen:** unsichtbares SynthID immer. Sichtbares per Schalter „Visible watermarking" (Pflicht nur in Indien, Südkorea, Vietnam).
+- **Rechte:** laut Hilfe gelten die Google-Nutzungsbedingungen; Google beansprucht kein Eigentum. Vor einer Monetarisierung die Bedingungen selbst lesen. TikTok verlangt ein KI-Label.
+- **Übergabe:** Drive-Ordner per Link freigeben (Betrachter); Claude lädt per `curl`. Der Drive-Connector liefert Base64 in den Chat, für Videos zu groß.
+- **Stimmen:** Veo spricht die Zeile im Clip. Ob dieselbe Figur in mehreren Clips gleich klingt, klärt der Test. Stimm-Referenzen gibt es nur mit Ingredients.
+- **Muster und offene Fragen:** `serien/null/folgen/01/flow-test.md`.
+- **Danach:** Schritte 5–9 aus „Ablauf einer Folge" gelten unverändert. Pro Folge die KI-Einstellungen auf das Tageskontingent planen (Bildschirm-Inserts aus Code sparen Credits).
 
 ## Ablauf einer Folge (Weg A)
 
