@@ -24,13 +24,14 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | Welt | **Modernes Deutschland** (Nutzer). Keine Cousin- oder arrangierten Ehen, keine Clan- oder Dorfklischees (`story-standard.md` §1) |
 | Anspruch | **Plot auf Netflix-Niveau** (Nutzer). Freigabe erst ab Rubrik-Wert 7, Ziel 8+ |
 | Kleidung | **Kopftuch oder Abaya keine Pflicht** (Nutzer). Pro Figur in der Bibel festgelegt; bescheidene Kleidung für alle |
+| Kosten | **Keine bezahlten Dienste oder APIs** (Nutzer, 01.12.2026). Weg A nur auf ausdrücklichen Wunsch; kein Key-Formular ohne diesen Wunsch |
 | Musik | **Hintergrundmusik erlaubt** (Nutzer). Instrumental, unter Dialog 12–15 dB leiser, nur mit kommerziellen Rechten |
 | Positionierung | Standard: „Familienserie mit Werten", halal umgesetzt, ohne Halal-Etikett |
 | Strenge | Standard: Mainstream-familienfreundlich. Die ersten 10 Drehbücher liest eine religiös kundige Person gegen |
 
 ## Zwei Produktionswege (beide sind Animation)
 
-| | **Weg A: KI-Video (Hauptweg)** | **Weg B: Code-Animation** |
+| | **Weg A: KI-Video (kostenpflichtig, nur auf ausdrücklichen Wunsch)** | **Weg B: Code-Animation (kostenlos)** |
 |---|---|---|
 | Look | stilisiertes 3D, filmisch, ausdrucksstarke Gesichter | handgemaltes 2D (p5.brush), einfachere Figuren |
 | Lippen | vom Modell, synchron zum Ton | Mundbewegung aus dem Pegel der TTS-Stimme (noch zu bauen) |
@@ -38,10 +39,27 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | Risiko | KI-Fehler (Hände, Hintergrund, Halal-Ausreißer) → Prüfung je Clip | Renderzeit: hier gemessen **~10 s pro Bild** (4 CPU, ohne GPU), 90 s bei 24 fps ≈ 6 h mit einem Prozess |
 | Skills | dieser Skill plus API-Key | `code-animation` (ANIMATION_GUIDE.md) |
 
-**Empfehlung:**
-- Weg A für die Serie.
-- Weg B für Intros oder einen bewusst handgemachten Look, und nur, wenn der Nutzer ihn im Piloten besser findet.
-- Vor der ersten Staffel dieselbe 20-s-Szene in beiden Wegen als Pilot. Der Nutzer entscheidet nach dem Ansehen.
+**Stand 01.12.2026: Der Nutzer will nichts bezahlen.**
+- Kostenlos in dieser Cloud: Weg B (2D, einfachere Gesichter, Renderzeit in Stunden).
+- Kostenlos und näher am Kino-Look: nur mit offenen KI-Modellen auf einem eigenen PC des Nutzers mit NVIDIA-Grafikkarte (Weg C, steuerbar per Remote Control).
+- Ob ein solcher PC existiert, ist offen. Remote Control erst nach seinem Ja anfragen.
+- Lizenzen jedes Modells vor Nutzung auf der Modellkarte prüfen (siehe „Kostenlose Werkzeuge").
+
+## Kostenlose Werkzeuge (getestet am 01.12.2026 in dieser Cloud, nur CPU)
+
+| Zweck | Werkzeug | Lizenz | Messung / Hinweis |
+|---|---|---|---|
+| Stimme, männlich | Piper `de_DE-thorsten-high` | CC0 (Modellkarte) | verständlich; Firmenname als „Fern-Weg" schreiben (sonst „verwegt") |
+| Stimme, beide Geschlechter | Chatterbox Multilingual (`chatterbox-tts` 0.1.7, eigenes venv mit CPU-torch 2.6.0) | MIT; seit Aug. 2026 ohne Wartung | ~10–17 s Rechenzeit pro Zeile. Ohne Referenz klingt die Standardstimme tief (F0 ~110 Hz), für Frauen also eine **CC0-Referenz** nutzen (Piper `kerstin`, F0 ~158 Hz). Wiederholungs-Fehler kommen vor: jede Zeile per Whisper gegen das Skript prüfen und neu erzeugen |
+| Stimme, weiblich (Piper) | Piper `de_DE-kerstin-low` | CC0 | schwach: Zeile 2 unverständlich. Nur als Klon-Referenz nutzen |
+| Musik | als Code synthetisieren (Ansatz wie mg-styles-15 / lemo-opuscar) | eigener Code | noch nicht gebaut |
+
+**Nicht verwenden:**
+- XTTS v2 (CPML, nicht kommerziell), F5-TTS-Gewichte mit CC-BY-NC, MusicGen-Gewichte (nicht kommerziell)
+- Piper `mls`: liefert Unsinn
+- edge-tts: inoffizieller Microsoft-Zugang, rechtlich unsicher für monetarisierte Videos
+- Gratis-Stufen von Kling, Dreamina u. Ä.: Wasserzeichen, kommerzielle Nutzung eingeschränkt
+- Keine echte Stimme klonen (auch keine Common-Voice-Spender), nur CC0-Synthetik-Stimmen als Referenz.
 
 ## Bausteine
 
@@ -158,7 +176,7 @@ Pipeline von `vox-explainer` mit diesen Änderungen:
 - Halal-Richtlinie gilt.
 - Drehbuch nach Problem → Lösung → Fachbegriff.
 
-## API, Kosten, Werkzeuge
+## API, Kosten, Werkzeuge (nur Weg A: kostenpflichtig, nur auf ausdrücklichen Wunsch des Nutzers)
 
 - **Anbieter:** Ein Atlas-Cloud-Key (`ATLASCLOUD_API_KEY`) deckt Bild, Video, TTS, Musik und Spracherkennung ab.
 - **Key in Cloud-Sitzungen:**
