@@ -1,146 +1,170 @@
 ---
 name: halal-serie
-description: Produktionspipeline für fesselnde, halal-konforme KI-Kurzserien (Familiendrama, 9:16, TikTok) mit Zuschauer-Abstimmung am Folgenende, plus Erklärvideos (Format D). Nutze diesen Skill, sobald eine Serie, Folge, Figur, ein Drehbuch, eine Abstimmungskarte, ein Thumbnail oder ein Erklärvideo für dieses Projekt entstehen soll. Er verbindet die mitgelieferten Skills vox-explainer, bang-motion und claude-drawing und legt fest, wo deren Voreinstellungen überschrieben werden.
+description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf Netflix-Niveau (modernes Deutschland, 9:16, TikTok, nur Deutsch) mit Zuschauer-Abstimmung am Folgenende, plus Erklärvideos. Nutze diesen Skill, sobald eine Serie, Folge, Figur, ein Drehbuch, eine Abstimmungskarte, ein Thumbnail oder ein Erklärvideo für dieses Projekt entstehen soll. Er verbindet die mitgelieferten Skills (vox-explainer, bang-motion, claude-drawing, code-animation) und legt fest, wo deren Voreinstellungen überschrieben werden.
 ---
 
 # Halal-Serie: Produktionspipeline
 
-Ziel: Fortsetzungsserien von 60–90 s, die fesseln, ohne Freizügigkeit, Alkohol, Sex, Magie oder Ähnliches.
-Jede Folge endet mit einer A/B-Frage. Die nächste Folge erscheint innerhalb von 24 h und beginnt mit dem Ergebnis.
+**Ziel:**
+- Fortsetzungsserien von 60–90 s pro Folge, animiert (Bewegung, Mimik, Lippen, Ton), keine Standbilder mit Ton.
+- Spannend wie eine gute Streaming-Serie, ohne Freizügigkeit, Alkohol, Sex, Magie oder Ähnliches.
+- Jede Folge endet mit einer A/B-Frage. Die nächste Folge erscheint innerhalb von 24 h und beginnt mit dem Ergebnis.
 
-**Pflicht vor jedem Schritt:** `references/halal-richtlinie.md`.
-**Vorlagen** (Serienbibel, `script.json`, Folgenaufbau, Prompt-Bausteine, Messgrößen): `references/vorlagen.md`.
+**Pflichtlektüre vor jedem Schritt:**
+- `references/halal-richtlinie.md`: was erlaubt ist
+- `references/story-standard.md`: wie erzählt wird
+- `references/review-rubrik.md`: wann eine Folge fertig ist
+- `references/vorlagen.md`: Bibel, `script.json`, Folgenaufbau, Messgrößen
 
-## Was welcher Baustein kann und was nicht
+## Entscheidungen des Nutzers (01.12.2026) und Standards
 
-| Baustein | Einsatz hier | Grenze |
+| Punkt | Stand |
+|---|---|
+| Sprache | **Nur Deutsch** (Nutzer). Andere Sprachen erst nach ausdrücklichem Auftrag |
+| Welt | **Modernes Deutschland** (Nutzer). Keine Cousin- oder arrangierten Ehen, keine Clan- oder Dorfklischees (`story-standard.md` §1) |
+| Anspruch | **Plot auf Netflix-Niveau** (Nutzer). Freigabe erst ab Rubrik-Wert 7, Ziel 8+ |
+| Musik | **Hintergrundmusik erlaubt** (Nutzer). Instrumental, unter Dialog 12–15 dB leiser, nur mit kommerziellen Rechten |
+| Positionierung | Standard: „Familienserie mit Werten", halal umgesetzt, ohne Halal-Etikett |
+| Strenge | Standard: Mainstream-familienfreundlich. Die ersten 10 Drehbücher liest eine religiös kundige Person gegen |
+
+## Zwei Produktionswege (beide sind Animation)
+
+| | **Weg A: KI-Video (Hauptweg)** | **Weg B: Code-Animation** |
 |---|---|---|
-| **Claude** (dieser Skill) | Serienbibel, Drehbuch, Abstimmung, Halal-Prüfung, Schnittplan | – |
-| **vox-explainer** | Erklärvideos (Format D) komplett. Für Drama: Prinzipien „Stimme zuerst", Stil-Anker, Projektordner, ffmpeg-Rezepte | Nur ein Erzähler, Bewegung bewusst minimal, 16:9-Voreinstellung |
-| **bang-motion** | Serien-Intro, Ergebniskarte, Endkarte mit Frage, Rückblick, animierte Texte | Keine Dialogszenen mit Lippenbewegung |
-| **claude-drawing** | Thumbnails, Titelkarten, Hintergründe | Keine konsistenten Figuren in Spielszenen |
-| **Videomodell mit Ton** (extern, API-Key nötig) | **Die eigentlichen Szenen mit Dialog** | Kosten pro Sekunde; Stimm-Konsistenz muss getestet werden |
+| Look | stilisiertes 3D, filmisch, ausdrucksstarke Gesichter | handgemaltes 2D (p5.brush), einfachere Figuren |
+| Lippen | vom Modell, synchron zum Ton | Mundbewegung aus dem Pegel der TTS-Stimme (noch zu bauen) |
+| Kosten | Videomodell pro Sekunde (siehe unten) plus TTS | kein Videomodell; TTS trotzdem nötig |
+| Risiko | KI-Fehler (Hände, Hintergrund, Halal-Ausreißer) → Prüfung je Clip | Renderzeit: hier gemessen **~10 s pro Bild** (4 CPU, ohne GPU), 90 s bei 24 fps ≈ 6 h mit einem Prozess |
+| Skills | dieser Skill plus API-Key | `code-animation` (ANIMATION_GUIDE.md) |
 
-**Die Dialogszenen kommen nicht aus den drei Repos.** Ohne API-Key für ein Videomodell gibt es keine Drama-Folge, nur Karten, Thumbnails und Erklärvideos.
+**Empfehlung:**
+- Weg A für die Serie.
+- Weg B für Intros oder einen bewusst handgemachten Look, und nur, wenn der Nutzer ihn im Piloten besser findet.
+- Vor der ersten Staffel dieselbe 20-s-Szene in beiden Wegen als Pilot. Der Nutzer entscheidet nach dem Ansehen.
 
-## Gesetzte Standards
+## Bausteine
 
-Diese drei Punkte gelten, bis der Nutzer anders entscheidet. Abweichungen gehören in `bibel.md`.
-
-1. **Musik:** keine Instrumentalmusik. Nur Atmosphäre, Geräusche, Percussion oder Gesang ohne Instrumente (Nasheed-Stil). Bei vox-explainer entfällt Stufe 5.
-2. **Positionierung:** „Familienserie mit Werten", halal umgesetzt, aber ohne Halal-Etikett.
-3. **Strenge:** Mainstream-familienfreundlich nach der Richtlinie. Die ersten 10 Drehbücher liest eine religiös kundige Person gegen.
+| Baustein | Einsatz | Grenze |
+|---|---|---|
+| **Claude** (dieser Skill) | Bibel, Drehbuch, Abstimmung, Halal-Prüfung, Schnitt, Review | – |
+| **Videomodell mit Ton** (Weg A, API-Key) | Dialogszenen | Kosten; Stimm-Konsistenz testen |
+| **vox-explainer** | Erklärvideos komplett. Für Drama die Prinzipien: Stimme zuerst, Stil-Anker, Projektordner, Musik-Bett (MiniMax), ffmpeg-Rezepte | Nur ein Erzähler, 16:9-Voreinstellung |
+| **bang-motion** | Serien-Intro, Ergebnis- und Endkarte, Rückblick, animierte Texte | Keine Dialogszenen |
+| **code-animation** | Weg B | Renderzeit, einfacher Look; Clawd darf nicht vorkommen |
+| **claude-drawing** | Thumbnails, Titelkarten, Hintergründe | Keine Spielszenen mit Figuren |
+| **lemo-opuscar** (Plugin, siehe CLAUDE.md) | 99 Code-Filmstile für Intros oder Erklärvideos | Dokumente CC BY-NC, deshalb nicht ins Repo kopiert |
 
 ## Überschreibungen der mitgelieferten Skills
 
-- **Format:** immer 1080×1920, 30 fps. vox-explainer und bang-motion stehen sonst auf 1920×1080.
-- **Export von bang-motion:** `scripts/export-mp4.cjs` nutzen (Playwright, 9:16). Nicht `bang-motion/scripts/export-frames.mjs`, das braucht puppeteer und ist fest auf 1920×1080.
-- **Stimmen:** pro Figur und Sprache genau eine feste Stimme, eingetragen in `bibel.md`. vox-explainer kennt nur einen Erzähler.
-- **Musik:** siehe Standard 1. Das Musik-Bett von vox-explainer nie verwenden.
+- **Format:** immer 1080×1920, 30 fps. vox-explainer, bang-motion und code-animation stehen sonst auf 1920×1080.
+- **Export von bang-motion:** `scripts/export-mp4.cjs` (Playwright). Nicht `bang-motion/scripts/export-frames.mjs` (puppeteer, fest 16:9).
+- **Stimmen:** pro Figur genau eine feste Stimme, eingetragen in `bibel.md`. vox-explainer kennt nur einen Erzähler.
+- **Musik:** vox-explainer Stufe 5 (`is_instrumental: true`) ist erlaubt. Alternativ Musik als Code synthetisiert. Nie Chart-Titel.
 
 ## Ordnerstruktur pro Serie
 
 ```
 serien/<serie>/
-├── bibel.md                 # Figuren, Stimmen, Outfit-Text, Orte, Namen je Sprache, Strenge
-├── figuren/<figur>.png      # Anker-Referenzbild je Figur (nicht im Git)
+├── bibel.md                 # Figuren, Stimmen, Outfit-Sperrtexte, Orte, Saaten, Staffelfrage
+├── beatsheet.md             # eine Zeile pro Folge (story-standard.md §4)
+├── figuren/<figur>.png      # Anker-Referenzbilder (im Git: klein halten)
+├── orte/<ort>.png
 └── folgen/NN/
-    ├── script.json          # Zeilen, Einstellungen, Abstimmung (Schema in vorlagen.md)
+    ├── script.json          # Schema in vorlagen.md
     ├── prompts.log          # jeder Prompt plus API-Antwort
-    ├── qa.md                # Halal- und Technikprüfung je Clip
-    ├── audio/vo/            # zeile_NN.mp3 + vo_durations.json   (nicht im Git)
-    ├── frames/ clips/ karten/ subs/ final/                     (nicht im Git)
+    ├── qa.md                # Halal, Technik, Rubrik, Messgrößen
+    ├── audio/ frames/ clips/ karten/ subs/ final/    (nicht im Git)
 ```
 
-Das Repo ist **öffentlich**:
-- Ins Git gehören nur Texte (Bibel, Skripte, QA-Notizen).
-- Medien, API-Keys und fremdes Material bleiben draußen. `.gitignore` deckt die Medienordner ab.
+**Das Repo ist öffentlich.**
+- Ins Git kommen nur Texte und Anker-Bilder.
+- Große Medien nach jeder Folge auf Google Drive sichern (Drive-Connector). Der Cloud-Container ist vergänglich.
 
-## Ablauf einer Folge
+## Ablauf einer Folge (Weg A)
 
-**0. Serienbibel (einmal pro Serie).**
-- Pro Figur festlegen: Rolle, Ziel, Geheimnis, Stimme je Sprache, **Outfit-Sperrtext** (wörtlich in jeden Prompt), Anker-Referenzbild.
-- Orte als Anker-Bilder.
-- Vorlage in `vorlagen.md`.
+**0. Bibel und Beatsheet (einmal pro Staffel).**
+- Nach `story-standard.md`; Vorlage in `vorlagen.md`.
+- Pro Figur ein Anker-Bild: Text-zu-Bild, dann Bild-Bearbeitung für Varianten.
+- Der Nutzer gibt Logline, Figuren und Beatsheet frei.
 
 **1. Drehbuch (Claude, kostenlos).**
-- `script.json` nach dem 90-Sekunden-Aufbau in `vorlagen.md`.
-- Pro Einstellung eine Dialogzeile, 2–6 s.
-- Am Ende eine Abstimmung mit zwei moralisch echten Optionen.
-- **Halal-Prüfung des Drehbuchs, bevor ein bezahlter Aufruf läuft.**
+- `script.json` nach dem Folgenaufbau.
+- Selbstprüfung gegen Story-Standard und Rubrik-Dimension `story`. Unter 8 wird überarbeitet.
+- **Halal-Prüfung, bevor ein bezahlter Aufruf läuft.**
 
 **2. Stimmen zuerst** (Prinzip aus vox-explainer).
 - Jede Zeile per TTS mit der festen Stimme der Figur erzeugen.
-- Mit `ffprobe` die Dauer messen und in `vo_durations.json` eintragen.
-- Die Sprachdauer ist der Takt für alles Weitere.
+- Dauer mit `ffprobe` messen und in `vo_durations.json` eintragen. Die Sprachdauer ist der Takt.
 
 **3. Schlüsselbilder** (Stil-Anker aus vox-explainer Stufe 3).
-- Pro Einstellung ein Bild mit Bild-Bearbeitung plus Referenzen: Figuren-Anker, Ort-Anker, vorheriges Bild.
-- Jeder Prompt enthält den Stil-Baustein, den Halal-Baustein und die Outfit-Sperrtexte.
+- Pro Einstellung Bild-Bearbeitung mit Figuren-Anker, Ort-Anker und vorherigem Bild.
+- In jeden Prompt: Stil-Baustein, Halal-Baustein, Outfit-Sperrtexte.
 - Jedes Bild ansehen, bevor es weitergeht.
 
-**4. Clips** (Videomodell mit Ton, 9:16).
-- **Bevorzugt:** Referenz-zu-Video mit Schlüsselbild **und der TTS-Zeile als Audio-Referenz**. Dann bleibt die Stimme konsistent. Ob das Modell die Lippen sauber auf fremdes Audio synchronisiert, **im ersten Lauf an 3 Clips testen**.
-- **Ausweichweg:** Bild-zu-Video mit eigenem Ton und der Dialogzeile wörtlich im Prompt. Stimmen können dann zwischen Clips schwanken.
-- Clip-Länge = Zeilendauer + 0,3–0,5 s.
-- Alle Aufträge gleichzeitig abschicken, dann abfragen. Etwa 30–50 % Neuversuche einplanen.
+**4. Clips** (9:16).
+- **Bevorzugt:** Referenz-zu-Video mit Schlüsselbild und der TTS-Zeile als Audio-Referenz, damit die Stimme konsistent bleibt.
+  - Ob das Modell die Lippen sauber auf fremdes Audio legt, im Piloten an 3 Clips testen.
+- **Ausweichweg:** Bild-zu-Video mit eigenem Ton, die Dialogzeile wörtlich im Prompt.
+- **Länge:** Zeilendauer + 0,3–0,5 s.
+- Alle Aufträge gleichzeitig abschicken, 30–50 % Neuversuche einplanen.
 
 **5. Halal- und Sichtprüfung je Clip.**
-- Ergebnis in `qa.md` eintragen.
-- Typische Ausreißer: Weingläser, Bar im Hintergrund, enge oder kurze Kleidung, Körperkontakt, Kreuzzeichen oder andere Symbole, verzerrte Schrift.
-- Durchgefallene Clips neu erzeugen. Kein Wegschneiden mit Tricks.
+- Kontaktbogen ansehen, Ergebnis in `qa.md`.
+- Typische Ausreißer: Weingläser, Bar im Hintergrund, enge Kleidung, Körperkontakt, Symbole, verzerrte Schrift, Hände.
+- Durchgefallene Clips neu erzeugen.
 
 **6. Karten** (bang-motion).
-- Vorlage `assets/abstimmung-9x16.html`, gesteuert über URL-Parameter:
-  - Ergebniskarte: `?modus=ergebnis&frage=…&a=…&b=…&pa=73&teil=4`
+- Vorlage `assets/abstimmung-9x16.html`:
+  - Ergebniskarte: `?modus=ergebnis&a=…&b=…&pa=73&teil=4`
   - Endkarte: `?modus=frage&frage=…&a=…&b=…&teil=4`
-  - Sprache: `&lang=de|tr|ar` (`ar` = rechts nach links)
-- Rendern mit `node scripts/export-mp4.cjs <html?params> karten/ergebnis.mp4`.
-- Dauer: ca. 0,5 s pro Bild, eine 4-Sekunden-Karte also gut 1 Minute. Getestet in de und ar (rechts nach links).
-- Ein Serien-Intro (2–3 s, in jeder Folge gleich) baust du nach `bang-motion/SKILL.md` als Opener-Variante, aber in 9:16.
+  - Akzentfarbe: `&akzent=e8a33d`
+- Rendern: `node scripts/export-mp4.cjs "<html?params>" karten/x.mp4`. Etwa 0,5 s pro Bild, eine Karte also gut 1 Minute.
+- Ein Serien-Intro (2–3 s, in jeder Folge gleich) nach `bang-motion/SKILL.md`, in 9:16.
 
 **7. Schnitt** (ffmpeg; Rezepte in `vox-explainer/references/ffmpeg-assembly.md`, auf 1080×1920 umgestellt).
-- **Reihenfolge:** Ergebniskarte (nicht in Folge 1) → Szenen → Endkarte.
+- **Reihenfolge:** Ergebniskarte (ab Folge 2) → Szenen → Endkarte.
 - **Ton:**
-  - Dialogspur plus Atmosphäre und Geräusche, keine Musik.
+  - Dialog plus Geräusche plus Musik-Bett.
+  - Musik unter Dialog 12–15 dB leiser (Sidechain).
   - Lautheit `loudnorm=I=-14:TP=-1.5:LRA=11`.
 - **Untertitel:**
-  - Ein Wort pro Einblendung, groß, fett, Mitte des unteren Drittels.
-  - Wortzeiten mit `faster-whisper` (`word_timestamps=True`) aus der fertigen Dialogspur.
-  - Daraus eine `.ass`-Datei machen und per libass einbrennen.
-  - Lässt sich der Text nicht lesen, mit dem Original aus `script.json` korrigieren.
+  - Erzeugen: `python3 scripts/wortuntertitel.py final/dialog.wav subs/folge.ass --akzent Yasmin,Deniz`. Erst `pip install faster-whisper`. Das Skript dekodiert per ffmpeg, weil PyAV hier bricht.
+  - Einbrennen: `subtitles=subs/folge.ass:fontsdir=<dieser Skill>/assets/fonts`. Ohne `fontsdir` ersetzt libass Rubik ohne Warnung.
 - **Einblendung** „Teil N" in den ersten 3 s.
-- **Ausgabe:** H.264, CRF 18, AAC 192k, `-movflags +faststart`.
+- **Ausgabe:** H.264, CRF 18, AAC 192k, `+faststart`.
 
-**8. Endprüfung.** Lippensynchronität, Untertitel-Timing, Lautheit, Halal-Liste noch einmal über das fertige Video, Länge über 60 s.
+**8. Review** nach `review-rubrik.md`.
+- Freigabe: Technik und Halal bestanden, jede Dimension mindestens 7.
+- Sonst Korrekturliste umsetzen und neu prüfen.
 
-**9. Lokalisierung** (TR, AR).
-- Namen und Texte nach der Tabelle in `bibel.md`, neue TTS-Zeilen, neue Untertitel, Karten mit `lang=`.
-- Clips entweder **neu erzeugen** (lippensynchron, Kosten ×1 je Sprache) oder **nur den Ton tauschen** (billig, Lippen passen nicht).
-- Welche Variante, entscheidet ein Test an Folge 1.
-
-**10. Veröffentlichen und auswerten.**
+**9. Veröffentlichen, auswerten, sichern.**
 - Kommentare zählen (A/B) und das Ergebnis in die nächste `script.json` übernehmen.
-- Messgrößen siehe `vorlagen.md`.
+- Messgrößen in `qa.md`.
+- Medien auf Google Drive sichern.
+
+**Weg B (Code-Animation):**
+- Schritte 0–2 und 6–9 gleich.
+- Statt 3–5: Szenen nach `code-animation/ANIMATION_GUIDE.md` bauen, eigene Figuren, auf 9:16 umstellen (siehe dortige SKILL.md).
+- Mundbewegung aus dem Pegelverlauf jeder TTS-Zeile; dieses Hilfsmittel wird im Piloten gebaut.
+- Bilder parallel rendern (`--frames --workers=4`), dann Schnitt wie Schritt 7.
 
 ## Erklärvideos (Format D)
 
 Pipeline von `vox-explainer` mit diesen Änderungen:
 - 1080×1920.
-- Stufe 5 (Musik) entfällt.
 - Eine feste Erzählstimme.
+- Musik-Bett erlaubt.
 - Halal-Richtlinie gilt.
-- Das Drehbuch folgt der Logik Problem → Lösung → Fachbegriff.
+- Drehbuch nach Problem → Lösung → Fachbegriff.
 
-## API und Kosten
+## API, Kosten, Werkzeuge
 
-- **Anbieter:** Ein Atlas-Cloud-Key (`ATLASCLOUD_API_KEY`) deckt Bild, Video, TTS und Spracherkennung ab.
+- **Anbieter:** Ein Atlas-Cloud-Key (`ATLASCLOUD_API_KEY`) deckt Bild, Video, TTS, Musik und Spracherkennung ab.
 - **Key in Cloud-Sitzungen:**
-  - Per `request_credential` für den Host `api.atlascloud.ai` anfordern.
-  - Den Key nie in Dateien schreiben oder committen.
-  - Er wird erst gebraucht, wenn wirklich generiert wird.
-- **Vor dem ersten bezahlten Aufruf jeder Sitzung** Modell-IDs, Preise, Längen und 9:16-Support auf atlascloud.ai/models prüfen. Die Liste unten ist nur ein Ausgangspunkt.
-- **Stand Dez. 2026, laut Modellseite** (Seite 1 von 12; Sprachunterstützung für DE/TR/AR noch nicht bestätigt):
+  - Per `request_credential` für `api.atlascloud.ai` anfordern, aber erst nach Zustimmung des Nutzers zu Kosten und Budget.
+  - Nie in Dateien schreiben.
+- **Vor dem ersten bezahlten Aufruf jeder Sitzung** Modell-IDs, Preise, Längen und 9:16-Support auf atlascloud.ai/models prüfen.
+- **Kandidaten** (Stand 01.12.2026, nur Seite 1 von 12 der Modellliste gelesen):
 
 | Zweck | Kandidat | Angabe auf der Seite |
 |---|---|---|
@@ -149,7 +173,12 @@ Pipeline von `vox-explainer` mit diesen Änderungen:
 | Clip mit Ton | Gemini Omni 1.1 Flash I2V | eigener Ton, ca. 0,10 $/s |
 | Clip mit Ton, 9:16 bestätigt | MiniMax H3-Developer | mit Ton, 16:9 / 9:16 / 1:1, ca. 0,12 $/s |
 | Schlüsselbilder | Seedream 5.0 Pro text-to-image / edit | ca. 0,05–0,09 $/Bild |
-| TTS | Seed Audio 1.0 (Stimmklon aus Referenzen), ElevenLabs, MiniMax Speech, Gemini TTS, xAI TTS | Sprachen je Modell prüfen |
+| TTS | Seed Audio 1.0 (Stimmklon), ElevenLabs, MiniMax Speech, Gemini TTS, xAI TTS | deutsche Stimmen im Piloten anhören |
+| Musik | MiniMax Music (vox-explainer Stufe 5) | instrumental |
 
-- **Kostenschätzung pro Folge (Annahme, nicht gemessen):** 15–20 Clips à ~5 s mal 2–2,5 Versuche ergeben 150–250 s, also ca. 12–35 $. Dazu kommen ca. 1–2 $ für Bilder.
-- **Vor Stufe 3 dem Nutzer die Kosten nennen.**
+- **Kostenschätzung pro Folge (Annahme, nicht gemessen):** 15–20 Clips à ~5 s mal 2–2,5 Versuche ergeben 150–250 s, also ca. 12–35 $. Dazu ca. 1–3 $ für Bilder, TTS und Musik.
+- **Vor Schritt 3 dem Nutzer die Kosten nennen.**
+- **Andere Werkzeuge:**
+  - **Open Higgsfield:** kostenlose Oberfläche, aber nur für einen bezahlten Plattform-Key. Gut für manuelle Tests, nicht für die Pipeline.
+  - **VoiceStudio** (AGPL): kostenlose lokale TTS, aber nur auf dem eigenen PC des Nutzers. Diese Cloud-Sitzung erreicht dessen localhost nicht.
+- **Offen für später:** Arabische Untertitel über libass zeigen hier Kästchen statt Schrift (Stand 01.12.2026). Erst relevant, wenn andere Sprachen beauftragt werden.

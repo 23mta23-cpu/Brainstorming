@@ -1,6 +1,6 @@
 # Halal-Richtlinie
 
-Gilt für Drehbuch, Bild, Clip, Ton, Karte, Thumbnail, Beschreibung und Hashtags.
+Gilt für Drehbuch, Bild, Clip, Ton, Karte, Thumbnail, Beschreibung und Hashtags. Sprache: nur Deutsch (Nutzerentscheidung 01.12.2026).
 
 **Strenge:** Mainstream-familienfreundlich (Standard).
 - Gelehrte sind sich nicht in allem einig, etwa bei Musik, bei der Darstellung von Frauen und bei Animation von Lebewesen.
@@ -22,7 +22,7 @@ Gilt für Drehbuch, Bild, Clip, Ton, Karte, Thumbnail, Beschreibung und Hashtags
 | Gewalt | Blut, Folter, Gewalt als Spaß |
 | Werte | Respektlosigkeit gegenüber Eltern als Gewinnerstrategie, Rache als Happy End, Lüge oder Betrug, die belohnt werden |
 | Geld | Zinsgeschäfte als Weg zum Erfolg (Schulden als Problem sind erlaubt) |
-| Musik | Instrumentalmusik (Standard). Erlaubt: Atmosphäre, Geräusche, Percussion, Gesang ohne Instrumente |
+| Musik | Songs mit Gesang/Texten, Chart-Titel, Musik ohne kommerzielle Nutzungsrechte. **Erlaubt (Nutzerentscheidung 01.12.2026):** instrumentale Hintergrundmusik, unter Dialog abgesenkt |
 
 ## 2. Erlaubt, aber nur mit Folgen
 
@@ -30,17 +30,18 @@ Lüge, Betrug, Neid, Intrige und Hochmut beim Gegenspieler sind der Motor der Sp
 - Die Geschichte belohnt sie nie: Es folgen Konsequenzen, Reue oder Vergebung.
 - Streit zwischen Familienmitgliedern ist erlaubt, ohne Demütigung der Eltern.
 
-## 3. Romantik nach Halal-Regeln
+## 3. Gefühle und Beziehungen (moderne Welt)
 
-- Kennenlernen über die Familien.
+- Romantik ist Nebenstrang, nie Hauptmotor. Kein Körperkontakt zwischen Nicht-Verheirateten.
+- Ehepaare dürfen sich die Hand halten.
 - Spannung durch Zurückhaltung: ein Blick, ein Zögern, ein Gespräch im Beisein anderer.
-- Antrag beim Vater oder der Familie.
-- Kein Körperkontakt vor der Ehe. Ehepaare dürfen sich die Hand halten.
+- Nicht erzählen: Verwandten-/Cousin-Ehe, arrangierte Ehe, Brautwerbung über die Familien.
+  Weitere Story-Ausschlüsse stehen in `story-standard.md` §1.
 
 ## 4. Getränke, Orte, Kleidung (Standardbild)
 
 - **Getränke:** Tee, Kaffee, Wasser, Saft, Ayran.
-- **Orte:** Wohnung, Familienbetrieb, Büro, Laden, Moschee-Vorhof (respektvoll), Park, Hochzeitssaal ohne Tanzfläche.
+- **Orte:** moderne Großstadt; Wohnung, Büro, Startup-Loft, Klinik, Kanzlei, Café (ohne Alkohol), Uni, Park, Auto, Tiefgarage.
 - **Kleidung:** locker, lange Ärmel und Hosen bzw. Röcke. Kopftuch, wo es zur Figur passt (Figurenentscheidung in der Bibel).
 
 ## 5. Prompt-Bausteine (in jedem Bild- und Videoprompt)

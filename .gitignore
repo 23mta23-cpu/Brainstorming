@@ -1,8 +1,6 @@
 .claude-flow/
 .swarm/
-# Serienproduktion: öffentliches Repo, nur Texte committen (Bibel, Skripte, QA)
-serien/**/figuren/
-serien/**/orte/
+# Serienproduktion: öffentliches Repo. Texte und Anker-Bilder (figuren/, orte/) ins Git, große Medien nicht (Backup: Google Drive)
 serien/**/audio/
 serien/**/frames/
 serien/**/clips/
@@ -12,3 +10,4 @@ serien/**/final/
 *.mp4
 *.mp3
 *.wav
+node_modules/

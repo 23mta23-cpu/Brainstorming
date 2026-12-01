@@ -1,19 +1,20 @@
 # Brainstorming: Halal-Kurzserien und Erklärvideos für TikTok
 
-Ziel sind fesselnde Fortsetzungsserien (Familiendrama, 9:16) mit Zuschauer-Abstimmung, halal umgesetzt, dazu Erklärvideos.
+Ziel sind fesselnde Fortsetzungsserien auf Netflix-Niveau: modernes Deutschland, animiert, 9:16, nur Deutsch, halal, mit Zuschauer-Abstimmung. Dazu Erklärvideos.
 Analysen und Entscheidungsgrundlagen liegen in `analysen/`.
 
 ## Einstieg
 
-- Jede Serie, Folge, Karte, jedes Thumbnail und jedes Erklärvideo läuft über den Skill **`halal-serie`** (`.claude/skills/halal-serie/SKILL.md`).
-- `references/halal-richtlinie.md` ist Pflicht, für Drehbuch, Bild, Ton und Text.
-- Offene Entscheidungen des Nutzers (Musik, Positionierung, Strenge) stehen dort als Standard. Nicht stillschweigend ändern.
+- Alles Produktive läuft über den Skill **`halal-serie`** (`.claude/skills/halal-serie/SKILL.md`): Serie, Folge, Karte, Thumbnail, Erklärvideo.
+- Pflicht dort: `halal-richtlinie.md`, `story-standard.md`, `review-rubrik.md`.
+- Entscheidungen des Nutzers (Stand 01.12.2026): nur Deutsch, moderne Welt, Hintergrundmusik erlaubt, Plot auf Netflix-Niveau.
+- Ausgeschlossen: Cousin- und arrangierte Ehen, Clan- und Dorfklischees.
+- Positionierung und Strenge sind Standardwerte, bis der Nutzer entscheidet. Nicht stillschweigend ändern.
 
 ## Öffentliches Repo
 
-- Keine API-Keys, keine Medien (Bilder, Clips, Audio; siehe `.gitignore`), keine personenbezogenen Daten.
-- Kein fremdes Material, also auch keine Frames aus analysierten Fremdvideos.
-- Keys in Cloud-Sitzungen nur über die Credential-Anfrage, nie in Dateien.
+- Keine API-Keys, keine großen Medien (siehe `.gitignore`; Backup auf Google Drive), keine personenbezogenen Daten, kein fremdes Material.
+- Keys in Cloud-Sitzungen nur über die Credential-Anfrage und erst nach Zustimmung des Nutzers zu den Kosten.
 
 ## Mitgelieferte Skills
 
@@ -22,12 +23,20 @@ Alle unter MIT-Lizenz, je mit `LICENSE`. Kopiert und gekürzt am 01.12.2026:
 | Skill | Upstream | Commit | Gekürzt um |
 |---|---|---|---|
 | `vox-explainer` | github.com/CK42BB/vox-explainer-skill | 7003225 | nichts |
-| `bang-motion` | github.com/bangtutorial/bang-motion | c1aa65e | `docs/gallery` (README-Bilder fehlen daher) |
-| `claude-drawing` | github.com/cloveric/claude-drawing-skill | 6af36dc | Beispielbilder und GIFs, `docs/thumbs`. Original-SKILL.md (720 KB) ist jetzt `REFERENCE.md`, neue Kurz-SKILL.md mit ASCII-Namen |
+| `bang-motion` | github.com/bangtutorial/bang-motion | c1aa65e | `docs/gallery` |
+| `claude-drawing` | github.com/cloveric/claude-drawing-skill | 6af36dc | Beispielbilder und GIFs, `docs/thumbs`. Original-SKILL.md jetzt `REFERENCE.md`, neue Kurz-SKILL.md |
+| `code-animation` | github.com/JohnHeibel/ClaudeAnimationBase | 0ac8bf2 | `docs/` (Model-Sheets). Clawd gehört Anthropic, nur für Tests |
 
-**Aktualisieren:** Upstream neu klonen und dieselben Kürzungen anwenden. Die Anpassungen für dieses Projekt stehen nur in `halal-serie`, nie in den Fremd-Skills.
+- Die Review-Rubrik in `halal-serie` ist angelehnt an `rubric.md` aus github.com/Vincentwei1021/mg-styles-15 (MIT).
+- **Aktualisieren:** Upstream neu klonen, dieselben Kürzungen anwenden. Projekt-Anpassungen nur in `halal-serie`.
 
-## Bewusst nicht übernommen
+## Nur verwiesen, nicht kopiert
 
-- **REA** (`npm i -g rea-agents`): analysiert Programme und Apps, keine Videos.
-- **Ruflo-Kreativ-Skills** (copywriting, creative-director, brandkit): liegen im Repo `23mta23-cpu/Ruflo` und werden bei Bedarf von dort geholt.
+| Repo | Warum nicht kopiert | Nutzung |
+|---|---|---|
+| lemomo-ai/lemo-opuscar (99 Code-Filmstile) | Dokumente unter CC BY-NC, 257 MB. Selbst gemachte Filme dürfen kommerziell genutzt werden | Als Plugin: `claude plugin marketplace add lemomo-ai/lemo-opuscar`, dann `claude plugin install lemo-opuscar@lemolab`. In Cloud-Sitzungen lädt sich der Marketplace nicht automatisch aus den Projekteinstellungen |
+| debpalash/VoiceStudio (lokale TTS) | AGPL, Desktop-App | Kostenlose Stimmen nur auf dem PC des Nutzers (`localhost:3900`). Diese Cloud-Sitzung erreicht das nicht |
+| wide-trace/open-higgsfield | keine Lizenzdatei | Kostenlose Oberfläche für einen **bezahlten** Plattform-Key, gut für manuelle Tests |
+| morluto/rea | – | Analysiert Programme und Apps, keine Videos |
+| Ruflo-Kreativ-Skills (`23mta23-cpu/Ruflo`) | – | Bei Bedarf von dort holen (copywriting, creative-director, brandkit) |
+| every-app/open-seo, AppFlowy, OpenWhispr | – | Für die Videoproduktion nicht relevant |
