@@ -1,7 +1,7 @@
 # Wählt je Zeile den besten Stimm-Versuch: Whisper-Abschrift gegen Drehbuch (fängt Wiederholungs-Fehler),
 # Grundfrequenz (F0) je Figur getrennt? Schneidet Stille ab und legt die Wahl als pilot/voices/<name>.wav ab.
 #   python3 stimmen_pruefen.py <versuche-ordner>
-import os, re, subprocess, sys, numpy as np
+import glob, os, re, subprocess, sys, numpy as np
 from faster_whisper import WhisperModel
 HIER = os.path.dirname(os.path.abspath(__file__))
 SOLL = {'d1': 'Hier ist Deniz. Sprich nach dem Piep. Oder lass es.', 'y4': 'Deniz. Ruf mich an. Sofort.', 'y5': 'Deniz?',
@@ -21,7 +21,10 @@ def f0(a):   # Median der Grundfrequenz stimmhafter 40-ms-Fenster (Autokorrelati
         k = lo + np.argmax(r[lo:hi]);
         if r[k] > .3 * r[0]: out.append(SR / k)
     return float(np.median(out)) if out else 0.0
-def woerter(s): return re.sub(r'[^a-zäöüß ]', ' ', s.lower().replace('3:12', 'drei uhr zwölf')).split()
+DENIZ = {'denise', 'denis', 'dennis', 'denies'}   # Schreibweisen von Whisper für eine richtige Aussprache; „Denitz“ zählt als Fehler
+def woerter(s):
+    w = re.sub(r'[^a-zäöüß0-9 ]', ' ', s.lower().replace('3:12', 'drei uhr zwölf').replace(' 3 ', ' drei ').replace(' 12', ' zwölf')).split()
+    return ['deniz' if x in DENIZ else x for x in w]
 def fehler(a, b):   # Wort-Editierdistanz
     d = list(range(len(b) + 1))
     for i, x in enumerate(a, 1):
@@ -32,9 +35,8 @@ wm = WhisperModel('small', device='cpu', compute_type='int8')
 ordner = sys.argv[1]; os.makedirs(f'{HIER}/pilot/voices', exist_ok=True)
 for name, text in SOLL.items():
     best = None
-    for v in (1, 2):
-        p = f'{ordner}/{name}_v{v}.wav'
-        if not os.path.exists(p): continue
+    for p in sorted(glob.glob(f'{ordner}/{name}_v*.wav')):
+        v = p.rsplit('_v', 1)[1][:-4]
         a = lade(p); erk = ' '.join(s.text for s in wm.transcribe(a, language='de')[0]).strip()
         f = fehler(woerter(erk), woerter(text)); dauer = len(a) / SR
         print(f'{name}_v{v}: {dauer:.2f} s, F0 {f0(a):.0f} Hz, Fehler {f}, „{erk}“')
