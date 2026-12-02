@@ -39,7 +39,7 @@ CLIP = {10: ('e10', 'k10', False), 11: ('e11', 'k5', True), 13: ('e13', 'k13', T
 
 # Bewegungs-Prompts für FastWan (wie im Piloten: Figur beschreiben, Handlung, Kamera, Stil). Lippen-Einstellungen: Figur spricht.
 YAS = 'A woman with dark hair in a low bun, small gold stud earrings, camel wool coat over a cream turtleneck'
-SEL = 'A woman in her early fifties wearing a black hijab that covers her hair and neck and a long dark-green wool coat over a long-sleeved navy scrub top'
+SEL = 'A woman in her early fifties wearing a black hijab that covers her hair, neck and chest and a long dark-green wool coat over a high-necked long-sleeved navy top'
 STIL = ('Cinematic stylized 3D animation with realistic proportions, natural subtle facial expressions, realistic body movement, '
         'steady consistent lighting. Modest clothing, long sleeves.')
 BEWEGUNG = {
