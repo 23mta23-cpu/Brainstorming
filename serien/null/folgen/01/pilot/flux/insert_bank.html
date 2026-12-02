@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Insert Bank</title>
+<style>
+@font-face { font-family: Rubik; font-weight: 700; src: url(/.claude/skills/halal-serie/assets/fonts/Rubik-700.ttf); }
+@font-face { font-family: Rubik; font-weight: 800; src: url(/.claude/skills/halal-serie/assets/fonts/Rubik-800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; background: radial-gradient(120% 70% at 50% 40%, #121c23, #070b0e); font-family: Rubik, sans-serif; color: #d9e6ea; }
+.panel { position: absolute; left: 90px; right: 90px; top: 600px; padding: 64px 60px 70px; border-radius: 44px;
+  background: linear-gradient(180deg, #16222b, #0f171d); box-shadow: 0 30px 90px rgba(0,0,0,.6), inset 0 0 0 2px rgba(120,190,200,.08); }
+.bar { font-weight: 700; font-size: 34px; color: #7f97a1; letter-spacing: .02em; display: flex; align-items: center; gap: 18px; }
+.bar i { width: 18px; height: 18px; border-radius: 50%; background: #3fd2c9; display: inline-block; }
+.label { margin-top: 70px; font-weight: 700; font-size: 40px; color: #9fb3ba; }
+.betrag { margin-top: 10px; font-weight: 800; font-size: 86px; letter-spacing: -.02em; color: #ff4b4b; text-shadow: 0 0 34px rgba(255,60,60,.55); white-space: nowrap; }
+.warn { margin-top: 56px; display: inline-flex; align-items: center; gap: 18px; padding: 18px 30px; border-radius: 999px;
+  background: rgba(255,75,75,.12); color: #ff8a80; font-weight: 700; font-size: 34px; }
+.warn i { width: 16px; height: 16px; border-radius: 50%; background: #ff4b4b; display: inline-block; }
+</style></head><body>
+<div class="panel"><div class="bar"><i></i>Fernweg GmbH · Geschäftskonto</div><div class="label">Kontostand</div>
+<div class="betrag">−2.400.000,00 €</div><div class="warn"><i></i>Ungewöhnliche Abbuchung · 03:12</div></div>
+<script>document.fonts.ready.then(() => { const b = document.querySelector('.betrag'), p = document.querySelector('.panel');
+  window.PASST = b.scrollWidth <= p.clientWidth - 120; window.READY = true; });</script>
+</body></html>

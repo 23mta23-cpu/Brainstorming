@@ -25,7 +25,7 @@ P7 = patches('k7', K7['box'], K7['mund'], namen=('mitte', 'weit')) if K7 else {}
 shots = {
     "1": {**bild('k1'), "zoom": [1.03, 1.17], "fokus": [.48, .37], "parallaxe": 14, "dolly": .06, "flackern": .015,
           "text": "TAG 1 · 05:58", "patches": P1},
-    "2": {"video": PILOT + 'out/video.mp4'},
+    "2": {"bild": SP + 'insert_bank.png', "tiefe": SP + 'insert_bank_tiefe.npy', "zoom": [1.0, 1.05], "fokus": [.5, .5], "parallaxe": 0, "dolly": 0},
     "3": {**bild('k3'), "zoom": [1.03, 1.08], "fokus": [.5, .68], "parallaxe": 10, "wackeln": [3, 13], "flackern": .03},
     "4": {**bild('k4'), "zoom": [1.03, 1.08], "pan": [[28, 0], [-28, 0]], "fokus": L.get('k4', [.5, .4]), "parallaxe": 34, "dolly": .05},
     "5": {**bild('k5'), "zoom": [1.04, 1.10], "fokus": [.47, .42], "parallaxe": 12, "flackern": .01, "patches": P5, "blinzeln": [.84]},

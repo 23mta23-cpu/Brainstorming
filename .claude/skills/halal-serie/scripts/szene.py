@@ -39,7 +39,14 @@ def shot_frames(s, cfg):
                '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']
         raw = subprocess.run(cmd, capture_output=True, check=True).stdout
         fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W, 3)
-        for i in range(n1 - n0): yield fr[min(i, len(fr) - 1)]
+        k = cfg.get('skala', 1.0)                 # verkleinern, Rand mit der Eckfarbe füllen (Insert ragte über den Rand)
+        for i in range(n1 - n0):
+            f = fr[min(i, len(fr) - 1)]
+            if k != 1.0:
+                g = np.empty_like(f); g[:] = f[8:40, 8:40].reshape(-1, 3).mean(0)
+                w2, h2 = round(W * k), round(H * k); x0, y0 = (W - w2) // 2, (H - h2) // 2
+                g[y0:y0 + h2, x0:x0 + w2] = cv2.resize(f, (w2, h2), interpolation=cv2.INTER_AREA); f = g
+            yield np.clip(f.astype(np.float32) * VIG + KORN[i % len(KORN)], 0, 255).astype(np.uint8)
         return
     src = lade(cfg['bild']); sh, sw = src.shape[:2]
     tiefe = cv2.resize(np.load(cfg['tiefe']), (sw, sh), interpolation=cv2.INTER_LINEAR)
