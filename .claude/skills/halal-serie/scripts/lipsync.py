@@ -51,7 +51,12 @@ for f in fr:
     kinn = y + h; halb = kinn - nase_y
     box.append([x, nase_y - halb, x + w, kinn + .06 * h])
 ok = [i for i, b in enumerate(box) if b is not None]
-if len(ok) < n * .8: sys.exit(f'Gesicht nur in {len(ok)} von {n} Bildern gefunden, Lippen-Synchronisation abgebrochen')
+# Gesicht muss nur dort sicher erkannt sein, wo gesprochen wird (Figur darf sich danach abwenden, z. B. F1 Einstellung 23)
+f0 = max(0, int(versatz * fps) - 3); f1 = min(n, math.ceil((versatz + len(a) / 16000) * fps) + 3)
+im_text = [i for i in ok if f0 <= i < f1]
+if not ok or len(im_text) < (f1 - f0) * .8:
+    sys.exit(f'Gesicht nur in {len(im_text)} von {f1 - f0} Sprech-Bildern gefunden, Lippen-Synchronisation abgebrochen')
+nah = [min(abs(i - j) for j in ok) for i in range(n)]   # Bilder ohne Gesicht in der Nähe bleiben unverändert (abgewandter Kopf)
 B = np.array([np.interp(range(n), ok, [box[i][k] for i in ok]) for k in range(4)]).T
 B = np.array([B[max(0, i - 3):i + 4].mean(0) for i in range(n)])                           # gegen Zittern
 
@@ -87,7 +92,8 @@ with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
             sel = mk[..., 0] > .5                                                          # Farbe an das Original angleichen
             g = (g - g[sel].mean(0)) / (g[sel].std(0) + 1e-6) * o[sel].std(0) + o[sel].mean(0)
             g = g + .7 * (g - cv2.GaussianBlur(g, (0, 0), 1.2))                                 # Schärfe wie das Original
-            f = fr[i].copy(); f[y1:y2, x1:x2] = np.clip(o * (1 - mk) + g * mk, 0, 255).astype(np.uint8)
+            f = fr[i].copy()
+            if nah[i] <= 3: f[y1:y2, x1:x2] = np.clip(o * (1 - mk) + g * mk, 0, 255).astype(np.uint8)
             out_fr.append(f)
         print(f'{len(out_fr)}/{n}', flush=True)
 
