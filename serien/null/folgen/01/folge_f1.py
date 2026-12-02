@@ -366,6 +366,31 @@ def clips(ids, m=None, seed0=1000):   # ids: Einstellung oder "Einstellung:Versu
         jobs.append({'bild': kbild(key), 'prompt': BEWEGUNG[sid], 'out': f'{R}/clips/{e}.mp4', 'w': 480, 'h': 832, 'frames': n, 'seed': seed0 + sid + 100 * v})
     return jobs
 
+def vorschau():
+    """Rohschnitt der ganzen Folge in 480x832 mit Ton und Untertiteln, ohne Lippen-Synchronisation; fehlende Clips als Platzhalter."""
+    m = json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m); teile = []
+    for k, s in enumerate(m['shots']):
+        sid, n = s['id'], g[k + 1] - g[k]; ziel = f'{R}/v{sid}.mp4'
+        if sid in CLIP and os.path.exists(rohclip(sid)):
+            run(PY, '-I', SCR + '/angleichen.py', rohclip(sid), ziel, '8', '--ref', kbild(CLIP[sid][1]), '--n', str(n), '--klein')
+        elif os.path.exists(f'{R}/s{sid}.mp4'):
+            run('ffmpeg', '-v', 'error', '-y', '-i', f'{R}/s{sid}.mp4', '-vf', f'scale=480:832,tpad=stop_mode=clone:stop_duration=5,trim=end_frame={n}',
+                '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-an', ziel)
+        else:
+            run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'color=c=0x0b0f14:s=480x832:r={FPS}', '-frames:v', str(n), '-vf',
+                f"drawtext=fontfile={FONT}:text='Einstellung {sid}  · in Arbeit':fontsize=26:fontcolor=0x9fb3ba:x=(w-tw)/2:y=(h-th)/2",
+                '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', ziel)
+        teile.append(ziel)
+    liste = f'{R}/vliste.txt'; open(liste, 'w').write(''.join(f"file '{t}'\n" for t in teile))
+    video = f'{R}/vorschau_video.mp4'
+    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', str(FPS), video)
+    ziel = os.path.join(OUT, 'f1_vorschau.mp4')
+    run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', os.path.join(OUT, 'f1_mix.wav'),
+        '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}",
+        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',
+        '-ar', '44100', '-movflags', '+faststart', '-shortest', ziel)
+    print('Vorschau:', ziel)
+
 # ---------------- Schnitt ----------------
 def ende(m=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
@@ -397,5 +422,6 @@ if __name__ == '__main__':
         os.makedirs(R + '/clips', exist_ok=True)
         json.dump({'jobs': clips(a[2:]), 'prompts': list(BEWEGUNG.values())}, open(a[1], 'w'), ensure_ascii=False, indent=1)
         print(a[1])
+    elif a[:1] == ['vorschau']: vorschau()
     elif a[:1] == ['ende']: ende()
     else: print(__doc__)
