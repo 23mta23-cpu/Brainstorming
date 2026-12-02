@@ -1,0 +1,334 @@
+"""Folge 1 komplett (Einstellungen 1–29), echtes Video. 1–9 kommen fertig aus dem Piloten (pilot/schnitt_echt.py).
+
+  python3 folge_f1.py manifest     # Zeitplan 1–29 (1–9 unverändert, 10–29 nach Stimmen), 24 fps
+  python3 folge_f1.py ton          # Dialog + Musik nach Drehbuch-Hinweisen + Geräusche -> out/f1_mix.wav
+  python3 folge_f1.py untertitel   # Wortuntertitel aller Zeilen -> out/f1_untertitel.ass
+  python3 folge_f1.py einstellungen [ids]   # Clips der Einstellungen 10–29 nach SP/f1rest/s<id>.mp4
+  python3 folge_f1.py ende         # Schnitt aller 29 Einstellungen, Ton, Untertitel, Lautheit -> out/folge_f1.mp4
+Arbeitsordner (Schlüsselbilder, Clips, Stimm-Versuche) liegt außerhalb des Repos: SP.
+"""
+import json, math, os, subprocess, sys
+import numpy as np
+
+HIER = os.path.dirname(os.path.abspath(__file__))
+PILOT = os.path.join(HIER, 'pilot')
+SKILL = os.path.join(HIER, '../../../.claude/skills/halal-serie')
+SP = os.environ.get('SP', '/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad')
+R = SP + '/f1rest'
+PY = SP + '/fluxenv/bin/python'
+SCR = os.path.join(SKILL, 'scripts')   # angleichen.py, lipsync.py (Modellpfade relativ zu SP)
+OUT = os.path.join(PILOT, 'out')
+FPS, SR = 24, 44100
+FONT = os.path.join(SKILL, 'assets/fonts/Rubik-700.ttf')
+TEXT = {'d1': 'Hier ist Deniz. Sprich nach dem Piep. Oder lass es.', 'y4': 'Deniz. Ruf mich an. Sofort.', 'y5': 'Deniz…?',
+        's1': 'Was machst du in seinem Zimmer?', 'y6': 'Wo war Deniz heute Nacht, Mama?', 's2': 'Bei mir. In der Klinik. Die ganze Nacht.',
+        'y7': 'Sein Laptop war um 3:12 Uhr hier online.', 's3': 'Dann irrt sich der Laptop.', 'y8': 'Mama. Sieh mich an.',
+        's4': 'Ich hatte eine lange Nacht. Lass mich.'}
+# (id, Szene, Sprecher, Stimme, geplante Dauer, Vorlauf, Nachlauf) – aus script.json
+REST = [(10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2.2, .2, .35), (12, 'insert', None, None, 2.0, 0, 0),
+        (13, 'loft', 'yasmin', 'y5', 1.6, .45, .6), (14, 'ident', None, None, 2.0, 0, 0), (15, 'stadt', None, None, 2.0, 0, 0),
+        (16, 'wohnung', None, None, 2.0, 0, 0), (17, 'wohnung', None, None, 2.0, 0, 0), (18, 'insert', None, None, 1.5, 0, 0),
+        (19, 'wohnung', 'selma', 's1', 2.8, .3, .35), (20, 'wohnung', 'yasmin', 'y6', 2.8, .2, .35), (21, 'wohnung', 'selma', 's2', 3.6, .2, .35),
+        (22, 'wohnung', 'yasmin', 'y7', 3.6, .2, .35), (23, 'wohnung', 'selma', 's3', 2.6, .3, .45), (24, 'wohnung', 'yasmin', 'y8', 2.2, .2, .45),
+        (25, 'wohnung', 'selma', 's4', 3.2, .2, .45), (26, 'wohnung', None, None, 1.2, 0, 0), (27, 'insert', None, None, 2.0, 0, 0),
+        (28, 'wohnung', None, None, 1.6, 0, 0), (29, 'ende', None, None, 4.6, 0, 0)]
+# Videoclip, Schlüsselbild, Lippen?  (Schlüsselbilder k1/k5 aus dem Piloten: SP/anim2)
+CLIP = {10: ('e10', 'k10', False), 11: ('e11', 'k5', True), 13: ('e13', 'k1', True), 15: ('e15', 'k15', False), 16: ('e16', 'k16', False),
+        19: ('e19', 'k19', True), 20: ('e20', 'k20', True), 21: ('e21', 'k21', True), 22: ('e22', 'k22', False), 23: ('e23', 'k21', True),
+        24: ('e24', 'k20', True), 25: ('e25', 'k25', False), 26: ('e26', 'k26', False), 28: ('e28', 'k21', False)}
+
+# Bewegungs-Prompts für FastWan (wie im Piloten: Figur beschreiben, Handlung, Kamera, Stil). Lippen-Einstellungen: Figur spricht.
+YAS = 'A woman with dark hair in a low bun, small gold stud earrings, camel wool coat over a cream turtleneck'
+SEL = 'A woman in her early fifties wearing a black hijab that covers her hair and neck and a long dark-green wool coat over a long-sleeved navy scrub top'
+STIL = ('Cinematic stylized 3D animation with realistic proportions, natural subtle facial expressions, realistic body movement, '
+        'steady consistent lighting. Modest clothing, long sleeves.')
+BEWEGUNG = {
+    10: f'{YAS} walks slowly along the large glass wall of a dark loft office before dawn, holding one phone to her right ear with her right hand. '
+        'She listens with her mouth closed, impatient and worried, then stops and briefly closes her eyes. She keeps holding the phone to her ear the whole time. '
+        f'Outside the glass, city lights twinkle and cars move far below. The camera tracks slowly alongside her. {STIL} No text, no logos.',
+    11: f'{YAS} holds a phone to her ear with her right hand in a dark loft office before dawn. Worried, she speaks one short urgent sentence into the phone, '
+        'then presses her lips together. She keeps holding the phone to her ear the whole time. City lights bokeh behind her. Static camera, very slow push-in. '
+        f'{STIL} No text, no logos.',
+    13: f'Extreme close-up of {YAS[0].lower() + YAS[1:]} in a dark loft office before dawn, lit by the soft cool glow of a laptop screen in front of her. '
+        'In shock, the colour drains from her face; her lips part and she whispers a single word, then she freezes and stares. Very slow push-in. '
+        f'{STIL} No text.',
+    15: 'Aerial view at dawn: a single dark car drives fast across a bridge over the river Main in Frankfurt with its headlights on; mist drifts over the water, '
+        'the skyline glows under a pale pink sunrise sky. The camera slowly follows the car. Cinematic stylized 3D animation, realistic lighting. '
+        'No readable signs, no text, no logos.',
+    16: f'{YAS} bursts through the open door into a student room and stops abruptly, breathless, one hand on the door frame, her eyes searching the empty '
+        'unmade bed. Plain light walls without posters, a desk with an open laptop with a dark screen. Cool early-morning daylight and a warm ceiling light. '
+        f'Handheld camera with a slight shake. {STIL} No posters, no text, no logos.',
+    19: f'{SEL} stands in the doorway of a student room, keys in her hand, just back from a night shift. She notices someone in the room, '
+        'pauses, and calmly asks one short question. Warm hallway light behind her, cool daylight in the room. Static camera. '
+        f'{STIL} No text.',
+    20: f'Close-up of {YAS[0].lower() + YAS[1:]} in a student room in the early morning. Afraid for her brother, she looks toward the doorway and asks one short, '
+        'urgent question, her voice tense. Cool daylight from the window, warm light from the hallway. Static camera, very slow push-in. '
+        f'{STIL} No text.',
+    21: f'Close-up of {SEL[0].lower() + SEL[1:]} in a doorway in the early morning. Perfectly calm, too calm, she answers in three short sentences, '
+        'holding eye contact and barely moving. Warm hallway light behind her, cool daylight on her face. Static camera. '
+        f'{STIL} No text.',
+    22: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop and turns its screen '
+        f'toward {SEL[0].lower() + SEL[1:]}, who stands in a doorway. The older woman looks at the screen, composed, her lips closed, and blinks once. Static camera. '
+        f'{STIL} No text, no logos.',
+    23: f'Close-up of {SEL[0].lower() + SEL[1:]} in a doorway in the early morning. She holds the gaze and says one short, cold sentence, then slowly turns her head '
+        f'toward the hallway. Warm hallway light behind her. Static camera. {STIL} No text.',
+    24: f'Close-up of {YAS[0].lower() + YAS[1:]} in a student room in the early morning. Hurt, her voice breaks slightly as she says one short sentence; '
+        'her eyes glisten, no tears fall. Cool daylight from the window, warm hallway light. Static camera, very slow push-in. '
+        f'{STIL} No text.',
+    25: f'{SEL} is seen from behind as she walks slowly away down a narrow apartment hallway without turning around; her black hijab is visible '
+        f'from behind. Dim early-morning light, a door at the end of the hallway. Static camera. {STIL} No text.',
+    26: 'Close-up of a woman\'s hand in the pocket of a long dark-green wool coat; a phone screen lights up through the fabric of the pocket with a soft glow '
+        'and vibrates twice. Dim apartment hallway, cool early-morning light. Static camera. Cinematic stylized 3D animation, realistic lighting. '
+        'No text, no logos.',
+    28: f'Extreme close-up of {SEL[0].lower() + SEL[1:]} in a dim hallway in the early morning. Fear and guilt in her face, she slowly closes her eyes, '
+        f'her lips closed. Very slow push-in. {STIL} No text.',
+}
+
+def kbild(k):
+    return f'{SP}/anim2/{k}.png' if k in ('k1', 'k5') else f'{R}/{k}.png'
+
+def lade(p, sr=SR):
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+
+def run(*a):
+    r = subprocess.run(a, capture_output=True, text=True, cwd=SP)
+    if r.returncode: print(r.stdout[-600:], r.stderr[-900:]); raise SystemExit(f'Fehler: {a[:3]}')
+    return r.stdout
+
+# ---------------- Zeitplan ----------------
+def manifest():
+    p = json.load(open(os.path.join(PILOT, 'manifest.json')))
+    shots = p['shots']; t = round(p['dauer'] * FPS) / FPS
+    for sid, szene, sprecher, stimme, plan, vor, nach in REST:
+        e = {'id': sid, 'szene': szene, 'start': round(t, 4)}
+        dauer = plan
+        if stimme:
+            d = len(lade(os.path.join(PILOT, 'voices', f'{stimme}.wav'))) / SR
+            e.update(sprecher=sprecher, stimme={'datei': f'voices/{stimme}.wav', 'start': round(t + vor, 4), 'dauer': round(d, 3), 'text': TEXT[stimme]})
+            dauer = max(plan, vor + d + nach)
+        dauer = round(dauer * FPS) / FPS
+        e['dauer'] = round(dauer, 4); shots.append(e); t += dauer
+    m = {'fps': FPS, 'breite': 1080, 'hoehe': 1920, 'dauer': round(t, 4), 'shots': shots}
+    json.dump(m, open(os.path.join(HIER, 'manifest_f1.json'), 'w'), ensure_ascii=False, indent=1)
+    print(f'manifest_f1: {len(shots)} Einstellungen, {t:.2f} s')
+    return m
+
+def grenzen(m):
+    return [round(s['start'] * FPS) for s in m['shots']] + [round(m['dauer'] * FPS)]
+
+# ---------------- Ton ----------------
+def ton(m=None):
+    m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
+    D = m['dauer'] + .5; N = int(D * SR); t = np.arange(N) / SR; rng = np.random.default_rng(5)
+    S = {s['id']: s for s in m['shots']}
+    a_, b_ = (lambda i: int(S[i]['start'] * SR)), (lambda i: int((S[i]['start'] + S[i]['dauer']) * SR))
+    dialog = np.zeros(N, np.float32)
+    for s in m['shots']:
+        if 'stimme' not in s: continue
+        a = lade(os.path.join(PILOT, s['stimme']['datei'])); a = a / (np.max(np.abs(a)) + 1e-9) * .7
+        if s.get('sprecher') == 'deniz':   # Mailbox: wie Telefon (300–3400 Hz)
+            F = np.fft.rfft(a); f = np.fft.rfftfreq(len(a), 1 / SR); F[(f < 300) | (f > 3400)] = 0; a = np.fft.irfft(F, len(a)) * 1.4
+        i = int(s['stimme']['start'] * SR); dialog[i:i + len(a)] += a[:N - i]
+    def huelle(n, at=.005, rel=.2):
+        e = np.ones(n); na, nr = max(1, int(at * SR)), max(1, int(rel * SR)); e[:na] = np.linspace(0, 1, na); e[-nr:] *= np.linspace(1, 0, nr); return e
+    def saege(f, tt, k=7): return sum(np.sin(2 * np.pi * f * j * tt) / j ** 1.6 for j in range(1, k + 1))
+    def ton_an(sig, at, pegel=1.0):
+        i = int(at * SR); sig = sig[:max(0, N - i)]; musik[i:i + len(sig)] += pegel * sig
+    musik = np.zeros(N); fx = np.zeros(N)
+    stille_ab = S[26]['start']                                   # ab E26 nur noch Herzschlag
+    # Puls (wie Pilot), ab E4 und ab E11 kräftiger
+    achtel = 60 / 96 / 2
+    for k in range(int((stille_ab - .4) / achtel)):
+        t0 = .4 + k * achtel; n = int(.26 * SR); tt = np.arange(n) / SR
+        lvl = .16 if t0 < S[4]['start'] else .22 if t0 < S[11]['start'] else .26
+        if S[14]['start'] <= t0 < S[15]['start']: continue        # Ident: Puls setzt aus
+        ton_an(lvl * saege(55, tt, 5) * np.exp(-tt * 9), t0)
+    # Fläche a-Moll bis E16, dort Wechsel zur Familienfarbe (F-Dur)
+    for f, ab, bis in ((110, 0, stille_ab), (130.81, 0, stille_ab), (164.81, 0, S[16]['start']), (174.61, S[16]['start'], stille_ab)):
+        sel = (t >= ab) & (t < bis); musik[sel] += .03 * saege(f, t[sel], 4) * (.6 + .4 * np.sin(2 * np.pi * t[sel] / 6.0))
+    # Streicher-Ostinato ab E11 (Sechzehntel, a-Moll), bis zum Ident und von E15 bis E16
+    sech = 60 / 96 / 4; folge = (220.0, 261.63, 329.63, 293.66)
+    for ab, bis in ((S[11]['start'], S[14]['start']), (S[15]['start'], S[16]['start'])):
+        k = 0; t0 = ab
+        while t0 < bis - sech:
+            n = int(sech * 1.6 * SR); tt = np.arange(n) / SR
+            ton_an(.05 * saege(folge[k % 4], tt, 6) * huelle(n, .01, .12) * np.exp(-tt * 3), t0); k += 1; t0 += sech
+    # Ident E14: tiefer Schlag + kurzes Rauschen
+    n = int(1.6 * SR); tt = np.arange(n) / SR
+    ton_an(.6 * np.sin(2 * np.pi * (80 * np.exp(-tt * 1.5) + 33) * tt) * np.exp(-tt * 2.4), S[14]['start'])
+    ton_an(.12 * rng.normal(0, 1, int(.18 * SR)) * np.linspace(1, 0, int(.18 * SR)), S[14]['start'])
+    # Klavier-Motiv (Familie) ab E16 bis E25: e'' d'' c'' a', leise
+    noten = (659.25, 587.33, 523.25, 440.0, 523.25, 587.33)
+    k, t0 = 0, S[16]['start'] + .2
+    while t0 < stille_ab - .8:
+        n = int(1.8 * SR); tt = np.arange(n) / SR; f = noten[k % len(noten)]
+        ton_an(.06 * (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 2.2) * huelle(n, .004, .3), t0)
+        k += 1; t0 += .75
+    i = int(stille_ab * SR); musik[i:] *= np.exp(-np.arange(N - i) / SR * 14)     # Stille ab E26
+    # Geräusche je Ort
+    for s in m['shots']:
+        a, b = int(s['start'] * SR), int((s['start'] + s['dauer']) * SR); b = min(b, N)
+        if s['szene'] == 'loft':
+            fx[a:b] += .05 * np.convolve(rng.normal(0, 1, b - a), np.ones(40) / 40, mode='same') + .012 * np.sin(2 * np.pi * 50 * t[a:b])
+        elif s['szene'] == 'office':
+            fx[a:b] += .14 * np.convolve(rng.normal(0, 1, b - a), np.ones(120) / 120, mode='same')
+        elif s['szene'] == 'wohnung' and s['start'] < stille_ab:
+            fx[a:b] += .08 * np.convolve(rng.normal(0, 1, b - a), np.ones(200) / 200, mode='same')
+    def fx_an(sig, at, pegel=1.0):
+        i = int(at * SR); sig = sig[:max(0, N - i)]; fx[i:i + len(sig)] += pegel * sig
+    # Pilot-Geräusche 1–9: Warnton (E2), Vibration (E3)
+    for k2, f in enumerate((880, 660, 880)):
+        n = int(.11 * SR); fx_an(.22 * np.sin(2 * np.pi * f * np.arange(n) / SR) * huelle(n, .003, .03), S[2]['start'] + .1 + .16 * k2)
+    for k2 in range(3):
+        n = int(.32 * SR); tt = np.arange(n) / SR
+        fx_an(.2 * np.sign(np.sin(2 * np.pi * 150 * tt)) * (.5 + .5 * np.sin(2 * np.pi * 30 * tt)) * huelle(n, .01, .04), S[3]['start'] + .05 + .45 * k2)
+    # Mailbox-Piep nach Deniz' Ansage
+    n = int(.4 * SR); fx_an(.2 * np.sin(2 * np.pi * 1000 * np.arange(n) / SR) * huelle(n, .005, .02), S[10]['stimme']['start'] + S[10]['stimme']['dauer'] + .12)
+    # Klick bei der Markierung (E12), Tür (E16), Schlüssel (E19), Laptop-Ton (E18), Auto (E15), Vibration in der Tasche (E26), Herzschlag (E27)
+    n = int(.03 * SR); fx_an(.4 * rng.normal(0, 1, n) * np.linspace(1, 0, n), S[12]['start'] + .6)
+    n = int(.5 * SR); tt = np.arange(n) / SR; fx_an(.5 * np.sin(2 * np.pi * 70 * tt) * np.exp(-tt * 9) + .1 * rng.normal(0, 1, n) * np.exp(-tt * 14), S[16]['start'] + .05)
+    for k2 in range(7):
+        n = int(.06 * SR); tt = np.arange(n) / SR; fx_an(.05 * np.sin(2 * np.pi * rng.uniform(3000, 6000) * tt) * np.exp(-tt * 60), S[19]['start'] + .05 + rng.uniform(0, .5))
+    n = int(.5 * SR); tt = np.arange(n) / SR; fx_an(.07 * (np.sin(2 * np.pi * 523 * tt) + np.sin(2 * np.pi * 784 * tt)) * np.exp(-tt * 5), S[18]['start'] + .25)
+    n = int(1.6 * SR); tt = np.arange(n) / SR
+    fx_an(.18 * np.convolve(rng.normal(0, 1, n), np.ones(30) / 30, mode='same') * np.sin(np.pi * tt / 1.6) ** 2, S[15]['start'] + .2)
+    for k2 in range(2):
+        n = int(.3 * SR); tt = np.arange(n) / SR; fx_an(.08 * np.sin(2 * np.pi * 110 * tt) * (.5 + .5 * np.sign(np.sin(2 * np.pi * 25 * tt))) * huelle(n, .01, .05), S[26]['start'] + .15 + .45 * k2)
+    for k2, dt in enumerate((0, .16)):
+        n = int(.22 * SR); tt = np.arange(n) / SR; fx_an((.7 if k2 == 0 else .5) * np.sin(2 * np.pi * 48 * tt) * np.exp(-tt * 22), S[27]['start'] + .45 + dt)
+    # Musik unter Dialog absenken (Sidechain)
+    env = np.convolve(np.abs(dialog), np.ones(int(.05 * SR)) / int(.05 * SR), mode='same')
+    duck = np.convolve(1 - .75 * np.clip(env / .05, 0, 1), np.ones(int(.12 * SR)) / int(.12 * SR), mode='same')
+    mix = dialog + (musik * duck + fx * (.6 + .4 * duck)) * .9
+    mix = mix / (np.max(np.abs(mix)) + 1e-9) * .89
+    os.makedirs(OUT, exist_ok=True)
+    for name, x in (('f1_dialog', dialog), ('f1_mix', mix)):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', os.path.join(OUT, f'{name}.wav')],
+                       input=(np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+    print(f'ton: out/f1_mix.wav ({D:.1f} s)')
+
+# ---------------- Untertitel ----------------
+def untertitel(m=None):
+    sys.path.insert(0, os.path.join(SKILL, 'scripts'))
+    from wortuntertitel import KOPF, ereignisse
+    from faster_whisper import WhisperModel
+    m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
+    wm = WhisperModel('small', device='cpu', compute_type='int8'); woerter = []
+    for s in m['shots']:
+        if 'stimme' not in s: continue
+        a = lade(os.path.join(PILOT, s['stimme']['datei']), 16000)
+        ws = [(w.start, w.end, w.word.strip()) for g in wm.transcribe(a, language='de', word_timestamps=True)[0] for w in g.words]
+        soll = s['stimme']['text'].split()
+        if len(ws) == len(soll): ws = [(x, y, w) for (x, y, _), w in zip(ws, soll)]
+        else: print(f"  Einstellung {s['id']}: {len(ws)} erkannte vs. {len(soll)} Drehbuch-Wörter -> erkannte Wörter bleiben")
+        woerter += [(s['stimme']['start'] + x, s['stimme']['start'] + y, w) for x, y, w in ws]
+    open(os.path.join(OUT, 'f1_untertitel.ass'), 'w', encoding='utf-8').write(
+        KOPF + '\n'.join(ereignisse(woerter, ['Fernweg', 'Kaya', 'sieben', 'Deniz', 'Mama'])) + '\n')
+    print(f'untertitel: {len(woerter)} Wörter')
+
+# ---------------- Bilder je Einstellung ----------------
+def schreibe(frames, ziel):
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
+                    '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', ziel], input=np.stack(frames).tobytes(), check=True)
+
+def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, flackern=None):
+    """bilder: Liste PNG; wechsel: [(ab_s, index)] mit 0,15 s Überblendung; blende: Einblenden aus Schwarz (s)."""
+    import cv2
+    ims = [cv2.resize(cv2.imread(b), (1080, 1920), interpolation=cv2.INTER_AREA).astype(np.float32) for b in bilder]
+    out = []
+    for i in range(n):
+        tt = i / FPS; u = i / max(1, n - 1); z = zoom[0] + (zoom[1] - zoom[0]) * (u * u * (3 - 2 * u))
+        img = ims[0]
+        if wechsel:
+            for ab, k in wechsel:
+                a = np.clip((tt - ab) / .15, 0, 1)
+                if a > 0: img = img * (1 - a) + ims[k] * a
+        if flackern and any(a <= tt < b for a, b in flackern): img = ims[-1]
+        M = cv2.getRotationMatrix2D((540, 960), 0, z)
+        f = cv2.warpAffine(img, M, (1080, 1920), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+        if blende: f = f * min(1, tt / blende)
+        out.append(np.clip(f, 0, 255).astype(np.uint8))
+    schreibe(out, ziel)
+
+def einstellungen(m=None, nur=None):
+    m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
+    I = R + '/inserts/'
+    for k, s in enumerate(m['shots']):
+        sid = s['id']
+        if sid < 10 or (nur and sid not in nur): continue
+        n = g[k + 1] - g[k]; ziel = f'{R}/s{sid}.mp4'
+        if sid == 12: standbild_film([I + 'protokoll_0.png', I + 'protokoll_1.png'], n, ziel, wechsel=[(.55, 1)], zoom=(1.0, 1.06))
+        elif sid == 18: standbild_film([I + 'terminal_1.png'], n, ziel, zoom=(1.03, 1.0), blende=.35)
+        elif sid == 27: standbild_film([I + 'sperr_0.png', I + 'sperr_1.png'], n, ziel, wechsel=[(.3, 1)], zoom=(1.0, 1.04))
+        elif sid == 14: standbild_film([I + 'ident_0.png', I + 'ident_1.png'], n, ziel, zoom=(1.0, 1.08), blende=.12,
+                                       flackern=[(.18, .26), (.7, .74), (1.35, 1.45)])
+        elif sid == 17: standbild_film([R + '/k17.png'], n, ziel, zoom=(1.0, 1.1))
+        elif sid == 29:
+            from urllib.parse import quote
+            a = json.load(open(os.path.join(HIER, 'script.json')))['abstimmung']
+            url = (os.path.join(SKILL, 'assets/abstimmung-9x16.html') + f"?modus=frage&frage={quote(a['frage'])}&a={quote(a['a'])}&b={quote(a['b'])}&teil=1")
+            roh = f'{R}/s29_roh.mp4'
+            run('node', os.path.join(SKILL, 'scripts/export-mp4.cjs'), url, roh, str(FPS))
+            run('ffmpeg', '-v', 'error', '-y', '-i', roh, '-vf', f'tpad=stop_mode=clone:stop_duration=10,trim=end_frame={n},setpts=PTS-STARTPTS',
+                '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-an', ziel)
+        else:
+            e, key, lippen = CLIP[sid]; roh = f'{R}/clips/{e}.mp4'
+            if not os.path.exists(roh): print('fehlt', roh); continue
+            klein = f'{R}/{e}_k.mp4'
+            run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
+            quelle = klein
+            if lippen and 'stimme' in s:
+                ls = f'{R}/{e}_ls.mp4'; versatz = s['stimme']['start'] - g[k] / FPS
+                r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, os.path.join(PILOT, s['stimme']['datei']), f'{versatz:.3f}', ls], capture_output=True, text=True, cwd=SP)
+                if r.returncode == 0: quelle = ls
+                else: print(f'Einstellung {sid}: Lippen nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
+            run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
+            if sid == 15:   # Zeiteinblendung wie in E1
+                tmp = ziel.replace('.mp4', '_t.mp4')
+                run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='06\\:20':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
+                    "alpha='min(1,max(0,(t-0.2)/0.3))':shadowcolor=0x000000@0.6:shadowx=0:shadowy=2", '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
+                os.replace(tmp, ziel)
+        print(f'Einstellung {sid}: {n} Bilder', flush=True)
+
+def clips(ids, m=None, seed0=1000):
+    """Auftrag für video.py: je Einstellung Bilder = Länge + 8 (Anfang wird verworfen), aufgerundet auf 4k+1."""
+    m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m); ix = {s['id']: k for k, s in enumerate(m['shots'])}
+    jobs = []
+    for sid in ids:
+        e, key, _ = CLIP[sid]; n = g[ix[sid] + 1] - g[ix[sid]] + 8; n = n + (-(n - 1)) % 4
+        jobs.append({'bild': kbild(key), 'prompt': BEWEGUNG[sid], 'out': f'{R}/clips/{e}.mp4', 'w': 480, 'h': 832, 'frames': n, 'seed': seed0 + sid})
+    return jobs
+
+# ---------------- Schnitt ----------------
+def ende(m=None):
+    m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
+    teile = [f'{SP}/szene/s{s["id"]}.mp4' if s['id'] < 10 else f'{R}/s{s["id"]}.mp4' for s in m['shots']]
+    fehlt = [t for t in teile if not os.path.exists(t)]
+    if fehlt: raise SystemExit(f'fehlen: {fehlt}')
+    liste = f'{R}/liste.txt'; open(liste, 'w').write(''.join(f"file '{t}'\n" for t in teile))
+    video = os.path.join(OUT, 'f1_video.mp4')
+    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), video)
+    mix = os.path.join(OUT, 'f1_mix.wav')
+    mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
+                          capture_output=True, text=True).stderr
+    j = json.loads(mess[mess.rindex('{'):mess.rindex('}') + 1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+          f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
+    run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', mix, '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}",
+        '-af', ln, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart',
+        '-shortest', os.path.join(OUT, 'folge_f1.mp4'))
+    print('fertig: out/folge_f1.mp4')
+
+if __name__ == '__main__':
+    a = sys.argv[1:]
+    if a[:1] == ['manifest']: manifest()
+    elif a[:1] == ['ton']: ton()
+    elif a[:1] == ['untertitel']: untertitel()
+    elif a[:1] == ['einstellungen']: einstellungen(nur=[int(x) for x in a[1:]] or None)
+    elif a[:1] == ['clips']:   # clips <auftrag.json> id … : schreibt Auftrag, Prompts aller Einstellungen werden mitkodiert
+        os.makedirs(R + '/clips', exist_ok=True)
+        json.dump({'jobs': clips([int(x) for x in a[2:]]), 'prompts': list(BEWEGUNG.values())}, open(a[1], 'w'), ensure_ascii=False, indent=1)
+        print(a[1])
+    elif a[:1] == ['ende']: ende()
+    else: print(__doc__)
