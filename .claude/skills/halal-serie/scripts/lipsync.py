@@ -88,6 +88,8 @@ with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
         z = torch.cat([lat(m * 2 - 1), lat(x * 2 - 1)], 1)
         pred = unet(z, torch.tensor([0]), encoder_hidden_states=audio[idx]).sample
         img = ((vae.decode(pred / sf).sample.float() / 2 + .5).clamp(0, 1) * 255).round().byte().permute(0, 2, 3, 1).numpy()[..., ::-1]
+        if os.environ.get('LIPPEN_DEBUG') and b0 == 16:   # Prüfbild: Eingang | Modell-Ausgabe (256 px), vor jeder Nachbearbeitung
+            cv2.imwrite(out + '_debug.png', np.vstack([np.hstack([crops[j], np.ascontiguousarray(img[j])]) for j in range(len(idx))][:4]))
         for j, i in enumerate(idx):
             x1, y1, x2, y2 = ko[j]; w, h = x2 - x1, y2 - y1
             g = cv2.resize(np.ascontiguousarray(img[j]), (w, h), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
@@ -96,9 +98,11 @@ with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
             # nur Mund und direkte Umgebung (Test 02.12.: große Maske machte Kinn und Kragen unscharf)
             r = np.sqrt(((xx - .5 * w) / (.33 * w)) ** 2 + ((yy - .71 * h) / (.17 * h)) ** 2)
             mk = np.clip((1 - r) / .4 + .5, 0, 1)[..., None]
-            sel = mk[..., 0] > .5                                                          # Farbe an das Original angleichen
-            g = (g - g[sel].mean(0)) / (g[sel].std(0) + 1e-6) * o[sel].std(0) + o[sel].mean(0)
-            g = g + .7 * (g - cv2.GaussianBlur(g, (0, 0), 1.2))                                 # Schärfe wie das Original
+            # Farbe nur an der Haut rund um den Mund angleichen (Ring außerhalb der Lippen). Angleich über den Mund selbst
+            # färbte geschlossene Lippen schwarz, wenn der Mund im Original offen war (F1, 02.12.2026).
+            ring = (r > .75) & (r < 1.15)
+            g = (g - g[ring].mean(0)) / (g[ring].std(0) + 1e-6) * o[ring].std(0) + o[ring].mean(0)
+            g = g + .4 * (g - cv2.GaussianBlur(g, (0, 0), 1.2))                                 # leicht nachschärfen
             f = fr[i].copy()
             if nah[i] <= 3: f[y1:y2, x1:x2] = np.clip(o * (1 - mk) + g * mk, 0, 255).astype(np.uint8)
             out_fr.append(f)
