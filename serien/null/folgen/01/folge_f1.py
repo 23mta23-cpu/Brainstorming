@@ -1,9 +1,9 @@
-"""Folge 1 komplett (Einstellungen 1–29), echtes Video. 1–9 kommen fertig aus dem Piloten (pilot/schnitt_echt.py).
+"""Folge 1 komplett (Einstellungen 1–29), echtes Video, 24 fps. Löst pilot/schnitt_echt.py ab (gleiche Clips 1–9).
 
-  python3 folge_f1.py manifest     # Zeitplan 1–29 (1–9 unverändert, 10–29 nach Stimmen), 24 fps
+  python3 folge_f1.py manifest     # Zeitplan 1–29 nach den Stimmen in pilot/voices; prüft, ob jede Zeile in ihren Rohclip passt
   python3 folge_f1.py ton          # Dialog + Musik nach Drehbuch-Hinweisen + Geräusche -> out/f1_mix.wav
   python3 folge_f1.py untertitel   # Wortuntertitel aller Zeilen -> out/f1_untertitel.ass
-  python3 folge_f1.py einstellungen [ids]   # Clips der Einstellungen 10–29 nach SP/f1rest/s<id>.mp4
+  python3 folge_f1.py einstellungen [ids]   # alle Einstellungen (Farbe, Lippen, Einblendungen) nach SP/f1rest/s<id>.mp4
   python3 folge_f1.py ende         # Schnitt aller 29 Einstellungen, Ton, Untertitel, Lautheit -> out/folge_f1.mp4
 Arbeitsordner (Schlüsselbilder, Clips, Stimm-Versuche) liegt außerhalb des Repos: SP.
 """
@@ -20,12 +20,18 @@ SCR = os.path.join(SKILL, 'scripts')   # angleichen.py, lipsync.py (Modellpfade 
 OUT = os.path.join(PILOT, 'out')
 FPS, SR = 24, 44100
 FONT = os.path.join(SKILL, 'assets/fonts/Rubik-700.ttf')
-TEXT = {'d1': 'Hier ist Deniz. Sprich nach dem Piep. Oder lass es.', 'y4': 'Deniz. Ruf mich an. Sofort.', 'y5': 'Deniz…?',
+TEXT = {'y1': 'Das kann nicht sein.', 'b1': 'Guten Morgen, Frau Kaya. Ich habe es schon gehört.', 'y2': 'Woher? Ich weiß es seit zwei Minuten.',
+        'b2': 'Meine Bank überwacht Ihr Konto. Steht im Vertrag.', 'b3': 'Sie haben sieben Tage. Dann gehört Fernweg mir.',
+        'y3': 'Ich finde das Geld.', 'b4': 'Das hoffe ich. Für Ihre Familie.',
+        'd1': 'Hier ist Deniz. Sprich nach dem Piep. Oder lass es.', 'y4': 'Deniz. Ruf mich an. Sofort.', 'y5': 'Deniz…?',
         's1': 'Was machst du in seinem Zimmer?', 'y6': 'Wo war Deniz heute Nacht, Mama?', 's2': 'Bei mir. In der Klinik. Die ganze Nacht.',
         'y7': 'Sein Laptop war um 3:12 Uhr hier online.', 's3': 'Dann irrt sich der Laptop.', 'y8': 'Mama. Sieh mich an.',
         's4': 'Ich hatte eine lange Nacht. Lass mich.'}
-# (id, Szene, Sprecher, Stimme, geplante Dauer, Vorlauf, Nachlauf) – aus script.json
-REST = [(10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2.2, .2, .35), (12, 'insert', None, None, 2.0, 0, 0),
+# (id, Szene, Sprecher, Stimme, geplante Dauer, Vorlauf, Nachlauf) – aus script.json, 1–9 wie pilot/bauen.py
+SHOTS = [(1, 'loft', 'yasmin', 'y1', 2.5, .7, .5), (2, 'insert', None, None, 2.0, 0, 0), (3, 'loft', None, None, 1.5, 0, 0),
+         (4, 'office', 'behr', 'b1', 4.0, .3, .4), (5, 'loft', 'yasmin', 'y2', 3.2, .2, .35), (6, 'office', 'behr', 'b2', 3.4, .2, .35),
+         (7, 'office', 'behr', 'b3', 3.6, .15, .35), (8, 'loft', 'yasmin', 'y3', 2.2, .2, .45), (9, 'office', 'behr', 'b4', 3.0, .2, .9),
+        (10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2.2, .2, .35), (12, 'insert', None, None, 2.0, 0, 0),
         (13, 'loft', 'yasmin', 'y5', 1.6, .45, .6), (14, 'ident', None, None, 2.0, 0, 0), (15, 'stadt', None, None, 2.0, 0, 0),
         (16, 'wohnung', None, None, 2.0, 0, 0), (17, 'wohnung', None, None, 2.0, 0, 0), (18, 'insert', None, None, 1.5, 0, 0),
         (19, 'wohnung', 'selma', 's1', 2.8, .3, .35), (20, 'wohnung', 'yasmin', 'y6', 2.8, .2, .35), (21, 'wohnung', 'selma', 's2', 3.6, .2, .35),
@@ -33,8 +39,10 @@ REST = [(10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2
         (25, 'wohnung', 'selma', 's4', 3.2, .2, .45), (26, 'wohnung', None, None, 1.2, 0, 0), (27, 'insert', None, None, 2.0, 0, 0),
         (28, 'wohnung', None, None, 1.6, 0, 0), (29, 'ende', None, None, 4.6, 0, 0)]
 # Videoclip, Schlüsselbild, Lippen: True = zur Stimme, 'still' = Mund geschlossen (Zuhören; Modell bewegt sonst die Lippen), False = nichts
-# (Schlüsselbild k5 aus dem Piloten: SP/anim2)
-CLIP = {10: ('e10', 'k10', 'still'), 11: ('e11', 'k5', True), 13: ('e13', 'k13', True), 15: ('e15', 'k15', False), 16: ('e16', 'k16', False),
+# 1–9: Rohclips des Piloten (SP/szene, e1c ohne Laptop-Logo, b-Versionen = Neuberechnungen), Schlüsselbilder SP/anim2
+CLIP = {1: ('e1c', 'k1', True), 3: ('e3b', 'k3', False), 4: ('e4', 'k4', False), 5: ('e5', 'k5', True), 6: ('e6', 'k6', True),
+        7: ('e7b', 'k7', True), 8: ('e8', 'k5', True), 9: ('e9b', 'k6', True),
+        10: ('e10', 'k10', 'still'), 11: ('e11', 'k5', True), 13: ('e13', 'k13', True), 15: ('e15', 'k15', False), 16: ('e16', 'k16', False),
         19: ('e19', 'k19', True), 20: ('e20', 'k20', True), 21: ('e21', 'k21', True), 22: ('e22', 'k22', 'still'), 23: ('e23', 'k21', True),
         24: ('e24', 'k20', True), 25: ('e25', 'k25', False), 26: ('e26', 'k26', False), 28: ('e28', 'k28', 'still')}
 
@@ -86,7 +94,14 @@ BEWEGUNG = {
 }
 
 def kbild(k):
-    return f'{SP}/anim2/{k}.png' if k in ('k1', 'k5') else f'{R}/{k}.png'
+    return f'{SP}/anim2/{k}.png' if k in ('k1', 'k3', 'k4', 'k5', 'k6', 'k7') else f'{R}/{k}.png'
+
+def rohclip(sid):
+    return f'{SP}/szene/{CLIP[sid][0]}.mp4' if sid < 10 else f'{R}/clips/{CLIP[sid][0]}.mp4'
+
+def bilder(p):   # Anzahl Bilder eines Videos
+    return int(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v', '-count_packets', '-show_entries', 'stream=nb_read_packets',
+                               '-of', 'csv=p=0', p], capture_output=True, text=True).stdout.strip() or 0)
 
 def lade(p, sr=SR):
     raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-ac', '1', '-ar', str(sr), '-f', 's16le', '-'], capture_output=True, check=True).stdout
@@ -99,16 +114,20 @@ def run(*a):
 
 # ---------------- Zeitplan ----------------
 def manifest():
-    p = json.load(open(os.path.join(PILOT, 'manifest.json')))
-    shots = p['shots']; t = round(p['dauer'] * FPS) / FPS
-    for sid, szene, sprecher, stimme, plan, vor, nach in REST:
+    shots, t = [], 0.0
+    for sid, szene, sprecher, stimme, plan, vor, nach in SHOTS:
         e = {'id': sid, 'szene': szene, 'start': round(t, 4)}
         dauer = plan
         if stimme:
             d = len(lade(os.path.join(PILOT, 'voices', f'{stimme}.wav'))) / SR
             e.update(sprecher=sprecher, stimme={'datei': f'voices/{stimme}.wav', 'start': round(t + vor, 4), 'dauer': round(d, 3), 'text': TEXT[stimme]})
             dauer = max(plan, vor + d + nach)
-        dauer = round(dauer * FPS) / FPS
+        n = round(dauer * FPS)
+        if sid in CLIP and os.path.exists(rohclip(sid)):   # Rohclip begrenzt die Länge (die ersten 8 Bilder fallen weg)
+            kap = bilder(rohclip(sid)) - 8
+            if n > kap: print(f'  Einstellung {sid}: braucht {n} Bilder, Rohclip hat {kap} -> gekürzt, Stimme läuft {(n - kap) / FPS:.2f} s in die nächste Einstellung')
+            n = min(n, kap)
+        dauer = n / FPS
         e['dauer'] = round(dauer, 4); shots.append(e); t += dauer
     m = {'fps': FPS, 'breite': 1080, 'hoehe': 1920, 'dauer': round(t, 4), 'shots': shots}
     json.dump(m, open(os.path.join(HIER, 'manifest_f1.json'), 'w'), ensure_ascii=False, indent=1)
@@ -257,14 +276,20 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
         out.append(np.clip(f, 0, 255).astype(np.uint8))
     schreibe(out, ziel)
 
+EINBLENDUNG = {1: 'TAG 1 · 05\\:58', 15: '06\\:20'}
+
 def einstellungen(m=None, nur=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
     I = R + '/inserts/'
     for k, s in enumerate(m['shots']):
         sid = s['id']
-        if sid < 10 or (nur and sid not in nur): continue
+        if nur and sid not in nur: continue
         n = g[k + 1] - g[k]; ziel = f'{R}/s{sid}.mp4'
-        if sid == 12: standbild_film([I + 'protokoll_0.png', I + 'protokoll_1.png'], n, ziel, wechsel=[(.55, 1)], zoom=(1.0, 1.06))
+        if sid == 2:   # Bankkarte (Pilot): langsamer Zoom 1,00 -> 1,05
+            run('ffmpeg', '-v', 'error', '-y', '-loop', '1', '-i', SP + '/anim2/insert_bank.png', '-vf',
+                f"scale=2160:3840,zoompan=z='1+0.05*on/{n}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1080x1920:fps={FPS}",
+                '-frames:v', str(n), '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', ziel)
+        elif sid == 12: standbild_film([I + 'protokoll_0.png', I + 'protokoll_1.png'], n, ziel, wechsel=[(.55, 1)], zoom=(1.0, 1.06))
         elif sid == 18: standbild_film([I + 'terminal_1.png'], n, ziel, zoom=(1.03, 1.0), blende=.35)
         elif sid == 27: standbild_film([I + 'sperr_0.png', I + 'sperr_1.png'], n, ziel, wechsel=[(.3, 1)], zoom=(1.0, 1.04))
         elif sid == 14: standbild_film([I + 'ident_0.png', I + 'ident_1.png'], n, ziel, zoom=(1.0, 1.08), blende=.12,
@@ -279,7 +304,7 @@ def einstellungen(m=None, nur=None):
             run('ffmpeg', '-v', 'error', '-y', '-i', roh, '-vf', f'tpad=stop_mode=clone:stop_duration=10,trim=end_frame={n},setpts=PTS-STARTPTS',
                 '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-an', ziel)
         else:
-            e, key, lippen = CLIP[sid]; roh = f'{R}/clips/{e}.mp4'
+            e, key, lippen = CLIP[sid]; roh = rohclip(sid)
             if not os.path.exists(roh): print('fehlt', roh); continue
             klein = f'{R}/{e}_k.mp4'
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
@@ -294,9 +319,9 @@ def einstellungen(m=None, nur=None):
                 if r.returncode == 0: quelle = ls
                 else: print(f'Einstellung {sid}: Lippen nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
             run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
-            if sid == 15:   # Zeiteinblendung wie in E1
+            if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
-                run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='06\\:20':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
+                run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
                     "alpha='min(1,max(0,(t-0.2)/0.3))':shadowcolor=0x000000@0.6:shadowx=0:shadowy=2", '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
                 os.replace(tmp, ziel)
         print(f'Einstellung {sid}: {n} Bilder', flush=True)
@@ -314,7 +339,7 @@ def clips(ids, m=None, seed0=1000):   # ids: Einstellung oder "Einstellung:Versu
 # ---------------- Schnitt ----------------
 def ende(m=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
-    teile = [f'{SP}/szene/s{s["id"]}.mp4' if s['id'] < 10 else f'{R}/s{s["id"]}.mp4' for s in m['shots']]
+    teile = [f'{R}/s{s["id"]}.mp4' for s in m['shots']]
     fehlt = [t for t in teile if not os.path.exists(t)]
     if fehlt: raise SystemExit(f'fehlen: {fehlt}')
     liste = f'{R}/liste.txt'; open(liste, 'w').write(''.join(f"file '{t}'\n" for t in teile))
