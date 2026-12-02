@@ -2,7 +2,8 @@
 
   python3 folge_f1.py manifest     # Zeitplan 1–29 nach den Stimmen in pilot/voices; prüft, ob jede Zeile in ihren Rohclip passt
   python3 folge_f1.py einpassen    # zu lange Zeilen: Pausen kürzen, höchstens 8 % schneller (vor manifest)
-  python3 folge_f1.py ton          # Dialog + Musik nach Drehbuch-Hinweisen + Geräusche -> out/f1_mix.wav
+  python3 folge_f1.py musik        # Filmmusik als Noten, gespielt mit FluidR3 (MIT) -> SP/f1rest/musik.wav
+  python3 folge_f1.py ton          # Dialog + Musik (musik.wav) + Geräusche, Stereo -> out/f1_mix.wav
   python3 folge_f1.py untertitel   # Wortuntertitel aller Zeilen -> out/f1_untertitel.ass
   python3 folge_f1.py einstellungen [ids]   # alle Einstellungen (Farbe, Lippen, Einblendungen) nach SP/f1rest/s<id>.mp4
   python3 folge_f1.py ende         # Schnitt aller 29 Einstellungen, Ton, Untertitel, Lautheit -> out/folge_f1.mp4
@@ -167,6 +168,73 @@ def einpassen(nach_min=.15, pause_max=.2, tempo_max=1.08):
 def grenzen(m):
     return [round(s['start'] * FPS) for s in m['shots']] + [round(m['dauer'] * FPS)]
 
+# ---------------- Musik (Noten -> echte Instrumentenklänge) ----------------
+SF2 = '/usr/share/sounds/sf2/FluidR3_GM.sf2'   # FluidR3 GM (MIT), apt-Paket fluid-soundfont-gm; Wiedergabe mit fluidsynth
+
+def midi_schreiben(pfad, noten, programme, tempo_s=.625, tpb=480):
+    """Minimaler MIDI-Schreiber (Typ 0). noten: (start_s, dauer_s, kanal, tonhöhe, lautstärke); programme: {kanal: GM-Programm}."""
+    ev = [(0, bytes([0xC0 | k, p])) for k, p in programme.items()] + [(0, bytes([0xB0 | k, 7, 100])) for k in programme]
+    t = lambda sek: int(round(sek / tempo_s * tpb))
+    for st, d, k, n, v in noten:
+        ev += [(t(st), bytes([0x90 | k, n, v])), (t(st + d), bytes([0x80 | k, n, 0]))]
+    ev.sort(key=lambda e: (e[0], e[1][0] & 0xF0 != 0x80))   # gleiche Zeit: erst Note aus
+    def vlq(x):
+        out = [x & 0x7F]; x >>= 7
+        while x: out.insert(0, (x & 0x7F) | 0x80); x >>= 7
+        return bytes(out)
+    spur, alt = b'\x00\xff\x51\x03' + int(tempo_s * 1e6).to_bytes(3, 'big'), 0
+    for tick, daten in ev: spur += vlq(tick - alt) + daten; alt = tick
+    spur += b'\x00\xff\x2f\x00'
+    open(pfad, 'wb').write(b'MThd' + (6).to_bytes(4, 'big') + bytes([0, 0, 0, 1]) + tpb.to_bytes(2, 'big')
+                          + b'MTrk' + len(spur).to_bytes(4, 'big') + spur)
+
+def musik(m=None):
+    """Filmmusik nach den Drehbuch-Hinweisen als Noten, gespielt mit FluidR3 -> SP/f1rest/musik.wav (Stereo)."""
+    m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); S = {s['id']: s['start'] for s in m['shots']}
+    ende = m['dauer']; N = []   # (start, dauer, kanal, note, lautstärke)
+    STR, BASS, OST, KLAV, PAUK, CELLO, HIT = 0, 1, 2, 3, 4, 5, 6
+    prog = {STR: 49, BASS: 38, OST: 48, KLAV: 0, PAUK: 47, CELLO: 42, HIT: 116}   # Streicher 2, Synth-Bass, Streicher, Flügel, Pauke, Cello, Taiko
+    takt = 2.5   # 96 BPM, 4/4
+    akk = {'Am': (57, 60, 64), 'F': (53, 57, 60), 'Dm': (50, 57, 62), 'E': (52, 56, 59), 'C': (48, 55, 60), 'G': (55, 59, 62)}
+    def flaeche(a, b, folge, v=38):
+        t, k = a, 0
+        while t < b - .3:
+            d = min(takt * 2, b - t)
+            for n in akk[folge[k % len(folge)]]: N.append((t, d + .4, STR, n, v))
+            t += d; k += 1
+    # 1–9: Fläche + dunkler Puls (Achtel A1), ab Behr (E4) etwas kräftiger
+    flaeche(0, S[4], ['Am'], 30); flaeche(S[4], S[10], ['Am', 'F', 'Dm', 'E'], 36)
+    t = .4
+    while t < S[14] - .05:
+        N.append((t, .22, BASS, 33, 46 if t < S[4] else 56 if t < S[11] else 64)); t += .3125
+    for a, b in ((S[4], S[10]), (S[10], S[14])): N.append((a, b - a, CELLO, 45, 40))
+    # ab E11: Streicher-Ostinato in Sechzehnteln, zum Ident hin lauter; Paukenwirbel davor
+    folge, t, k = (57, 60, 64, 62), S[11], 0
+    while t < S[14] - .1:
+        N.append((t, .14, OST, folge[k % 4] + 12, int(48 + 40 * (t - S[11]) / (S[14] - S[11])))); t += .15625; k += 1
+    t = S[14] - 1.2
+    while t < S[14] - .02:
+        N.append((t, .06, PAUK, 45, int(40 + 70 * (t - S[14] + 1.2) / 1.2))); t += .06
+    # E14 Ident: Schlag (Taiko, Pauke, tiefer Flügel-Cluster)
+    for k_, n, v in ((HIT, 36, 120), (PAUK, 33, 120), (KLAV, 21, 110), (KLAV, 33, 110), (KLAV, 40, 100)): N.append((S[14], 1.8, k_, n, v))
+    # E15 Stadt: Ostinato leiser + Fläche
+    t, k = S[15], 0
+    while t < S[16] - .1:
+        N.append((t, .14, OST, folge[k % 4] + 12, 72)); t += .15625; k += 1
+    flaeche(S[15], S[16], ['Am', 'F'], 46)
+    # E16–E25 Wohnung: Klavier-Motiv (Familie) über weicher Fläche, Celli schwellen im Streit an
+    flaeche(S[16], S[26], ['F', 'C', 'Dm', 'Am'], 30)
+    motiv, t, k = (76, 74, 72, 69, 72, 74, 72, 69), S[16] + .2, 0
+    while t < S[26] - .8:
+        N.append((t, 1.4, KLAV, motiv[k % len(motiv)], 58 if t < S[19] else 36)); t += .75; k += 1
+    for a, b, n, v in ((S[19], S[21], 41, 34), (S[21], S[23], 38, 42), (S[23], S[26], 40, 52)): N.append((a, b - a + .3, CELLO, n, v))
+    # E26–E28 Stille. E29 Endkarte: tiefer Grundton, ein Klavierton
+    N += [(S[29], ende - S[29], CELLO, 33, 38), (S[29], ende - S[29], STR, 57, 26), (S[29] + .3, 3.0, KLAV, 69, 40)]
+    mid, wav = f'{R}/musik.mid', f'{R}/musik.wav'
+    midi_schreiben(mid, N, prog)
+    run('fluidsynth', '-ni', '-g', '0.9', '-R', '1', '-C', '0', '-r', str(SR), '-F', wav, SF2, mid)
+    print(f'musik: {len(N)} Noten -> {wav}')
+
 # ---------------- Ton ----------------
 def ton(m=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
@@ -183,41 +251,11 @@ def ton(m=None):
         i = int(s['stimme']['start'] * SR); dialog[i:i + len(a)] += a[:N - i]
     def huelle(n, at=.005, rel=.2):
         e = np.ones(n); na, nr = max(1, int(at * SR)), max(1, int(rel * SR)); e[:na] = np.linspace(0, 1, na); e[-nr:] *= np.linspace(1, 0, nr); return e
-    def saege(f, tt, k=7): return sum(np.sin(2 * np.pi * f * j * tt) / j ** 1.6 for j in range(1, k + 1))
-    def ton_an(sig, at, pegel=1.0):
-        i = int(at * SR); sig = sig[:max(0, N - i)]; musik[i:i + len(sig)] += pegel * sig
-    musik = np.zeros(N); fx = np.zeros(N)
+    fx = np.zeros(N)
     stille_ab = S[26]['start']                                   # ab E26 nur noch Herzschlag
-    # Puls (wie Pilot), ab E4 und ab E11 kräftiger
-    achtel = 60 / 96 / 2
-    for k in range(int((stille_ab - .4) / achtel)):
-        t0 = .4 + k * achtel; n = int(.26 * SR); tt = np.arange(n) / SR
-        lvl = .16 if t0 < S[4]['start'] else .22 if t0 < S[11]['start'] else .26
-        if S[14]['start'] <= t0 < S[15]['start']: continue        # Ident: Puls setzt aus
-        ton_an(lvl * saege(55, tt, 5) * np.exp(-tt * 9), t0)
-    # Fläche a-Moll bis E16, dort Wechsel zur Familienfarbe (F-Dur)
-    for f, ab, bis in ((110, 0, stille_ab), (130.81, 0, stille_ab), (164.81, 0, S[16]['start']), (174.61, S[16]['start'], stille_ab)):
-        sel = (t >= ab) & (t < bis); musik[sel] += .03 * saege(f, t[sel], 4) * (.6 + .4 * np.sin(2 * np.pi * t[sel] / 6.0))
-    # Streicher-Ostinato ab E11 (Sechzehntel, a-Moll), bis zum Ident und von E15 bis E16
-    sech = 60 / 96 / 4; folge = (220.0, 261.63, 329.63, 293.66)
-    for ab, bis in ((S[11]['start'], S[14]['start']), (S[15]['start'], S[16]['start'])):
-        k = 0; t0 = ab
-        while t0 < bis - sech:
-            n = int(sech * 1.6 * SR); tt = np.arange(n) / SR
-            ton_an(.05 * saege(folge[k % 4], tt, 6) * huelle(n, .01, .12) * np.exp(-tt * 3), t0); k += 1; t0 += sech
-    # Ident E14: tiefer Schlag + kurzes Rauschen
-    n = int(1.6 * SR); tt = np.arange(n) / SR
-    ton_an(.6 * np.sin(2 * np.pi * (80 * np.exp(-tt * 1.5) + 33) * tt) * np.exp(-tt * 2.4), S[14]['start'])
-    ton_an(.12 * rng.normal(0, 1, int(.18 * SR)) * np.linspace(1, 0, int(.18 * SR)), S[14]['start'])
-    # Klavier-Motiv (Familie) ab E16 bis E25: e'' d'' c'' a', leise
-    noten = (659.25, 587.33, 523.25, 440.0, 523.25, 587.33)
-    k, t0 = 0, S[16]['start'] + .2
-    while t0 < stille_ab - .8:
-        n = int(1.8 * SR); tt = np.arange(n) / SR; f = noten[k % len(noten)]
-        ton_an(.06 * (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 2.2) * huelle(n, .004, .3), t0)
-        k += 1; t0 += .75
-    i = int(stille_ab * SR); musik[i:] *= np.exp(-np.arange(N - i) / SR * 14)     # Stille ab E26
-    sel = t >= S[29]['start']; musik[sel] += .06 * saege(55, t[sel], 5) * np.clip((t[sel] - S[29]['start']) / 1.5, 0, 1)   # Endkarte: leiser Grundton kehrt zurück
+    if not os.path.exists(f'{R}/musik.wav'): musik(m)
+    roh = subprocess.run(['ffmpeg', '-v', 'error', '-i', f'{R}/musik.wav', '-ac', '2', '-ar', str(SR), '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    mus = np.zeros((2, N)); x = np.frombuffer(roh, np.float32).reshape(-1, 2).T[:, :N]; mus[:, :x.shape[1]] = x
     # Geräusche je Ort
     for s in m['shots']:
         a, b = int(s['start'] * SR), int((s['start'] + s['dauer']) * SR); b = min(b, N)
@@ -252,12 +290,12 @@ def ton(m=None):
     # Musik unter Dialog absenken (Sidechain)
     env = np.convolve(np.abs(dialog), np.ones(int(.05 * SR)) / int(.05 * SR), mode='same')
     duck = np.convolve(1 - .75 * np.clip(env / .05, 0, 1), np.ones(int(.12 * SR)) / int(.12 * SR), mode='same')
-    mix = dialog + (musik * duck + fx * (.6 + .4 * duck)) * .9
+    mix = dialog[None] + (mus * duck + fx * (.6 + .4 * duck)) * .9          # Stereo: Musik breit, Dialog und Geräusche mittig
     mix = mix / (np.max(np.abs(mix)) + 1e-9) * .89
     os.makedirs(OUT, exist_ok=True)
-    for name, x in (('f1_dialog', dialog), ('f1_mix', mix)):
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', os.path.join(OUT, f'{name}.wav')],
-                       input=(np.clip(x, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
+    for name, x in (('f1_dialog', dialog[None]), ('f1_mix', mix)):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', str(len(x)), '-i', '-', os.path.join(OUT, f'{name}.wav')],
+                       input=(np.clip(x.T, -1, 1) * 32767).astype(np.int16).tobytes(), check=True)
     print(f'ton: out/f1_mix.wav ({D:.1f} s)')
 
 # ---------------- Untertitel ----------------
@@ -415,6 +453,7 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['manifest']: manifest()
     elif a[:1] == ['einpassen']: einpassen()
+    elif a[:1] == ['musik']: musik()
     elif a[:1] == ['ton']: ton()
     elif a[:1] == ['untertitel']: untertitel()
     elif a[:1] == ['einstellungen']: einstellungen(nur=[int(x) for x in a[1:]] or None)
