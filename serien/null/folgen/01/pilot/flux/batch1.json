@@ -1,0 +1,36 @@
+[
+ {
+  "prompt": "Character reference image, cinematic stylized 3D animation, realistic proportions, subtle painterly texture. Dr. Konstantin Behr, a 58-year-old German investor. Silver hair neatly combed back, clean-shaven, pale blue eyes, lean face with fine wrinkles, calm confident expression with a faint polite smile. Navy three-piece suit, white shirt with open collar, no tie, silver watch. Waist-up portrait, three-quarter view, plain light-grey background, soft even daylight, face clearly visible. Vertical 9:16. No text, no logos.",
+  "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/a2_behr.png",
+  "w": 768,
+  "h": 1344,
+  "seed": 11
+ },
+ {
+  "prompt": "The woman from the reference image (Yasmin): same face, same dark brown eyes, same low bun, same camel wool coat over cream turtleneck, small gold stud earrings. Close-up of her face, slightly from the side, as she stares at her laptop screen in disbelief, eyes wide, brows tense, lips closed. Before dawn in a dark modern startup loft in Frankfurt: cool screen light falls softly on her face from the front at eye level, a warm desk lamp glows behind her, city lights bokeh through a large glass wall. Her dark brown eyes stay brown. Cinematic stylized 3D animation, mature thriller tone, realistic proportions, subtle painterly texture, moody teal-and-amber lighting, shallow depth of field, vertical 9:16. Natural, sympathetic face. Modest clothing, long sleeves. No text.",
+  "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k1.png",
+  "w": 768,
+  "h": 1344,
+  "seed": 21,
+  "refs": [
+   "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/flux/y1_576.png"
+  ]
+ },
+ {
+  "prompt": "Close-up of a smartphone lying face up on a dark wooden desk next to the edge of an open laptop and a cup of tea. The phone screen lights up brightly with an incoming call: an abstract glowing call screen with a round green button, no readable text. Before dawn in a dark modern startup loft in Frankfurt, city lights bokeh through a glass wall in the background. Cinematic stylized 3D animation, mature thriller tone, realistic proportions, subtle painterly texture, moody teal-and-amber lighting, shallow depth of field, vertical 9:16. No text, no logos.",
+  "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k3.png",
+  "w": 768,
+  "h": 1344,
+  "seed": 31
+ },
+ {
+  "prompt": "The woman from the reference image (Yasmin): same face, same dark brown eyes, same low bun, same camel wool coat over cream turtleneck, small gold stud earrings. Close-up, she holds a phone to her ear and listens, eyes narrowed with suspicion, lips closed, jaw tense. Before dawn in a dark modern startup loft in Frankfurt: cool screen light falls softly on her face from the front at eye level, a warm desk lamp glows behind her, city lights bokeh through a large glass wall. Her dark brown eyes stay brown. Cinematic stylized 3D animation, mature thriller tone, realistic proportions, subtle painterly texture, moody teal-and-amber lighting, shallow depth of field, vertical 9:16. Natural, sympathetic face. Modest clothing, long sleeves. No text.",
+  "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k5.png",
+  "w": 768,
+  "h": 1344,
+  "seed": 51,
+  "refs": [
+   "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/flux/y1_576.png"
+  ]
+ }
+]

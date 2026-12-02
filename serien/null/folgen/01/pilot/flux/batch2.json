@@ -1,0 +1,42 @@
+{
+ "jobs": [
+  {
+   "prompt": "The man from the reference image (Behr): same face, same pale blue eyes, same silver hair combed back, clean-shaven, same navy three-piece suit, white shirt with open collar, no tie, silver watch. Medium shot from behind and slightly to the side: he stands at the floor-to-ceiling glass wall of his office, phone at his ear, looking out over the Frankfurt skyline at sunrise, his face in profile, calm and almost amused. Warm golden sunrise light, soft reflections on the glass. On the desk in the foreground: a water carafe and a glass of water only. Cinematic stylized 3D animation, mature thriller tone, realistic proportions, subtle painterly texture, moody teal-and-amber lighting, shallow depth of field, vertical 9:16. No decanter, no bottles, no bar cart. No text.",
+   "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k4.png",
+   "w": 768,
+   "h": 1344,
+   "seed": 41,
+   "refs": [
+    "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/a2_behr_576.png"
+   ]
+  },
+  {
+   "prompt": "The man from the reference image (Behr): same face, same pale blue eyes, same silver hair combed back, clean-shaven, same navy three-piece suit, white shirt with open collar, no tie, silver watch. Close-up, he holds a phone to his ear, calm and unbothered, a faint polite smile, lips closed. Top-floor glass office of an investment firm at sunrise, warm golden side light, blurred Frankfurt skyline behind him. Cinematic stylized 3D animation, mature thriller tone, realistic proportions, subtle painterly texture, moody teal-and-amber lighting, shallow depth of field, vertical 9:16. No text.",
+   "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k6.png",
+   "w": 768,
+   "h": 1344,
+   "seed": 61,
+   "refs": [
+    "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/a2_behr_576.png"
+   ]
+  },
+  {
+   "prompt": "The man from the reference image (Behr): same face, same pale blue eyes, same silver hair combed back, clean-shaven, same navy three-piece suit, white shirt with open collar, no tie, silver watch. Extreme close-up of the upper half of his face, from the forehead to the tip of the nose: his cold pale blue eyes look just past the camera, the edge of a phone at his ear, warm golden sunrise light on one side, the other side of his face in shadow. Polite but ice-cold. Cinematic stylized 3D animation, mature thriller tone, realistic proportions, subtle painterly texture, moody teal-and-amber lighting, shallow depth of field, vertical 9:16. No text.",
+   "out": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k7.png",
+   "w": 768,
+   "h": 1344,
+   "seed": 71,
+   "refs": [
+    "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/a2_behr_576.png"
+   ]
+  }
+ ],
+ "prompts": [
+  "Same image, same woman, same lighting, colors and framing. Only change her mouth: lips slightly parted as if speaking a word, a hint of teeth visible. Everything else stays exactly the same.",
+  "Same image, same woman, same lighting, colors and framing. Only change her mouth: mouth open as if saying 'ah' while talking, upper teeth visible. Everything else stays exactly the same.",
+  "Same image, same woman, same lighting, colors and framing. Only change her eyes: eyes fully closed in a natural blink, relaxed eyelids. Everything else stays exactly the same.",
+  "Same image, same man, same lighting, colors and framing. Only change his mouth: lips slightly parted as if speaking a word, a hint of teeth visible. Everything else stays exactly the same.",
+  "Same image, same man, same lighting, colors and framing. Only change his mouth: mouth open as if saying 'ah' while talking, upper teeth visible. Everything else stays exactly the same.",
+  "Same image, same man, same lighting, colors and framing. Only change his eyes: eyes fully closed in a natural blink, relaxed eyelids. Everything else stays exactly the same."
+ ]
+}

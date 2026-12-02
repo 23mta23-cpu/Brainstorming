@@ -1,0 +1,14 @@
+{
+ "bild": "/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad/anim2/k1.png",
+ "box": [
+  228,
+  328,
+  384,
+  384
+ ],
+ "seed": 5,
+ "varianten": {
+  "mitte": "Same image, same woman, same lighting, colors and framing. Only change her mouth: lips slightly parted as if speaking a word, a hint of teeth visible. Everything else stays exactly the same.",
+  "weit": "Same image, same woman, same lighting, colors and framing. Only change her mouth: mouth open as if saying 'ah' while talking, upper teeth visible. Everything else stays exactly the same."
+ }
+}
