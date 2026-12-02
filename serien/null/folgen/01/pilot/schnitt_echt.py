@@ -12,8 +12,9 @@ m = json.load(open(P + 'manifest.json'))
 starts = [s['start'] for s in m['shots']] + [m['dauer']]
 grenzen = [round(t * FPS) for t in starts]
 # Einstellung -> (Rohclip, Schlüsselbild, Lippen?)  E2 ist die Bankkarte aus Code
-CLIP = {1: ('e1', 'k1', True), 3: ('e3', 'k3', False), 4: ('e4', 'k4', False), 5: ('e5', 'k5', True),
-        6: ('e6', 'k6', True), 7: ('e7', 'k7', True), 8: ('e8', 'k5', True), 9: ('e9', 'k6', True)}
+# e1b/e3b/e7b: Neuberechnungen (e1: Apple-Logo auf dem Laptop, e3: Dampf aus dem Handy, e7: Comic-Grinsen, Anzug braun)
+CLIP = {1: ('e1b', 'k1', True), 3: ('e3b', 'k3', False), 4: ('e4', 'k4', False), 5: ('e5', 'k5', True),
+        6: ('e6', 'k6', True), 7: ('e7b', 'k7', True), 8: ('e8', 'k5', True), 9: ('e9', 'k6', True)}
 
 def run(*a):
     r = subprocess.run(a, capture_output=True, text=True)
