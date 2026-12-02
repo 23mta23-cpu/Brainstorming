@@ -35,7 +35,7 @@ REST = [(10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2
 # Videoclip, Schlüsselbild, Lippen?  (Schlüsselbilder k1/k5 aus dem Piloten: SP/anim2)
 CLIP = {10: ('e10', 'k10', False), 11: ('e11', 'k5', True), 13: ('e13', 'k13', True), 15: ('e15', 'k15', False), 16: ('e16', 'k16', False),
         19: ('e19', 'k19', True), 20: ('e20', 'k20', True), 21: ('e21', 'k21', True), 22: ('e22', 'k22', False), 23: ('e23', 'k21', True),
-        24: ('e24', 'k20', True), 25: ('e25', 'k25', False), 26: ('e26', 'k26', False), 28: ('e28', 'k21', False)}
+        24: ('e24', 'k20', True), 25: ('e25', 'k25', False), 26: ('e26', 'k26', False), 28: ('e28', 'k28', False)}
 
 # Bewegungs-Prompts für FastWan (wie im Piloten: Figur beschreiben, Handlung, Kamera, Stil). Lippen-Einstellungen: Figur spricht.
 YAS = 'A woman with dark hair in a low bun, small gold stud earrings, camel wool coat over a cream turtleneck'
