@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>NULL Inserts F1</title>
+<!-- Standbilder für die Code-Einstellungen von Folge 1 (1080x1920). ?art=protokoll|terminal|sperr|ident &stufe=0|1
+     Gerendert mit inserts_render.cjs, animiert in folge_f1.py. Keine echten Marken, Geräte- und Firmennamen erfunden. -->
+<style>
+@font-face { font-family: Rubik; font-weight: 700; src: url(/.claude/skills/halal-serie/assets/fonts/Rubik-700.ttf); }
+@font-face { font-family: Rubik; font-weight: 800; src: url(/.claude/skills/halal-serie/assets/fonts/Rubik-800.ttf); }
+html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #05080a; font-family: Rubik, sans-serif; color: #d9e6ea; }
+.v { display: none; position: absolute; inset: 0; }
+/* Zugriffsprotokoll: wie die Bankkarte, dunkles Panel */
+#protokoll { background: radial-gradient(120% 70% at 50% 40%, #121c23, #070b0e); }
+#protokoll .panel { position: absolute; left: 70px; right: 70px; top: 430px; padding: 56px 50px 60px; border-radius: 40px;
+  background: linear-gradient(180deg, #16222b, #0f171d); box-shadow: 0 30px 90px rgba(0,0,0,.6), inset 0 0 0 2px rgba(120,190,200,.08); }
+#protokoll h1 { margin: 0 0 40px; font-size: 38px; color: #7f97a1; letter-spacing: .02em; display: flex; gap: 18px; align-items: center; }
+#protokoll h1 i { width: 18px; height: 18px; border-radius: 50%; background: #3fd2c9; display: inline-block; }
+.z { display: grid; grid-template-columns: 120px 1fr; gap: 0 26px; padding: 18px 20px; border-radius: 16px; font-size: 34px; font-weight: 700; color: #9fb3ba; }
+.z b { color: #d9e6ea; font-weight: 700; }
+.z span { font-weight: 700; }
+.markiert .z.hit { background: rgba(232,197,71,.28); box-shadow: inset 0 0 0 3px #e8c547; color: #fff4cf; }
+.markiert .z.hit b { color: #ffe27a; }
+/* Terminal */
+#terminal { background: #020304; }
+#terminal .fenster { position: absolute; left: 60px; right: 60px; top: 640px; height: 560px; border-radius: 22px; background: #0b0f0d;
+  box-shadow: 0 0 0 2px #1d2a24, 0 30px 90px rgba(0,0,0,.7); font: 600 34px/1.6 "DejaVu Sans Mono", monospace; color: #8fe3b0; padding: 70px 46px 0; }
+#terminal .leiste { position: absolute; left: 0; right: 0; top: 0; height: 46px; border-radius: 22px 22px 0 0; background: #141b18; }
+#terminal .leiste i { position: absolute; top: 15px; width: 16px; height: 16px; border-radius: 50%; background: #3a4a42; }
+#terminal .ok { color: #e9fff1; text-shadow: 0 0 18px rgba(143,227,176,.55); }
+#terminal .cursor { display: inline-block; width: 18px; height: 36px; background: #8fe3b0; vertical-align: -6px; }
+.aus #terminal .fenster { opacity: 0; }
+/* Sperrbildschirm */
+#sperr { background: linear-gradient(170deg, #1b2434, #0a0d14 60%, #120b10); }
+#sperr .uhr { position: absolute; top: 330px; width: 100%; text-align: center; font-size: 210px; font-weight: 700; color: #eef2f8; letter-spacing: -.02em; }
+#sperr .datum { position: absolute; top: 300px; width: 100%; text-align: center; font-size: 40px; color: #b8c2d4; font-weight: 700; }
+#sperr .karte { position: absolute; left: 70px; right: 70px; top: 760px; padding: 34px 40px; border-radius: 40px; background: rgba(40,46,60,.82);
+  box-shadow: 0 20px 60px rgba(0,0,0,.5); display: grid; grid-template-columns: 92px 1fr auto; gap: 0 28px; align-items: center; }
+#sperr .icon { width: 92px; height: 92px; border-radius: 24px; background: #0c0c0c; box-shadow: inset 0 0 0 3px #3a3a3a; display: grid; place-items: center;
+  font-size: 46px; font-weight: 800; color: #e04848; }
+#sperr .wer { font-size: 38px; font-weight: 800; color: #fff; }
+#sperr .was { font-size: 40px; font-weight: 700; color: #e6e9f0; margin-top: 6px; }
+#sperr .wann { font-size: 30px; color: #9aa3b5; align-self: start; font-weight: 700; }
+.leer #sperr .karte { display: none; }
+/* Ident */
+#ident { background: #000; display: none; place-items: center; }
+#ident .wort { font-size: 300px; font-weight: 800; letter-spacing: .06em; color: #f4f4f2; position: relative; }
+#ident .wort::after { content: ""; position: absolute; left: -2%; right: -2%; top: 52%; height: 18px; background: #e03a3a; transform: rotate(-4deg); }
+.glitch #ident .wort { text-shadow: 14px 0 #e03a3a, -14px 0 #2ad1e0; transform: translateX(-10px) skewX(-6deg); }
+</style></head>
+<body>
+<div id="protokoll" class="v"><div class="panel"><h1><i></i>Fernweg GmbH · Zugriffsprotokoll</h1>
+  <div class="z"><span>01:47</span><b>Sicherung · SERVER-02</b></div>
+  <div class="z"><span>02:15</span><b>Login · Y-KAYA-LOFT</b></div>
+  <div class="z"><span>02:16</span><b>Logout · Y-KAYA-LOFT</b></div>
+  <div class="z"><span>03:09</span><b>Login · DENIZ-LAPTOP</b></div>
+  <div class="z hit"><span>03:12</span><b>Freigabe · Gerät DENIZ-LAPTOP</b></div>
+  <div class="z"><span>03:13</span><b>Logout · DENIZ-LAPTOP</b></div>
+  <div class="z"><span>05:58</span><b>Login · Y-KAYA-LOFT</b></div>
+</div></div>
+<div id="terminal" class="v"><div class="fenster"><div class="leiste"><i style="left:24px"></i><i style="left:52px"></i><i style="left:80px"></i></div>
+  ~$ sync --nacht<br>verbinde … ok<br>sende Auftrag … ok<br><span class="ok">Übertragung abgeschlossen · 03:12</span><br>~$ <span class="cursor"></span>
+</div></div>
+<div id="sperr" class="v"><div class="datum">Dienstag</div><div class="uhr">06:41</div>
+  <div class="karte"><div class="icon">0</div><div><div class="wer">NULL</div><div class="was">Du weißt, warum.</div></div><div class="wann">jetzt</div></div>
+</div>
+<div id="ident" class="v"><div class="wort">NULL</div></div>
+<script>
+const q = new URLSearchParams(location.search), art = q.get('art') || 'protokoll', stufe = q.get('stufe') || '1';
+document.getElementById(art).style.display = art === 'ident' ? 'grid' : 'block';
+if (art === 'protokoll' && stufe === '1') document.body.classList.add('markiert');
+if (art === 'terminal' && stufe === '0') document.body.classList.add('aus');
+if (art === 'sperr' && stufe === '0') document.body.classList.add('leer');
+if (art === 'ident' && stufe === '1') document.body.classList.add('glitch');
+document.fonts.ready.then(() => { window.READY = true; });
+</script></body></html>
