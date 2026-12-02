@@ -81,10 +81,12 @@ with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
             g = cv2.resize(np.ascontiguousarray(img[j]), (w, h), interpolation=cv2.INTER_LANCZOS4).astype(np.float32)
             o = fr[i][y1:y2, x1:x2].astype(np.float32)
             yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
-            r = np.sqrt(((xx - .5 * w) / (.40 * w)) ** 2 + ((yy - .74 * h) / (.24 * h)) ** 2)
-            mk = np.clip((1 - r) / .35 + .5, 0, 1)[..., None]
+            # nur Mund und direkte Umgebung (Test 02.12.: große Maske machte Kinn und Kragen unscharf)
+            r = np.sqrt(((xx - .5 * w) / (.33 * w)) ** 2 + ((yy - .71 * h) / (.17 * h)) ** 2)
+            mk = np.clip((1 - r) / .4 + .5, 0, 1)[..., None]
             sel = mk[..., 0] > .5                                                          # Farbe an das Original angleichen
             g = (g - g[sel].mean(0)) / (g[sel].std(0) + 1e-6) * o[sel].std(0) + o[sel].mean(0)
+            g = g + .7 * (g - cv2.GaussianBlur(g, (0, 0), 1.2))                                 # Schärfe wie das Original
             f = fr[i].copy(); f[y1:y2, x1:x2] = np.clip(o * (1 - mk) + g * mk, 0, 255).astype(np.uint8)
             out_fr.append(f)
         print(f'{len(out_fr)}/{n}', flush=True)
