@@ -23,6 +23,7 @@ WrapStyle: 2
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
 Style: Wort,Rubik,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,60,60,560,1
+Style: Phrase,Rubik,76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,6,2,2,70,70,520,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
@@ -51,6 +52,32 @@ def ereignisse(woerter, akzent=(), farbe="e8a33d"):
         if w.strip(".,!?…:;\"'").lower() in akz:
             txt = f"{{\\c&H{bgr}&}}{txt}"
         zeilen.append(f"Dialogue: 0,{zeit(s)},{zeit(e)},Wort,,0,0,0,,{txt}")
+    return zeilen
+
+
+def phrasen(woerter, akzent=(), farbe="ffe27a", max_zeichen=22):
+    """Kurze Satzteile statt Einzelwörtern (lesbarer): Umbruch nach Satzzeichen, bei Pause > 0,35 s oder > max_zeichen.
+    Der ganze Satzteil steht, das gerade gesprochene Wort ist farbig. Namen in akzent bleiben farbig wie in ereignisse()."""
+    bgr = farbe[4:6] + farbe[2:4] + farbe[0:2]
+    akz = {a.lower() for a in akzent}
+    teile, akt = [], []
+    for i, (s, e, w) in enumerate(woerter):
+        w = w.strip().replace("{", "(").replace("}", ")")
+        if not w: continue
+        if akt and (len(" ".join(x[2] for x in akt + [(s, e, w)])) > max_zeichen or s - akt[-1][1] > 0.35):
+            teile.append(akt); akt = []
+        akt.append((s, e, w))
+        if w[-1] in ".,!?…:;": teile.append(akt); akt = []
+    if akt: teile.append(akt)
+    zeilen = []
+    for j, t in enumerate(teile):
+        ende = t[-1][1] + 0.15
+        if j + 1 < len(teile):   # kurze Lücke zum nächsten Satzteil schließen (kein Flackern), sonst nicht überlappen
+            nxt = teile[j + 1][0][0]; ende = nxt if nxt - t[-1][1] < 0.6 else min(ende, nxt)
+        for k, (s, e, w) in enumerate(t):
+            bis = t[k + 1][0] if k + 1 < len(t) else ende
+            txt = " ".join((f"{{\\c&H{bgr}&}}{x}{{\\c&HFFFFFF&}}" if m == k else x) for m, (_, _, x) in enumerate(t))
+            zeilen.append(f"Dialogue: 0,{zeit(s)},{zeit(max(bis, s + 0.08))},Phrase,,0,0,0,,{txt}")
     return zeilen
 
 

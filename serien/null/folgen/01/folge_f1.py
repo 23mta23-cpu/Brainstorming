@@ -301,7 +301,7 @@ def ton(m=None):
 # ---------------- Untertitel ----------------
 def untertitel(m=None):
     sys.path.insert(0, os.path.join(SKILL, 'scripts'))
-    from wortuntertitel import KOPF, ereignisse
+    from wortuntertitel import KOPF, phrasen
     from faster_whisper import WhisperModel
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
     wm = WhisperModel('small', device='cpu', compute_type='int8'); woerter = []
@@ -317,7 +317,7 @@ def untertitel(m=None):
             ws = [(g[k], g[k + 1], w) for k, w in enumerate(soll)]
         woerter += [(s['stimme']['start'] + x, s['stimme']['start'] + y, w) for x, y, w in ws]
     open(os.path.join(OUT, 'f1_untertitel.ass'), 'w', encoding='utf-8').write(
-        KOPF + '\n'.join(ereignisse(woerter, ['Fernweg', 'Kaya', 'sieben', 'Deniz', 'Mama'])) + '\n')
+        KOPF + '\n'.join(phrasen(woerter)) + '\n')
     print(f'untertitel: {len(woerter)} Wörter')
 
 # ---------------- Bilder je Einstellung ----------------
