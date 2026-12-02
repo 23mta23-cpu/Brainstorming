@@ -34,7 +34,7 @@ SHOTS = [(1, 'loft', 'yasmin', 'y1', 2.5, .7, .5), (2, 'insert', None, None, 2.0
          (4, 'office', 'behr', 'b1', 4.0, .3, .4), (5, 'loft', 'yasmin', 'y2', 3.2, .2, .35), (6, 'office', 'behr', 'b2', 3.4, .2, .35),
          (7, 'office', 'behr', 'b3', 3.6, .15, .35), (8, 'loft', 'yasmin', 'y3', 2.2, .2, .45), (9, 'office', 'behr', 'b4', 3.0, .2, .9),
         (10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2.2, .2, .35), (12, 'insert', None, None, 2.0, 0, 0),
-        (13, 'loft', 'yasmin', 'y5', 1.6, .45, .6), (14, 'ident', None, None, 2.0, 0, 0), (15, 'stadt', None, None, 2.0, 0, 0),
+        (13, 'loft', 'yasmin', 'y5', 1.1, .45, .2), (14, 'ident', None, None, 2.0, 0, 0), (15, 'stadt', None, None, 2.0, 0, 0),
         (16, 'wohnung', None, None, 2.0, 0, 0), (17, 'wohnung', None, None, 2.0, 0, 0), (18, 'insert', None, None, 1.5, 0, 0),
         (19, 'wohnung', 'selma', 's1', 2.8, .3, .35), (20, 'wohnung', 'yasmin', 'y6', 2.8, .2, .35), (21, 'wohnung', 'selma', 's2', 3.6, .2, .35),
         (22, 'wohnung', 'yasmin', 'y7', 3.6, .2, .35), (23, 'wohnung', 'selma', 's3', 2.6, .3, .45), (24, 'wohnung', 'yasmin', 'y8', 2.2, .2, .45),

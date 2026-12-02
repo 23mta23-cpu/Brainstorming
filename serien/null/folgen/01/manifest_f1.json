@@ -2,7 +2,7 @@
  "fps": 24,
  "breite": 1080,
  "hoehe": 1920,
- "dauer": 76.625,
+ "dauer": 76.125,
  "shots": [
   {
    "id": 1,
@@ -150,46 +150,46 @@
     "dauer": 0.425,
     "text": "Deniz…?"
    },
-   "dauer": 1.5833
+   "dauer": 1.0833
   },
   {
    "id": 14,
    "szene": "ident",
-   "start": 36.8333,
+   "start": 36.3333,
    "dauer": 2.0
   },
   {
    "id": 15,
    "szene": "stadt",
-   "start": 38.8333,
+   "start": 38.3333,
    "dauer": 2.0
   },
   {
    "id": 16,
    "szene": "wohnung",
-   "start": 40.8333,
+   "start": 40.3333,
    "dauer": 2.0
   },
   {
    "id": 17,
    "szene": "wohnung",
-   "start": 42.8333,
+   "start": 42.3333,
    "dauer": 2.0
   },
   {
    "id": 18,
    "szene": "insert",
-   "start": 44.8333,
+   "start": 44.3333,
    "dauer": 1.5
   },
   {
    "id": 19,
    "szene": "wohnung",
-   "start": 46.3333,
+   "start": 45.8333,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s1.wav",
-    "start": 46.6333,
+    "start": 46.1333,
     "dauer": 1.114,
     "text": "Was machst du in seinem Zimmer?"
    },
@@ -198,11 +198,11 @@
   {
    "id": 20,
    "szene": "wohnung",
-   "start": 49.125,
+   "start": 48.625,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y6.wav",
-    "start": 49.325,
+    "start": 48.825,
     "dauer": 1.628,
     "text": "Wo war Deniz heute Nacht, Mama?"
    },
@@ -211,11 +211,11 @@
   {
    "id": 21,
    "szene": "wohnung",
-   "start": 51.9167,
+   "start": 51.4167,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s2.wav",
-    "start": 52.1167,
+    "start": 51.6167,
     "dauer": 2.792,
     "text": "Bei mir. In der Klinik. Die ganze Nacht."
    },
@@ -224,11 +224,11 @@
   {
    "id": 22,
    "szene": "wohnung",
-   "start": 55.5,
+   "start": 55.0,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y7.wav",
-    "start": 55.7,
+    "start": 55.2,
     "dauer": 2.402,
     "text": "Sein Laptop war um 3:12 Uhr hier online."
    },
@@ -237,11 +237,11 @@
   {
    "id": 23,
    "szene": "wohnung",
-   "start": 59.0833,
+   "start": 58.5833,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s3.wav",
-    "start": 59.3833,
+    "start": 58.8833,
     "dauer": 1.063,
     "text": "Dann irrt sich der Laptop."
    },
@@ -250,11 +250,11 @@
   {
    "id": 24,
    "szene": "wohnung",
-   "start": 61.6667,
+   "start": 61.1667,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y8.wav",
-    "start": 61.8667,
+    "start": 61.3667,
     "dauer": 1.633,
     "text": "Mama. Sieh mich an."
    },
@@ -263,11 +263,11 @@
   {
    "id": 25,
    "szene": "wohnung",
-   "start": 63.9583,
+   "start": 63.4583,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s4.wav",
-    "start": 64.1583,
+    "start": 63.6583,
     "dauer": 2.632,
     "text": "Ich hatte eine lange Nacht. Lass mich."
    },
@@ -276,25 +276,25 @@
   {
    "id": 26,
    "szene": "wohnung",
-   "start": 67.25,
+   "start": 66.75,
    "dauer": 1.2083
   },
   {
    "id": 27,
    "szene": "insert",
-   "start": 68.4583,
+   "start": 67.9583,
    "dauer": 2.0
   },
   {
    "id": 28,
    "szene": "wohnung",
-   "start": 70.4583,
+   "start": 69.9583,
    "dauer": 1.5833
   },
   {
    "id": 29,
    "szene": "ende",
-   "start": 72.0417,
+   "start": 71.5417,
    "dauer": 4.5833
   }
  ]
