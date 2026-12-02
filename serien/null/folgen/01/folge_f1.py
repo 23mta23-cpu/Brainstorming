@@ -1,6 +1,7 @@
 """Folge 1 komplett (Einstellungen 1–29), echtes Video, 24 fps. Löst pilot/schnitt_echt.py ab (gleiche Clips 1–9).
 
   python3 folge_f1.py manifest     # Zeitplan 1–29 nach den Stimmen in pilot/voices; prüft, ob jede Zeile in ihren Rohclip passt
+  python3 folge_f1.py einpassen    # zu lange Zeilen: Pausen kürzen, höchstens 8 % schneller (vor manifest)
   python3 folge_f1.py ton          # Dialog + Musik nach Drehbuch-Hinweisen + Geräusche -> out/f1_mix.wav
   python3 folge_f1.py untertitel   # Wortuntertitel aller Zeilen -> out/f1_untertitel.ass
   python3 folge_f1.py einstellungen [ids]   # alle Einstellungen (Farbe, Lippen, Einblendungen) nach SP/f1rest/s<id>.mp4
@@ -125,7 +126,8 @@ def manifest():
         n = round(dauer * FPS)
         if sid in CLIP and os.path.exists(rohclip(sid)):   # Rohclip begrenzt die Länge (die ersten 8 Bilder fallen weg)
             kap = bilder(rohclip(sid)) - 8
-            if n > kap: print(f'  Einstellung {sid}: braucht {n} Bilder, Rohclip hat {kap} -> gekürzt, Stimme läuft {(n - kap) / FPS:.2f} s in die nächste Einstellung')
+            ueber = (vor + e['stimme']['dauer'] - kap / FPS) if stimme else 0
+            if n > kap: print(f'  Einstellung {sid}: {n} -> {kap} Bilder (Rohclip)' + (f', STIMME {ueber:.2f} s ZU LANG (einpassen)' if ueber > 0 else ', nur kürzerer Nachlauf'))
             n = min(n, kap)
         dauer = n / FPS
         e['dauer'] = round(dauer, 4); shots.append(e); t += dauer
@@ -133,6 +135,34 @@ def manifest():
     json.dump(m, open(os.path.join(HIER, 'manifest_f1.json'), 'w'), ensure_ascii=False, indent=1)
     print(f'manifest_f1: {len(shots)} Einstellungen, {t:.2f} s')
     return m
+
+def einpassen(nach_min=.15, pause_max=.2, tempo_max=1.08):
+    """Zeilen, die nicht in ihren Rohclip passen: lange Pausen in der Zeile auf pause_max kürzen, dann höchstens 8 % schneller (Tonhöhe bleibt).
+    Ändert pilot/voices/<zeile>.wav (Original bleibt als <zeile>_lang.wav). Danach: manifest."""
+    for sid, _, _, stimme, _, vor, nach in SHOTS:
+        if not stimme or sid not in CLIP or not os.path.exists(rohclip(sid)): continue
+        p = os.path.join(PILOT, 'voices', f'{stimme}.wav'); a = lade(p); d = len(a) / SR
+        platz = (bilder(rohclip(sid)) - 8) / FPS - vor - nach_min
+        if d <= platz: continue
+        if not os.path.exists(p.replace('.wav', '_lang.wav')): os.replace(p, p.replace('.wav', '_lang.wav'))
+        a = lade(p.replace('.wav', '_lang.wav'))
+        f = int(.02 * SR); e = np.array([np.sqrt((a[i:i + f] ** 2).mean()) for i in range(0, len(a) - f, f)])
+        still = e < np.max(e) * 10 ** (-40 / 20); teile, i = [], 0; k = 0
+        while k < len(still):   # Pausen in der Zeile (nicht am Rand) kürzen
+            if still[k]:
+                j = k
+                while j < len(still) and still[j]: j += 1
+                if k > 0 and j < len(still) and (j - k) * f > pause_max * SR:
+                    teile.append(a[i:k * f + int(pause_max * SR / 2)]); i = j * f - int(pause_max * SR / 2)
+                k = j
+            else: k += 1
+        a = np.concatenate(teile + [a[i:]]); d2 = len(a) / SR
+        tempo = max(1.0, d2 / platz)
+        roh = (np.clip(a, -1, 1) * 32767).astype(np.int16).tobytes()
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={min(tempo, tempo_max):.4f}', p],
+                       input=roh, check=True)
+        print(f'  {stimme} (Einstellung {sid}): {d:.2f} s -> Pausen {d2:.2f} s -> Tempo {min(tempo, tempo_max):.3f} -> {len(lade(p)) / SR:.2f} s '
+              f'(Platz {platz:.2f} s){"  ZU LANG: Clip neu rechnen" if tempo > tempo_max else ""}')
 
 def grenzen(m):
     return [round(s['start'] * FPS) for s in m['shots']] + [round(m['dauer'] * FPS)]
@@ -359,6 +389,7 @@ def ende(m=None):
 if __name__ == '__main__':
     a = sys.argv[1:]
     if a[:1] == ['manifest']: manifest()
+    elif a[:1] == ['einpassen']: einpassen()
     elif a[:1] == ['ton']: ton()
     elif a[:1] == ['untertitel']: untertitel()
     elif a[:1] == ['einstellungen']: einstellungen(nur=[int(x) for x in a[1:]] or None)
