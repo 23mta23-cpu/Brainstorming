@@ -292,11 +292,11 @@ def einstellungen(m=None, nur=None):
         print(f'Einstellung {sid}: {n} Bilder', flush=True)
 
 def clips(ids, m=None, seed0=1000):
-    """Auftrag für video.py: je Einstellung Bilder = Länge + 8 (Anfang wird verworfen), aufgerundet auf 4k+1."""
+    """Auftrag für video.py: je Einstellung Bilder = Länge + 8 (Anfang wird verworfen) + 12 Reserve, aufgerundet auf 4k+1."""
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m); ix = {s['id']: k for k, s in enumerate(m['shots'])}
     jobs = []
     for sid in ids:
-        e, key, _ = CLIP[sid]; n = g[ix[sid] + 1] - g[ix[sid]] + 8; n = n + (-(n - 1)) % 4
+        e, key, _ = CLIP[sid]; n = g[ix[sid] + 1] - g[ix[sid]] + 8 + 12; n = n + (-(n - 1)) % 4   # +12: Reserve, falls eine Stimme neu entsteht
         jobs.append({'bild': kbild(key), 'prompt': BEWEGUNG[sid], 'out': f'{R}/clips/{e}.mp4', 'w': 480, 'h': 832, 'frames': n, 'seed': seed0 + sid})
     return jobs
 
