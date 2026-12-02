@@ -12,7 +12,7 @@ import numpy as np
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 PILOT = os.path.join(HIER, 'pilot')
-SKILL = os.path.join(HIER, '../../../.claude/skills/halal-serie')
+SKILL = os.path.normpath(os.path.join(HIER, '../../../../.claude/skills/halal-serie'))
 SP = os.environ.get('SP', '/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad')
 R = SP + '/f1rest'
 PY = SP + '/fluxenv/bin/python'
@@ -125,9 +125,11 @@ def ton(m=None):
     dialog = np.zeros(N, np.float32)
     for s in m['shots']:
         if 'stimme' not in s: continue
-        a = lade(os.path.join(PILOT, s['stimme']['datei'])); a = a / (np.max(np.abs(a)) + 1e-9) * .7
+        a = lade(os.path.join(PILOT, s['stimme']['datei']))
         if s.get('sprecher') == 'deniz':   # Mailbox: wie Telefon (300–3400 Hz)
-            F = np.fft.rfft(a); f = np.fft.rfftfreq(len(a), 1 / SR); F[(f < 300) | (f > 3400)] = 0; a = np.fft.irfft(F, len(a)) * 1.4
+            F = np.fft.rfft(a); f = np.fft.rfftfreq(len(a), 1 / SR); F[(f < 300) | (f > 3400)] = 0; a = np.fft.irfft(F, len(a))
+        ziel = 10 ** ((-23 if s.get('sprecher') == 'deniz' else -20) / 20)      # gleich laute Zeilen (RMS), Spitze höchstens 0,95
+        a = a * ziel / (np.sqrt((a ** 2).mean()) + 1e-9); a = a * min(1, .95 / (np.max(np.abs(a)) + 1e-9))
         i = int(s['stimme']['start'] * SR); dialog[i:i + len(a)] += a[:N - i]
     def huelle(n, at=.005, rel=.2):
         e = np.ones(n); na, nr = max(1, int(at * SR)), max(1, int(rel * SR)); e[:na] = np.linspace(0, 1, na); e[-nr:] *= np.linspace(1, 0, nr); return e
@@ -165,7 +167,7 @@ def ton(m=None):
         ton_an(.06 * (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 2.2) * huelle(n, .004, .3), t0)
         k += 1; t0 += .75
     i = int(stille_ab * SR); musik[i:] *= np.exp(-np.arange(N - i) / SR * 14)     # Stille ab E26
-    sel = t >= S[29]['start']; musik[sel] += .035 * saege(55, t[sel], 5) * np.clip((t[sel] - S[29]['start']) / 1.5, 0, 1)   # Endkarte: leiser Grundton kehrt zurück
+    sel = t >= S[29]['start']; musik[sel] += .06 * saege(55, t[sel], 5) * np.clip((t[sel] - S[29]['start']) / 1.5, 0, 1)   # Endkarte: leiser Grundton kehrt zurück
     # Geräusche je Ort
     for s in m['shots']:
         a, b = int(s['start'] * SR), int((s['start'] + s['dauer']) * SR); b = min(b, N)
@@ -173,8 +175,8 @@ def ton(m=None):
             fx[a:b] += .05 * np.convolve(rng.normal(0, 1, b - a), np.ones(40) / 40, mode='same') + .012 * np.sin(2 * np.pi * 50 * t[a:b])
         elif s['szene'] == 'office':
             fx[a:b] += .14 * np.convolve(rng.normal(0, 1, b - a), np.ones(120) / 120, mode='same')
-        elif s['szene'] == 'wohnung' and s['start'] < stille_ab:
-            fx[a:b] += .08 * np.convolve(rng.normal(0, 1, b - a), np.ones(200) / 200, mode='same')
+        elif s['szene'] == 'wohnung':   # Raumton; ab E26 fast nur noch Stille (aber nie digital still)
+            fx[a:b] += (.08 if s['start'] < stille_ab else .025) * np.convolve(rng.normal(0, 1, b - a), np.ones(200) / 200, mode='same')
     def fx_an(sig, at, pegel=1.0):
         i = int(at * SR); sig = sig[:max(0, N - i)]; fx[i:i + len(sig)] += pegel * sig
     # Pilot-Geräusche 1–9: Warnton (E2), Vibration (E3)
@@ -221,7 +223,10 @@ def untertitel(m=None):
         ws = [(w.start, w.end, w.word.strip()) for g in wm.transcribe(a, language='de', word_timestamps=True)[0] for w in g.words]
         soll = s['stimme']['text'].split()
         if len(ws) == len(soll): ws = [(x, y, w) for (x, y, _), w in zip(ws, soll)]
-        else: print(f"  Einstellung {s['id']}: {len(ws)} erkannte vs. {len(soll)} Drehbuch-Wörter -> erkannte Wörter bleiben")
+        else:   # Drehbuchtext bleibt; Zeiten nach Wortlänge über die erkannte Sprechspanne verteilt
+            print(f"  Einstellung {s['id']}: {len(ws)} erkannte vs. {len(soll)} Drehbuch-Wörter -> nach Länge verteilt")
+            a0, a1 = ws[0][0], ws[-1][1]; g = np.cumsum([0] + [len(w) + 2 for w in soll]); g = a0 + (a1 - a0) * g / g[-1]
+            ws = [(g[k], g[k + 1], w) for k, w in enumerate(soll)]
         woerter += [(s['stimme']['start'] + x, s['stimme']['start'] + y, w) for x, y, w in ws]
     open(os.path.join(OUT, 'f1_untertitel.ass'), 'w', encoding='utf-8').write(
         KOPF + '\n'.join(ereignisse(woerter, ['Fernweg', 'Kaya', 'sieben', 'Deniz', 'Mama'])) + '\n')
