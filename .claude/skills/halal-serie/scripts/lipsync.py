@@ -24,6 +24,7 @@ n, (H, W) = len(fr), fr[0].shape[:2]
 a = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', wav, '-f', 'f32le', '-ac', '1', '-ar', '16000', '-'],
                                  capture_output=True, check=True).stdout, np.float32)
 ton = np.zeros(int(round(n / fps * 16000)), np.float32); s0 = int(versatz * 16000)
+if s0 < 0: a, s0 = a[-s0:], 0   # negativer Versatz: Stimme beginnt vor dem Clip (Ausgleich verspäteter Lippen)
 ton[s0:s0 + len(a)] = a[:max(0, len(ton) - s0)]
 
 # --- Whisper-Merkmale wie MuseTalk get_whisper_chunk ---
@@ -43,13 +44,17 @@ audio = audio + pos[:50].unsqueeze(0)                                           
 
 # --- Gesichtsboxen (YuNet), geglättet; Ausschnitt wie MuseTalk: Nase in der Mitte, unten Kinn + Rand ---
 det = cv2.FaceDetectorYN.create(YU, '', (W, H), 0.5)
-box = []
+box, offen = [], []
 for f in fr:
     _, faces = det.detect(f)
-    if faces is None: box.append(None); continue
-    x, y, w, h = faces[np.argmax(faces[:, 2] * faces[:, 3]), :4]; nase_y = faces[np.argmax(faces[:, 2] * faces[:, 3]), 9]
+    if faces is None: box.append(None); offen.append(np.inf); continue
+    q = faces[np.argmax(faces[:, 2] * faces[:, 3])]
+    x, y, w, h = q[:4]; nase_y = q[9]
     kinn = y + h; halb = kinn - nase_y
     box.append([x, nase_y - halb, x + w, kinn + .06 * h])
+    (rx, ry), (lx, ly) = q[10:12], q[12:14]; yc, hh = int((ry + ly) / 2), int(.12 * w)   # Mundöffnung: dunkler Anteil zwischen den Mundwinkeln
+    reg = cv2.cvtColor(f[max(0, yc - hh):yc + hh, max(0, int(min(rx, lx))):int(max(rx, lx))], cv2.COLOR_BGR2GRAY)
+    offen.append(float((reg < np.percentile(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), 12)).mean()) if reg.size else np.inf)
 ok = [i for i, b in enumerate(box) if b is not None]
 # Gesicht muss nur dort sicher erkannt sein, wo gesprochen wird (Figur darf sich danach abwenden, z. B. F1 Einstellung 23)
 f0 = max(0, int(versatz * fps) - 3); f1 = min(n, math.ceil((versatz + len(a) / 16000) * fps) + 3)
@@ -68,17 +73,26 @@ sf = vae.config.scaling_factor
 def lat(x):  # x: [B,3,256,256] in -1..1
     return vae.encode(x).latent_dist.mean * sf
 
+def ausschnitt(i):
+    x1, y1, x2, y2 = [int(round(v)) for v in B[i]]
+    x1, y1, x2, y2 = max(0, x1), max(0, y1), min(W, x2), min(H, y2)
+    return (x1, y1, x2, y2), cv2.resize(fr[i][y1:y2, x1:x2], (256, 256), interpolation=cv2.INTER_LANCZOS4)
+
+# Vorlage für Aussehen: EIN Bild mit geschlossenem Mund (wie im MuseTalk-Training ein anderes Bild als das Zielbild).
+# Mit dem Zielbild selbst als Vorlage übernahm das Netz die zufälligen Mundbewegungen des Videomodells (gemessen F1: Mund 6–8 Bilder zu spät).
+r_i = int(np.argmin(offen)); _, r_img = ausschnitt(r_i)
+r_x = torch.from_numpy(r_img[None, ..., ::-1].copy()).permute(0, 3, 1, 2).float() / 255.
+
 out_fr = []
 with torch.inference_mode(), torch.autocast('cpu', dtype=torch.bfloat16):
+    r_lat = lat(r_x * 2 - 1)
     for b0 in range(0, n, 8):
         idx = list(range(b0, min(n, b0 + 8))); crops, ko = [], []
         for i in idx:
-            x1, y1, x2, y2 = [int(round(v)) for v in B[i]]
-            x1, y1, x2, y2 = max(0, x1), max(0, y1), min(W, x2), min(H, y2); ko.append((x1, y1, x2, y2))
-            crops.append(cv2.resize(fr[i][y1:y2, x1:x2], (256, 256), interpolation=cv2.INTER_LANCZOS4))
+            k_, c_ = ausschnitt(i); ko.append(k_); crops.append(c_)
         x = torch.from_numpy(np.stack(crops)[..., ::-1].copy()).permute(0, 3, 1, 2).float() / 255.
         m = x.clone(); m[:, :, 128:] = 0
-        z = torch.cat([lat(m * 2 - 1), lat(x * 2 - 1)], 1)
+        z = torch.cat([lat(m * 2 - 1), r_lat.expand(len(idx), -1, -1, -1)], 1)
         pred = unet(z, torch.tensor([0]), encoder_hidden_states=audio[idx]).sample
         img = ((vae.decode(pred / sf).sample.float() / 2 + .5).clamp(0, 1) * 255).round().byte().permute(0, 2, 3, 1).numpy()[..., ::-1]
         for j, i in enumerate(idx):

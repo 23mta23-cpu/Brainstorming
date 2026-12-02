@@ -346,6 +346,32 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
 
 EINBLENDUNG = {1: 'TAG 1 · 05\\:58', 15: '06\\:20'}
 
+def lippen_versatz(clip, wav, versatz):
+    """Wie viele Bilder der Mund der Stimme hinterherläuft (Kreuzkorrelation dunkler Mundinnenraum gegen Lautstärke).
+    Gemessen F1 02.12.2026: MuseTalk lag je nach Einstellung 0–7 Bilder zu spät. 0, wenn die Messung unsicher ist."""
+    import cv2
+    det = cv2.FaceDetectorYN.create(SP + '/models/yunet/face_detection_yunet_2023mar.onnx', '', (480, 832), 0.5)
+    c = cv2.VideoCapture(clip); d = []
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        _, fa = det.detect(f)
+        if fa is None: d.append(np.nan); continue
+        q = fa[np.argmax(fa[:, 2] * fa[:, 3])]; (rx, ry), (lx, ly), w = q[10:12], q[12:14], q[2]
+        yc, hh = int((ry + ly) / 2), int(.10 * w); x0, x1 = int(min(rx, lx) + .15 * abs(rx - lx)), int(max(rx, lx) - .15 * abs(rx - lx))
+        reg = cv2.cvtColor(f[max(0, yc - hh // 2):yc + hh, max(0, x0):x1], cv2.COLOR_BGR2GRAY)
+        d.append(-np.percentile(reg, 20) if reg.size else np.nan)
+    d = np.array(d); n = len(d)
+    if np.isnan(d).mean() > .2: return 0
+    a = lade(wav, 16000); ton = np.zeros(int(n / FPS * 16000) + 16000, np.float32); o = int(versatz * 16000)
+    if o < 0: a, o = a[-o:], 0
+    ton[o:o + len(a)] = a[:len(ton) - o]
+    rms = np.array([np.sqrt((ton[int(i * 16000 / FPS):int((i + 1) * 16000 / FPS)] ** 2).mean()) for i in range(n)])
+    x = np.where(np.isnan(d), np.nanmean(d), d); x = (x - x.mean()) / (x.std() + 1e-9); y = (rms - rms.mean()) / (rms.std() + 1e-9)
+    kor = {L: float(np.mean(x[max(0, L):n + min(0, L)] * y[max(0, -L):n - max(0, L)])) for L in range(-3, 10)}
+    L = max(kor, key=kor.get)
+    return L if 3 <= L <= 8 and kor[L] >= .3 and kor[L] - kor[0] >= .15 else 0
+
 def einstellungen(m=None, nur=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
     I = R + '/inserts/'
@@ -384,6 +410,11 @@ def einstellungen(m=None, nur=None):
                     run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=16000:cl=mono', '-t', str(n / FPS + 1), wav)
                 else: wav, versatz = os.path.join(PILOT, s['stimme']['datei']), s['stimme']['start'] - g[k] / FPS
                 r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz:.3f}', ls], capture_output=True, text=True, cwd=SP)
+                if r.returncode == 0 and lippen is True:   # Mund zu spät? Stimme früher anlegen und einmal neu rechnen
+                    L = lippen_versatz(ls, wav, versatz)
+                    if L:
+                        print(f'Einstellung {sid}: Mund {L} Bilder zu spät, neu mit früherer Stimme', flush=True)
+                        r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz - L / FPS:.3f}', ls], capture_output=True, text=True, cwd=SP)
                 if r.returncode == 0: quelle = ls
                 else: print(f'Einstellung {sid}: Lippen nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
             if os.path.exists(f'{SP}/models/realesrgan/realesr-animevideov3.pth'): run(PY, '-I', SCR + '/hochrechnen.py', quelle, ziel)   # Real-ESRGAN x4
