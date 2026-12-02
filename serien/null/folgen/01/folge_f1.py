@@ -296,13 +296,14 @@ def einstellungen(m=None, nur=None):
                 os.replace(tmp, ziel)
         print(f'Einstellung {sid}: {n} Bilder', flush=True)
 
-def clips(ids, m=None, seed0=1000):
+def clips(ids, m=None, seed0=1000):   # ids: Einstellung oder "Einstellung:Versuch" (neuer Seed für Neuberechnung)
     """Auftrag für video.py: je Einstellung Bilder = Länge + 8 (Anfang wird verworfen) + 4 Reserve, aufgerundet auf 4k+1."""
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m); ix = {s['id']: k for k, s in enumerate(m['shots'])}
     jobs = []
-    for sid in ids:
+    for x in ids:
+        sid, v = (int(y) for y in (str(x) + ':0').split(':')[:2])
         e, key, _ = CLIP[sid]; n = g[ix[sid] + 1] - g[ix[sid]] + 8 + 4; n = n + (-(n - 1)) % 4   # +4 Reserve (Stimmen stehen vor den Clips fest)
-        jobs.append({'bild': kbild(key), 'prompt': BEWEGUNG[sid], 'out': f'{R}/clips/{e}.mp4', 'w': 480, 'h': 832, 'frames': n, 'seed': seed0 + sid})
+        jobs.append({'bild': kbild(key), 'prompt': BEWEGUNG[sid], 'out': f'{R}/clips/{e}.mp4', 'w': 480, 'h': 832, 'frames': n, 'seed': seed0 + sid + 100 * v})
     return jobs
 
 # ---------------- Schnitt ----------------
@@ -333,7 +334,7 @@ if __name__ == '__main__':
     elif a[:1] == ['einstellungen']: einstellungen(nur=[int(x) for x in a[1:]] or None)
     elif a[:1] == ['clips']:   # clips <auftrag.json> id … : schreibt Auftrag, Prompts aller Einstellungen werden mitkodiert
         os.makedirs(R + '/clips', exist_ok=True)
-        json.dump({'jobs': clips([int(x) for x in a[2:]]), 'prompts': list(BEWEGUNG.values())}, open(a[1], 'w'), ensure_ascii=False, indent=1)
+        json.dump({'jobs': clips(a[2:]), 'prompts': list(BEWEGUNG.values())}, open(a[1], 'w'), ensure_ascii=False, indent=1)
         print(a[1])
     elif a[:1] == ['ende']: ende()
     else: print(__doc__)
