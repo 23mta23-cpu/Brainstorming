@@ -4,7 +4,10 @@
 import glob, os, re, subprocess, sys, numpy as np
 from faster_whisper import WhisperModel
 HIER = os.path.dirname(os.path.abspath(__file__))
-SOLL = {'d1': 'Hier ist Deniz. Sprich nach dem Piep. Oder lass es.', 'y4': 'Deniz. Ruf mich an. Sofort.', 'y5': 'Deniz?',
+SOLL = {'y1': 'Das kann nicht sein.', 'b1': 'Guten Morgen, Frau Kaya. Ich habe es schon gehört.', 'y2': 'Woher? Ich weiß es seit zwei Minuten.',
+        'b2': 'Meine Bank überwacht Ihr Konto. Steht im Vertrag.', 'b3': 'Sie haben sieben Tage. Dann gehört Fernweg mir.',
+        'y3': 'Ich finde das Geld.', 'b4': 'Das hoffe ich. Für Ihre Familie.',
+        'd1': 'Hier ist Deniz. Sprich nach dem Piep. Oder lass es.', 'y4': 'Deniz. Ruf mich an. Sofort.', 'y5': 'Deniz?',
         's1': 'Was machst du in seinem Zimmer?', 'y6': 'Wo war Deniz heute Nacht, Mama?', 's2': 'Bei mir. In der Klinik. Die ganze Nacht.',
         'y7': 'Sein Laptop war um drei Uhr zwölf hier online.', 's3': 'Dann irrt sich der Laptop.', 'y8': 'Mama. Sieh mich an.',
         's4': 'Ich hatte eine lange Nacht. Lass mich.'}
