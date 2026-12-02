@@ -122,7 +122,6 @@ def ton(m=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
     D = m['dauer'] + .5; N = int(D * SR); t = np.arange(N) / SR; rng = np.random.default_rng(5)
     S = {s['id']: s for s in m['shots']}
-    a_, b_ = (lambda i: int(S[i]['start'] * SR)), (lambda i: int((S[i]['start'] + S[i]['dauer']) * SR))
     dialog = np.zeros(N, np.float32)
     for s in m['shots']:
         if 'stimme' not in s: continue
@@ -166,6 +165,7 @@ def ton(m=None):
         ton_an(.06 * (np.sin(2 * np.pi * f * tt) + .35 * np.sin(4 * np.pi * f * tt) + .12 * np.sin(6 * np.pi * f * tt)) * np.exp(-tt * 2.2) * huelle(n, .004, .3), t0)
         k += 1; t0 += .75
     i = int(stille_ab * SR); musik[i:] *= np.exp(-np.arange(N - i) / SR * 14)     # Stille ab E26
+    sel = t >= S[29]['start']; musik[sel] += .035 * saege(55, t[sel], 5) * np.clip((t[sel] - S[29]['start']) / 1.5, 0, 1)   # Endkarte: leiser Grundton kehrt zurück
     # Geräusche je Ort
     for s in m['shots']:
         a, b = int(s['start'] * SR), int((s['start'] + s['dauer']) * SR); b = min(b, N)
