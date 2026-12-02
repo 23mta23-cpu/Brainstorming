@@ -386,7 +386,8 @@ def einstellungen(m=None, nur=None):
                 r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz:.3f}', ls], capture_output=True, text=True, cwd=SP)
                 if r.returncode == 0: quelle = ls
                 else: print(f'Einstellung {sid}: Lippen nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
-            run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
+            if os.path.exists(f'{SP}/models/realesrgan/realesr-animevideov3.pth'): run(PY, '-I', SCR + '/hochrechnen.py', quelle, ziel)   # Real-ESRGAN x4
+            else: run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
