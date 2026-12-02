@@ -32,10 +32,11 @@ REST = [(10, 'loft', 'deniz', 'd1', 3.8, .3, .4), (11, 'loft', 'yasmin', 'y4', 2
         (22, 'wohnung', 'yasmin', 'y7', 3.6, .2, .35), (23, 'wohnung', 'selma', 's3', 2.6, .3, .45), (24, 'wohnung', 'yasmin', 'y8', 2.2, .2, .45),
         (25, 'wohnung', 'selma', 's4', 3.2, .2, .45), (26, 'wohnung', None, None, 1.2, 0, 0), (27, 'insert', None, None, 2.0, 0, 0),
         (28, 'wohnung', None, None, 1.6, 0, 0), (29, 'ende', None, None, 4.6, 0, 0)]
-# Videoclip, Schlüsselbild, Lippen?  (Schlüsselbilder k1/k5 aus dem Piloten: SP/anim2)
-CLIP = {10: ('e10', 'k10', False), 11: ('e11', 'k5', True), 13: ('e13', 'k13', True), 15: ('e15', 'k15', False), 16: ('e16', 'k16', False),
-        19: ('e19', 'k19', True), 20: ('e20', 'k20', True), 21: ('e21', 'k21', True), 22: ('e22', 'k22', False), 23: ('e23', 'k21', True),
-        24: ('e24', 'k20', True), 25: ('e25', 'k25', False), 26: ('e26', 'k26', False), 28: ('e28', 'k28', False)}
+# Videoclip, Schlüsselbild, Lippen: True = zur Stimme, 'still' = Mund geschlossen (Zuhören; Modell bewegt sonst die Lippen), False = nichts
+# (Schlüsselbild k5 aus dem Piloten: SP/anim2)
+CLIP = {10: ('e10', 'k10', 'still'), 11: ('e11', 'k5', True), 13: ('e13', 'k13', True), 15: ('e15', 'k15', False), 16: ('e16', 'k16', False),
+        19: ('e19', 'k19', True), 20: ('e20', 'k20', True), 21: ('e21', 'k21', True), 22: ('e22', 'k22', 'still'), 23: ('e23', 'k21', True),
+        24: ('e24', 'k20', True), 25: ('e25', 'k25', False), 26: ('e26', 'k26', False), 28: ('e28', 'k28', 'still')}
 
 # Bewegungs-Prompts für FastWan (wie im Piloten: Figur beschreiben, Handlung, Kamera, Stil). Lippen-Einstellungen: Figur spricht.
 YAS = 'A woman with dark hair in a low bun, small gold stud earrings, camel wool coat over a cream turtleneck'
@@ -283,9 +284,13 @@ def einstellungen(m=None, nur=None):
             klein = f'{R}/{e}_k.mp4'
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
             quelle = klein
-            if lippen and 'stimme' in s:
-                ls = f'{R}/{e}_ls.mp4'; versatz = s['stimme']['start'] - g[k] / FPS
-                r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, os.path.join(PILOT, s['stimme']['datei']), f'{versatz:.3f}', ls], capture_output=True, text=True, cwd=SP)
+            if lippen == 'still' or (lippen and 'stimme' in s):
+                ls = f'{R}/{e}_ls.mp4'
+                if lippen == 'still':
+                    wav, versatz = f'{R}/stille.wav', 0.0
+                    run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=16000:cl=mono', '-t', str(n / FPS + 1), wav)
+                else: wav, versatz = os.path.join(PILOT, s['stimme']['datei']), s['stimme']['start'] - g[k] / FPS
+                r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz:.3f}', ls], capture_output=True, text=True, cwd=SP)
                 if r.returncode == 0: quelle = ls
                 else: print(f'Einstellung {sid}: Lippen nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
             run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
