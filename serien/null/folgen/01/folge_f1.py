@@ -270,7 +270,7 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     11: {'zoom': .03, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40},   # Zeitlupe: Stadt bewegt sich langsamer, Funkeln und Lichter laufen normal
     # Wohnung (15–25): punkt 1 = kein Funkeln, sonst flackern Deckenlampen, Türgriffe und Spiegelungen
     17: {'zoom': .03, 'hand': 1, 'lichter': 0, 'punkt': 1}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0, 'punkt': 1}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0, 'punkt': 1},
-    22: {'zoom': .05, 'hand': .5, 'lichter': 0, 'punkt': 1}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},
+    22: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},   # eben: Selma dreht sich weg und geht, aus der festen Platte bliebe ein Fleck 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
     # 14: Laternen und Geländer dünn vor Wasser, 15: Hand am Türrahmen vor hellem Fenster -> eben; punkt 40, damit die Laternen nicht flackern
     14: {'zoom': .03, 'hand': .2, 'lichter': 0, 'eben': True, 'punkt': 40}, 15: {'zoom': .03, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
