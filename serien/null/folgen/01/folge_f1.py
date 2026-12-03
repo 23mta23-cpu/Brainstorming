@@ -50,7 +50,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
 # 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
-CLIP = {2: ('w02f', 'k02f'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07s', 'k07s'), 8: ('w08_v1m', 'k08m'),
+CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07s', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
@@ -97,6 +97,12 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
              'lips closed; the cold glow of the screen lights her face from the front. In the lower foreground, slightly out of focus, exactly one '
              'smartphone lies flat on the desk, screen up, lighting up with an incoming call. Behind her a dark glass wall with rain drops and soft '
              f'blurred city lights. {FOTO}{REST} No apple logo, no brand marks.'),
+    # k02h: ohne Gesicht. FastWan tauschte Yasmins Gesicht in Einstellung 2 viermal in den ersten Bildern aus (k02, k02e, k02f)
+    'k02h': ('yasmin', 'The woman from the reference image (Yasmin), but only her hands and forearms are visible: same camel wool coat sleeves over '
+             'cream turtleneck cuffs. Close-up on a desk in a dark loft office before dawn: her hands rest frozen on the keyboard of an open laptop '
+             'whose screen casts a cold glow on them; beside the laptop exactly one smartphone lies flat on the desk, screen up, lighting up with an '
+             'incoming call. Behind, out of focus, a dark glass wall with rain drops and soft blurred city lights. No face visible. '
+             f'{FOTO}{REST} No apple logo, no brand marks, nothing readable on the screens.'),
     # k02f: Bildausschnitt und Licht von k10c (dort hielt FastWan das Gesicht), zweite Referenz = k10c
     'k02f': ('yasmin', Y_REF.replace('the reference image', 'the first reference image') + ' Same place, camera angle, framing and light as the '
              'second reference image. Close-up of her face: she sits at her laptop in a dark loft office before dawn, the cold glow of the screen '
@@ -170,6 +176,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 # Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
+# Einstellung 2: auch w02f (k02f) tauschte das Gesicht nach 4 Bildern -> ohne Gesicht: Hände und Handy (k02h).
 # Einstellung 2: w02e verlor das Gesicht sofort (Blick nach unten, Licht von unten, Gesicht klein) -> k02f im Bildausschnitt von k10c.
 # Einstellung 7: w07c sah ab Bild 20 in die Linse und öffnete den Mund (dritter Durchlauf so) -> Silhouette k07s.
 # Einstellung 5: w05 öffnete am Ende die Lippen (Bild 69–84) -> neuer Seed w05_v1, Lippen über alle 93 Bilder geschlossen.
@@ -185,9 +192,10 @@ STIL = ('Photorealistic cinematic film, natural skin texture, realistic subtle f
 klein = lambda t: t[0].lower() + t[1:]
 BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von hinten. Bei Gesichtern bewegt FastWan weder Kamera noch Hintergrund
                # (Probe 03.12.): dort nur Schauspiel (Augen offen, Blick neben die Kamera), Kamera und Leben macht kamera.py (KAMERA)
-    2: f'Close-up of {klein(YAS)} at her laptop in a dark loft office before dawn, frozen in quiet disbelief; she barely moves, eyes open, '
-       'lips closed, she does not speak. In the foreground her phone screen lights up with an incoming call; her eyes slowly move down to '
-       f'the phone, one slow blink. Rain drops run down the dark glass behind her, blurred city lights. {STIL} No text, no logos.',
+    2: 'Close-up on a desk in a dark loft office before dawn: a woman\'s hands in camel coat sleeves rest frozen on a laptop keyboard; '
+       'beside the laptop a smartphone lies on the desk, its screen lights up with an incoming call and it vibrates softly; after a moment '
+       'her right hand slowly moves toward the phone and stops above it. Rain drops run down the dark glass in the background, blurred '
+       f'city lights. Slow push-in. {STIL} No text, no logos. No face.',
     3: f'Seen from behind: {klein(BEH)} stands at the floor-to-ceiling window of a top-floor office at sunrise, holding a phone to his right ear; his '
        'face is never visible, he does not turn around. Below him the city wakes up: cars with headlights move along the streets, lights go on in '
        f'office windows, the rising sun glows behind the towers. Slow dolly toward the window. {STIL} No text, no logos, no aircraft.',
