@@ -50,7 +50,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
 # 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
-CLIP = {2: ('w02f', 'k02f'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07c', 'k05c'), 8: ('w08_v1m', 'k08m'),
+CLIP = {2: ('w02f', 'k02f'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07s', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
@@ -104,6 +104,11 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
              'frozen in quiet disbelief, restrained expression, smooth forehead, eyes open looking down at the screen, not into the lens, lips '
              'closed. At the bottom right edge, out of focus, exactly one smartphone lies flat on the desk, its screen lighting up with an incoming '
              f'call. Dark glass wall behind her with rain drops and a few soft blurred city lights. {FOTO}{REST} No apple logo, no brand marks.', ['k10c']),
+    # k07s: Behr als Silhouette im Profil (Augen und Mund nicht lesbar): in k05/k05c sah er in drei Durchläufen in die Linse und öffnete den Mund
+    'k07s': ('behr', f'{B_REF} Medium close-up in silhouette: he stands in profile at the floor-to-ceiling window of a top-floor office at sunrise '
+             'and holds a smartphone to his ear on the side facing the camera. The low golden sun is behind him: his face is in deep shadow, only a '
+             'thin warm rim light outlines his silver hair, forehead, nose and shoulders; his eyes are not visible. Beyond the glass the city skyline '
+             f'glows in the sunrise, tiny cars with headlights on the streets far below. Soft lens flare. {FOTO}{REST} No aircraft. Exactly one phone.'),
     'k05c': ('behr', f'{B_REF} Close-up, three-quarter view: he holds a smartphone to his right ear, unbothered, his cold pale blue eyes look to '
              'the side out of the window, past the camera, not into the lens, mouth closed. Warm golden sunrise light on half of his face, dark '
              f'blurred office background. {FOTO}{REST}'),
@@ -166,6 +171,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 # Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
 # Einstellung 2: w02e verlor das Gesicht sofort (Blick nach unten, Licht von unten, Gesicht klein) -> k02f im Bildausschnitt von k10c.
+# Einstellung 7: w07c sah ab Bild 20 in die Linse und öffnete den Mund (dritter Durchlauf so) -> Silhouette k07s.
 # Einstellung 5: w05 öffnete am Ende die Lippen (Bild 69–84) -> neuer Seed w05_v1, Lippen über alle 93 Bilder geschlossen.
 # Einstellung 6: w06 bleibt. Der zweite Durchlauf w06_v1 öffnete den Mund zweimal (Bild 32–40, 60–68), wirkte wie Sprechen.
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
@@ -194,9 +200,10 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     6: f'Close-up of {klein(YAS)} holding a smartphone to her right ear in the dark loft office before dawn. She listens in silence to a threat, '
        'lips pressed together, jaw set, she does not speak; her eyes stay open and look past the camera, she swallows once, one slow blink. '
        f'{STIL} No text, no logos. Exactly one phone.',
-    7: f'Close-up of {klein(BEH)} holding a smartphone to his ear in a dark office. He listens in silence, unbothered; his cold pale blue eyes stay '
-       'open and look past the camera, lips closed, he does not speak, his expression stays calm, one slow blink. '
-       f'{STIL} No text, no logos.',
+    7: f'Silhouette of {klein(BEH)} in profile against the floor-to-ceiling window of a top-floor office at sunrise, holding a phone to his ear; '
+       'his face stays in deep shadow, only a golden rim light on his hair and profile. He listens in silence, completely still and unbothered, '
+       'he slowly lifts his chin. Beyond the glass the sun rises over the city, small cars move along the streets far below, a soft lens flare '
+       f'drifts. Slow push-in. {STIL} No text, no logos, no aircraft.',
     8: f'Seen from behind over her shoulder: {klein(YAS)} stands at the large glass wall of a dark loft office before dawn, phone at her right ear, '
        'her face turned away toward the city and never visible. She stands motionless and listens, the phone stays at her ear the whole time. '
        'Rain drops run down the glass, car lights move along '
@@ -242,7 +249,7 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
                # Wo FastWan schon selbst heranfährt (6: Zoom 1,054 gemessen), nur wenig Zoom dazu
                # Heller Himmel hinter Hand am Bildrand (4): eben, die Tiefenmaske erfasst dünne Finger nicht, Parallaxe gäbe einen Schleier
     2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
-    6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 0}, 8: {'zoom': .06, 'hand': .3, 'lichter': 0, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
+    6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True}, 8: {'zoom': .06, 'hand': .3, 'lichter': 0, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
 }
