@@ -8,6 +8,8 @@
 #   --seite: seitliche Fahrt des Vordergrunds in Bildbreiten (Hintergrund 30 % davon); --hand: Stärke der Handkamera (0 = Stativ)
 #   --lichter: Zahl der vorbeiziehenden Lichter je 100 Bilder (0 = keine); --film: Hintergrund je Bild statt Platte (wenn das Video ihn bewegt)
 #   --eben: ohne Parallaxe, beide Ebenen gleiche Bewegung (Großaufnahmen, dünne Finger vor hellem Himmel); Leben im Hintergrund bleibt
+#   --punkt: größte Fläche eines funkelnden Lichts in Pixeln (Vorgabe Breite*Höhe/400). Bei Sonne oder Spiegelung im Bild klein halten (40):
+#            sonst dunkelt das Funkeln deren Kern ab und es bleibt ein Loch im Lichthof (gesehen 03.12.2026 an E3)
 # Gewichte: DEPTH=<pfad> (depth-anything/Depth-Anything-V2-Small-hf).
 import os, subprocess, sys, cv2, numpy as np, torch, torch.nn.functional as F
 from transformers import AutoImageProcessor, AutoModelForDepthEstimation
@@ -58,7 +60,7 @@ grau = cv2.cvtColor(fr[mitte], cv2.COLOR_BGR2GRAY).astype(np.float32); hg = M[mi
 umfeld = cv2.GaussianBlur(grau, (0, 0), 8)   # nur Lichtpunkte auf dunklerem Grund; Rauschen im hellen Himmel flackerte sonst als weiße Flecken
 hell = ((grau > max(170, np.percentile(grau[hg], 97) if hg.any() else 255)) & (grau > umfeld + 30) & hg).astype(np.uint8)
 anz, lab, st, _ = cv2.connectedComponentsWithStats(hell)
-flecken = [k for k in range(1, anz) if 2 <= st[k, cv2.CC_STAT_AREA] <= W * H // 400]
+flecken = [k for k in range(1, anz) if 2 <= st[k, cv2.CC_STAT_AREA] <= opt('--punkt', W * H // 400)]
 rng.shuffle(flecken); flecken = flecken[:120]
 funkel = np.zeros((len(flecken), H, W), np.float32)
 for j, k in enumerate(flecken): funkel[j] = cv2.GaussianBlur((lab == k).astype(np.float32), (0, 0), 1.2)

@@ -261,9 +261,10 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
                # Heller Himmel hinter Hand am Bildrand (4): eben, die Tiefenmaske erfasst dünne Finger nicht, Parallaxe gäbe einen Schleier
                # eben: beide Ebenen gleiche Bewegung, Funkeln und vorbeiziehende Lichter trotzdem im Hintergrund (8: Autolichter in der nassen Stadt)
                # 3: FastWan fährt selbst heran (Zoom 1,049), die Stadt steht aber still (Änderung 0,98): nur Funkeln, eben wegen Haar vor hellem Himmel
-    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 3: {'zoom': .01, 'hand': .3, 'lichter': 0, 'eben': True},
+               # punkt 40: nur kleine Lichter funkeln, nicht Sonne und Spiegelung (3, 7); sonst ein Loch im Lichthof
+    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 3: {'zoom': .01, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 40},
     4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
-    6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 2, 'eben': True}, 8: {'zoom': .06, 'hand': .3, 'lichter': 3, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
+    6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40}, 8: {'zoom': .06, 'hand': .3, 'lichter': 3, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
