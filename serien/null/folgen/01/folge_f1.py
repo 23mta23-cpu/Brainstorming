@@ -90,12 +90,14 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             'a plain black desk chair, a desk with an open laptop whose screen is black. Early morning: cool blue daylight from the window, a warm '
             f'ceiling light. Medium-wide shot from inside the room toward the door. {FOTO}{REST} No posters, nothing on the laptop screen.'),
     'k17': ('selma', f'{S_REF} Medium-long shot from inside a dim student room toward the open door: she stands in the doorway, keys in her right hand, '
-            'just home from a night shift, the warmly lit apartment hallway behind her. She looks into the room, surprised and alert, composed, '
-            f'mouth closed. Cool morning light from the room\'s window on her face. {FOTO} Dignified, early fifties. No other people.{REST}'),
+            'just home from a night shift. Behind her a long narrow apartment hallway with a coat rack and closed doors on the side, lit by a warm '
+            'ceiling lamp; no bed and no bedroom behind her. She looks into the room, surprised and alert, composed, mouth closed. Cool morning '
+            f'light from the room\'s window on her face. {FOTO} Dignified, early fifties. No other people.{REST}'),
     'k18': ('yasmin', f'{Y_REF} Close-up in her brother\'s student room in the early morning: she looks toward the open door with quiet worry, mouth '
             'closed, eyebrows slightly drawn together. Warm amber light from the hallway on her face, soft cool daylight from the window on the '
             f'other side, plain light walls without posters. {FOTO}{REST}'),
-    'k19': ('selma', f'{S_REF} Close-up in the same doorway, the warmly lit apartment hallway behind her: she looks calmly at someone in front of her, '
+    'k19': ('selma', f'{S_REF} Close-up in the doorway, behind her a narrow apartment hallway with a coat rack lit by a warm ceiling lamp (no bed, no '
+            'bedroom): she looks calmly at someone in front of her, '
             f'perfectly composed, too calm, mouth closed. Cool daylight on her face. {FOTO} Dignified, early fifties, no sadness. No other people.{REST}'),
     'k20': ('selma', 'Over-the-shoulder shot from behind a young woman with dark hair in a low bun and a camel wool coat, out of focus in the '
             f'foreground: she holds an open laptop and turns its screen toward her mother. {S_REF} She stands in the doorway and looks at the '
