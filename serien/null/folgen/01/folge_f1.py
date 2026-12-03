@@ -101,7 +101,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             'bedroom): she looks calmly at someone in front of her, '
             f'perfectly composed, too calm, mouth closed. Cool daylight on her face. {FOTO} Dignified, early fifties, no sadness. No other people.{REST}'),
     'k20': ('selma', 'Over-the-shoulder shot from behind a young woman with dark hair in a low bun and a camel wool coat, out of focus in the '
-            f'foreground: she holds an open laptop and turns its screen toward her mother. {S_REF} She stands in the doorway and looks at the '
+            f'foreground: she holds an open laptop in front of her, facing her mother. {S_REF} She stands in the doorway and looks at the '
             f'screen, composed, mouth closed. Student room with plain walls, early morning light. {FOTO}{REST} Nothing readable on the screen.'),
     'k23': ('selma', f'{S_REF} Seen from behind: she walks slowly away down a narrow apartment hallway without turning around, her black hijab and '
             f'dark-green coat visible from behind. Dim early-morning light, a door at the end of the hallway. {FOTO}{REST}'),
@@ -122,7 +122,7 @@ STIL = ('Photorealistic cinematic film, natural skin texture, realistic subtle f
         'lighting. Modest clothing, long sleeves.')
 klein = lambda t: t[0].lower() + t[1:]
 BEWEGUNG = {
-    2: f'{YAS} sits at a laptop in a dark loft office before dawn and stares at the screen in shock, barely moving. Next to the laptop her phone '
+    2: f'{YAS} sits at a laptop in a dark loft office before dawn and stares at the screen, frozen in quiet disbelief, restrained expression, barely moving. Next to the laptop her phone '
        f'lights up with an incoming call and vibrates; she slowly turns her head toward it. Static camera, very slow push-in. {STIL} No text, no logos.',
     3: f'{BEH} stands at the window of a top-floor office at sunrise, holding a phone to his ear. He speaks calmly with a faint polite smile, small '
        f'natural head movements. He keeps holding the phone to his ear the whole time. Golden light, blurred skyline. Static camera. {STIL} No text, no logos.',
@@ -138,7 +138,7 @@ BEWEGUNG = {
     8: f'Close-up of {klein(BEH)} holding a phone to his ear. He says one short sentence slowly with a thin, cold smile, then stays silent and keeps '
        f'looking ahead calmly. He keeps holding the phone to his ear the whole time. Warm side light. Static camera. {STIL} No text, no logos.',
     10: f'Extreme close-up of {klein(YAS)} in three-quarter view in a dark loft office before dawn, looking down at a laptop screen just out of frame. '
-        'In shock, the colour drains from her face; she whispers a single word. She keeps looking down at the screen and never looks at the camera. '
+        'Stunned but restrained, the colour drains from her face; she whispers a single word. She keeps looking down at the screen and never looks at the camera. '
         f'Very slow push-in. {STIL} No text.',
     11: f'{YAS} walks slowly along the large glass wall of a dark loft office before dawn, holding one phone to her right ear. She listens silently, '
         'her lips pressed together the whole time, worried, then stops. She keeps holding the phone to her ear. City lights twinkle outside. The '
@@ -157,9 +157,9 @@ BEWEGUNG = {
         f'urgent question. Cool daylight from the window, warm light from the hallway. Static camera, very slow push-in. {STIL} No text.',
     19: f'Close-up of {klein(SEL)} in a doorway in the early morning. Perfectly calm, too calm, she answers in three short sentences, holding eye '
         f'contact and barely moving. Warm hallway light behind her, cool daylight on her face. Static camera. {STIL} No text.',
-    20: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop and turns its '
-        f'screen toward {klein(SEL)}, who stands in a doorway. The older woman looks at the screen, composed, her lips closed the whole time, and '
-        f'blinks once. Static camera. {STIL} No text, no logos.',
+    20: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop still in front of '
+        f'her, its screen toward the camera; {klein(SEL)} stands in a doorway facing her. The older woman looks at her, composed, her lips closed '
+        f'the whole time, and blinks once. The laptop does not move. Static camera. {STIL} No text, no logos.',
     21: f'Close-up of {klein(SEL)} in a doorway in the early morning. She holds the gaze and says one short, cold sentence, then slowly turns her head '
         f'toward the hallway. Warm hallway light behind her. Static camera. {STIL} No text.',
     22: f'Close-up of {klein(YAS)} in a student room in the early morning. Hurt, her voice breaks slightly as she says one short sentence; her eyes '
@@ -452,7 +452,7 @@ def lippen_versatz(clip, wav, versatz):
 
 def einstellungen(m=None, nur=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
-    I = INS
+    I = INS; fehler = []
     for k, s in enumerate(m['shots']):
         sid = s['id']
         if nur and sid not in nur: continue
@@ -493,8 +493,10 @@ def einstellungen(m=None, nur=None):
                         print(f'Einstellung {sid}: Mund {L} Bilder zu spät, neu mit früherer Stimme', flush=True)
                         r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz - L / FPS:.3f}', ls], capture_output=True, text=True, cwd=SP)
                 if r.returncode == 0: quelle = ls
-                else: print(f'Einstellung {sid}: Lippen nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
-            if os.path.exists(f'{SP}/models/realesrgan/realesr-animevideov3.pth'): run(PY, '-I', SCR + '/hochrechnen.py', quelle, ziel)   # Real-ESRGAN x4
+                elif lippen is True:   # Sprecher ohne synchrone Lippen ist ein Fehler, kein Ausweichweg (Nutzer, 02.12.2026)
+                    fehler.append(sid); print(f'FEHLER Einstellung {sid}: Lippen nicht möglich ({(r.stderr or r.stdout).strip()[-160:]})'); continue
+                else: print(f'Einstellung {sid}: stiller Mund nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
+            if os.path.exists(os.environ['ESRGAN']): run(PY, '-I', SCR + '/hochrechnen.py', quelle, ziel)   # Real-ESRGAN x4
             else: run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
@@ -502,6 +504,7 @@ def einstellungen(m=None, nur=None):
                     "alpha='min(1,max(0,(t-0.2)/0.3))':shadowcolor=0x000000@0.6:shadowx=0:shadowy=2", '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
                 os.replace(tmp, ziel)
         print(f'Einstellung {sid}: {n} Bilder', flush=True)
+    if fehler: raise SystemExit(f'Lippen fehlgeschlagen in Einstellung {fehler}: neu rechnen oder Bild ändern')
 
 def clips(ids, m=None, seed0=1000):   # ids: Einstellung oder "Einstellung:Versuch" (neuer Seed für Neuberechnung)
     """Auftrag für video.py: je Einstellung Bilder = Länge + 8 (Anfang wird verworfen) + 4 Reserve, aufgerundet auf 4k+1."""
