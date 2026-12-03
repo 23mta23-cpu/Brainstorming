@@ -144,7 +144,9 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 }
 # Von Hand nachbearbeitet (02./03.12.2026): k04 Laptop-Logo übermalt; k17 = k19 voll, k19 = Ausschnitt daraus (gleicher Flur in 17/19/21);
 # k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k14 Firmenschild auf dem Hochhaus übermalt.
-# k02: „in shock“ ergab eine Grimasse, FLUX-Bearbeitung half nicht -> neu erzeugt mit ruhigem Prompt.
+# k02: „in shock“ ergab eine Grimasse, FLUX-Bearbeitung half nicht -> neu erzeugt mit ruhigem Prompt (Seed 422, ohne Laptop-Logo).
+# Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
+# Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
 
 # Bewegungs-Prompts für FastWan: Figur, Handlung, Kamera, Stil (realistisch).
