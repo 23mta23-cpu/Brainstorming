@@ -268,14 +268,15 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
     6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40}, 8: {'zoom': .06, 'hand': .3, 'lichter': 3, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     11: {'zoom': .03, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40},   # Zeitlupe: Stadt bewegt sich langsamer, Funkeln und Lichter laufen normal
-    17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
-    22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
+    # Wohnung (15–25): punkt 1 = kein Funkeln, sonst flackern Deckenlampen, Türgriffe und Spiegelungen
+    17: {'zoom': .03, 'hand': 1, 'lichter': 0, 'punkt': 1}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0, 'punkt': 1}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0, 'punkt': 1},
+    22: {'zoom': .05, 'hand': .5, 'lichter': 0, 'punkt': 1}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
-    # 14: Laternen und Geländer dünn vor Wasser, 15: Hand am Türrahmen vor hellem Fenster -> eben; punkt 40, damit Laternen und Deckenlampe nicht flackern
-    14: {'zoom': .03, 'hand': .2, 'lichter': 0, 'eben': True, 'punkt': 40}, 15: {'zoom': .03, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 40},
+    # 14: Laternen und Geländer dünn vor Wasser, 15: Hand am Türrahmen vor hellem Fenster -> eben; punkt 40, damit die Laternen nicht flackern
+    14: {'zoom': .03, 'hand': .2, 'lichter': 0, 'eben': True, 'punkt': 40}, 15: {'zoom': .03, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
     # 20, 23: eben, sonst käme der Hintergrund aus einer festen Platte und Selma (Mitte des Bildes, im Flur weit weg) stünde darin still
-    20: {'zoom': .04, 'hand': .5, 'lichter': 0, 'eben': True},
-    21: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True}, 23: {'zoom': .03, 'hand': .8, 'lichter': 0, 'eben': True},
+    20: {'zoom': .04, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
+    21: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1}, 23: {'zoom': .03, 'hand': .8, 'lichter': 0, 'eben': True, 'punkt': 1},
 }
 INS = SP + '/f1rest/inserts/'   # Code-Inserts (inserts.html), unverändert aus Fassung 1
 os.environ.setdefault('ESRGAN', SP + '/models/realesrgan/realesr-general-x4v3.pth')   # Hochrechnen für realistischen Look
@@ -589,6 +590,7 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
     schreibe(out, ziel)
 
 EINBLENDUNG = {2: 'TAG 1 · 05\\:58', 14: '06\\:20'}
+AUSSCHNITT = {19: '376:668:104:30'}   # crop=B:H:x:y nach angleichen, zurück auf 480x832: in w19 schiebt sich ab Bild 35 links ein zweites Gesicht (Selma ohne Hijab) ins Bild
 FARBE = {4: 'k03b'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
 
 def einstellungen(m=None, nur=None):
@@ -622,6 +624,10 @@ def einstellungen(m=None, nur=None):
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(FARBE.get(sid, key)), '--n', str(n), '--klein')
             if sid == 2: umbau2(klein, n)
             if sid == 11: zeitlupe(klein, n, 62, 88)
+            if sid in AUSSCHNITT:
+                tmp = klein.replace('.mp4', '_a.mp4')
+                run('ffmpeg', '-v', 'error', '-y', '-i', klein, '-vf', f'crop={AUSSCHNITT[sid]},scale=480:832:flags=lanczos', '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
+                os.replace(tmp, klein)
             if sid in KAMERA:   # Kamerabewegung mit Parallaxe und Leben im Hintergrund (FastWan bewegt bei Gesichtern beides nicht)
                 kam = f'{R}/{e}_kam.mp4'
                 run(PY, '-I', SCR + '/kamera.py', klein, kam, '--seed', str(sid),
