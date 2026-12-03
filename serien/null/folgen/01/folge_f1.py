@@ -47,11 +47,11 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
          (22, 'wohnung', 'yasmin', 'y8', 2.2, .2, .45), (23, 'wohnung', 'selma', 's4', 3.0, .2, .45), (24, 'insert', None, None, 2.0, 0, 0),
          (25, 'wohnung', None, None, 1.6, 0, 0), (26, 'ende', None, None, 4.6, 0, 0)]
 # Videoclip, Schlüsselbild (Fassung 3). Während einer Zeile ist der Mund des Sprechers nie lesbar:
-# 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 nur Augen (Flüstern)
+# 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
 # 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
-CLIP = {2: ('w02', 'k02'), 3: ('w03', 'k03b'), 4: ('w04', 'k03'), 5: ('w05', 'k04'), 6: ('w06', 'k07'), 7: ('w07', 'k05'), 8: ('w08', 'k08'),
-        10: ('w10', 'k10b'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
+CLIP = {2: ('w02', 'k02'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05', 'k04c'), 6: ('w06', 'k07'), 7: ('w07', 'k05'), 8: ('w08', 'k08'),
+        10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
@@ -91,9 +91,18 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             'dawn and holds a smartphone to her right ear; her face is turned away toward the city, only her ear, cheek line and low bun are '
             'visible. Rain drops on the glass in focus; behind them the city at night with streets, moving car lights and lit windows. Cool blue '
             f'light. {FOTO_TIEF}{REST} Exactly one phone.'),
-    'k10b': ('yasmin', f'{Y_REF} Extreme close-up of her eyes in a dark loft office before dawn: only her eyes, eyebrows and the bridge of her nose '
-             'are lit by the cold glow of a laptop screen; the lower half of her face falls into deep shadow and is not visible. She stares at the '
-             f'screen in quiet disbelief, eyes slightly widened, smooth forehead. {FOTO}{REST}'),
+    # k10b (nur Augen, untere Gesichtshälfte im Schatten) verworfen: FLUX zeigte doch den Mund und Blick in die Kamera. Jetzt Hand vor dem Mund.
+    'k10c': ('yasmin', f'{Y_REF} Close-up of her face: she sits at her laptop in a dark loft office before dawn, the cold glow of the screen lights '
+             'her face; the fingertips of her right hand are pressed against her lips and her hand covers her mouth. Her wide dark eyes look down '
+             f'at the screen in quiet disbelief, not into the lens, smooth forehead. Dark room behind her with a few soft blurred city lights. {FOTO}{REST}'),
+    # k03c, k04c: wie k03, k04, aber Blick neben die Kamera (k03 und k04 sahen in die Linse)
+    'k03c': ('behr', f'{B_REF} Medium close-up, three-quarter view: he stands at the floor-to-ceiling window of a top-floor office at sunrise and holds '
+             'a smartphone to his ear, calm, a faint polite smile, mouth closed; his eyes look out of the window to the side, past the camera, not '
+             f'into the lens. Golden sunrise light, blurred Frankfurt skyline behind him. {FOTO}{REST}'),
+    'k04c': ('yasmin', f'{Y_REF} Medium close-up: she stands in a dark loft office before dawn and holds a smartphone to her right ear with her right '
+             'hand, listening, tense, mouth closed; her eyes look sideways out of the window, past the camera, not into the lens. Behind her a large '
+             'glass wall with the blurred city lights of Frankfurt. Soft cool light from the window on one side of her face, warm desk-lamp light '
+             f'on the other. {FOTO}{REST} Exactly one phone.'),
     'k10': ('yasmin', f'{Y_REF} Extreme close-up of her face in three-quarter view: she looks down at a laptop screen just out of frame, the colour '
             'drained from her face, lips slightly parted in shock. Soft cool light from the screen falls on her face from the side at eye level, '
             f'warm lamp light behind her, dark background with city bokeh. {FOTO} Natural face, not scary, not looking into the camera.{REST}'),
@@ -168,9 +177,9 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     8: f'Seen from behind over her shoulder: {klein(YAS)} stands at the large glass wall of a dark loft office before dawn, phone at her right ear, '
        'her face turned away toward the city and never visible. She slowly lowers the phone. Rain drops run down the glass, car lights move along '
        f'the wet streets far below, lit office windows flicker. Slow push-in. {STIL} No text, no logos. Exactly one phone.',
-    10: f'Extreme close-up of the eyes of {klein(YAS)}, lit by the cold glow of a laptop screen in a dark loft office before dawn; the lower half of '
-        'her face stays in deep shadow. Her eyes stay open, slowly widen in quiet disbelief and move across the screen; one blink. '
-        f'{STIL} No text.',
+    10: f'Close-up of {klein(YAS)} at her laptop in a dark loft office before dawn, lit by the cold glow of the screen; the fingertips of her right '
+        'hand stay pressed against her lips, her hand covers her mouth the whole time. Her eyes stay open, slowly widen in quiet disbelief and move '
+        f'across the screen; one blink. {STIL} No text.',
     11: f'{YAS} walks slowly along the large glass wall of a dark loft office before dawn, holding one phone to her right ear. She listens in '
         'silence, lips pressed together the whole time, worried, she does not speak. Through the glass the city lights flicker, car lights move '
         f'on the streets far below, rain drops on the glass. The camera tracks slowly alongside her. {STIL} No text, no logos.',
@@ -207,7 +216,7 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
 }
 KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, vorbeiziehende Lichter je 100 Bilder; eben = ohne Parallaxe
     2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 4: {'zoom': .05, 'hand': .5, 'lichter': 2}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
-    6: {'zoom': .06, 'hand': .5, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 0}, 10: {'zoom': .04, 'hand': .3, 'lichter': 0, 'eben': True},
+    6: {'zoom': .06, 'hand': .5, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 0}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
 }
