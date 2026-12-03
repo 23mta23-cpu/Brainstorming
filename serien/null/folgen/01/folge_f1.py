@@ -60,7 +60,8 @@ S_REF = ('The woman from the reference image (Selma): same face, same black hija
 B_REF = 'The man from the reference image (Behr): same face, same silver hair combed back, same navy suit and open white shirt.'
 REST = ' Modest clothing, long sleeves. No text, no logos.'
 BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
-    'k02': ('yasmin', f'{Y_REF} Medium close-up before dawn: she sits at a desk in a dark loft office and stares at her laptop in shock, her face lit '
+    'k02': ('yasmin', f'{Y_REF} Medium close-up before dawn: she sits at a desk in a dark loft office and stares at her laptop, frozen in quiet '
+            'disbelief, restrained expression, smooth forehead, her face lit '
             'by the cold glow of the screen from the front at eye level, a warm desk lamp behind her. Exactly one smartphone lies flat on the desk '
             'to the left of the laptop, screen up, lighting up with an incoming call. The laptop is seen from the side, its plain dark lid without '
             f'any logo. City lights through the glass wall behind her. {FOTO} Natural face.{REST} No apple logo, no brand marks.'),
@@ -108,6 +109,9 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             'them, mouth closed. Soft cool light from a window at the end of the hallway on one side of her face, the other side in soft shadow. '
             f'{FOTO} Not lit from below, not scary.{REST}'),
 }
+# Von Hand nachbearbeitet (02./03.12.2026): k04 Laptop-Logo übermalt; k17 = k19 voll, k19 = Ausschnitt daraus (gleicher Flur in 17/19/21);
+# k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k02 Mimik per FLUX-Bearbeitung beruhigt
+# (Referenzen: k02-Bild + Anker), weil „in shock“ eine übertriebene Grimasse ergab.
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
 
 # Bewegungs-Prompts für FastWan: Figur, Handlung, Kamera, Stil (realistisch). Lippen-Einstellungen: Figur spricht.
