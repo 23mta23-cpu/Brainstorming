@@ -11,6 +11,7 @@ Analysen und Entscheidungsgrundlagen liegen in `analysen/`.
 - **Nutzer hat nur ein Handy, keinen PC** (01.12.2026): kein lokaler GPU-Weg, kein Remote Control. Alles läuft kostenlos in der Cloud-Sitzung. Nicht erneut nach Grafikkarte fragen.
 - **Claude erzeugt die Bilder selbst, hier in der Cloud** (Nutzer, 01.12.2026): offenes Modell FLUX.2 klein 4B (Apache 2.0) auf CPU, siehe `halal-serie/SKILL.md` Weg B4. Google Flow auf dem Handy des Nutzers nur als Ausweichweg. Gezeichnete Gesichter aus Code hat der Nutzer zweimal abgelehnt.
 - **Keine bezahlten Dienste oder APIs** (Nutzer, 01.12.2026). Nicht nach API-Keys fragen und kein Key-Formular öffnen, außer der Nutzer wünscht es ausdrücklich. Kostenlose Werkzeuge stehen in `halal-serie/SKILL.md`.
+- **03.12.2026: realistischer CPU-Weg abgelehnt** (FLUX + FastWan 5B + MuseTalk, Test-Clip Einstellung 4): „Mund sieht komisch aus, im Hintergrund passiert nichts“. Kein weiterer Wechsel des Lippenmodells, keine weiteren Clips auf diesem Weg. Vorher abgelehnt: Standbilder mit bewegtem Mund (02.12.), Animation aus Code (01.12.), stilisierter 3D-Look mit MuseTalk (02.12.). Offene Entscheidung: Clips mit Google Flow (Veo) oder Umbau ohne sichtbares Sprechen.
 - Ausgeschlossen: Cousin- und arrangierte Ehen, Clan- und Dorfklischees.
 - Positionierung und Strenge sind Standardwerte, bis der Nutzer entscheidet. Nicht stillschweigend ändern.
 
