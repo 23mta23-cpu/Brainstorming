@@ -158,6 +158,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 # Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
+# Einstellung 6: w06 bleibt. Der zweite Durchlauf w06_v1 öffnete den Mund zweimal (Bild 32–40, 60–68), wirkte wie Sprechen.
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
 
 # Bewegungs-Prompts für FastWan: Figur, Handlung, Kamera, Stil (realistisch).
