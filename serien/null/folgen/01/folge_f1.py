@@ -234,8 +234,9 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     15: f'{YAS} rushes through the open door into a student room and stops abruptly, breathing hard, one hand on the door frame, her eyes searching '
         'the empty unmade bed. Plain light walls without posters, a desk with an open laptop with a black screen. Cool early-morning daylight, dust '
         f'floats in the light beam, a warm ceiling light. Handheld camera with a slight shake. {STIL} No posters, no text, no logos.',
-    17: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning: she hears a voice behind her and turns her head toward the '
-        f'open door, startled, eyes open, lips closed, she does not speak. {STIL} No text.',
+    17: f'Close-up of {klein(YAS)} standing alone in her brother\'s student room in the early morning. Startled, she slowly turns her head over '
+        'her shoulder toward the doorway, eyes wide open, lips pressed together the whole time, she does not speak. The doorway behind her stays '
+        f'empty, nobody appears in it. {STIL} No text. Only one person in the shot.',
     18: f'{SEL} stands in the doorway of an apartment hallway in the early morning, keys in her hand, just back from a night shift. She listens in '
         'silence, composed, eyes open, her gaze past the camera, lips closed, she does not speak; she slowly lowers the hand with the keys. '
         f'{STIL} No text.',
@@ -269,8 +270,11 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
-    14: {'zoom': .03, 'hand': .2, 'lichter': 0}, 15: {'zoom': .03, 'hand': 1, 'lichter': 0}, 20: {'zoom': .04, 'hand': .5, 'lichter': 0},
-    21: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True}, 23: {'zoom': .03, 'hand': .8, 'lichter': 0},
+    # 14: Laternen und Geländer dünn vor Wasser, 15: Hand am Türrahmen vor hellem Fenster -> eben; punkt 40, damit Laternen und Deckenlampe nicht flackern
+    14: {'zoom': .03, 'hand': .2, 'lichter': 0, 'eben': True, 'punkt': 40}, 15: {'zoom': .03, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 40},
+    # 20, 23: eben, sonst käme der Hintergrund aus einer festen Platte und Selma (Mitte des Bildes, im Flur weit weg) stünde darin still
+    20: {'zoom': .04, 'hand': .5, 'lichter': 0, 'eben': True},
+    21: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True}, 23: {'zoom': .03, 'hand': .8, 'lichter': 0, 'eben': True},
 }
 INS = SP + '/f1rest/inserts/'   # Code-Inserts (inserts.html), unverändert aus Fassung 1
 os.environ.setdefault('ESRGAN', SP + '/models/realesrgan/realesr-general-x4v3.pth')   # Hochrechnen für realistischen Look
