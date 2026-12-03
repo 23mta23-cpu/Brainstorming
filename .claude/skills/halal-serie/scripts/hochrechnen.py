@@ -1,7 +1,7 @@
-# Hochrechnen auf 1080x1920 mit Real-ESRGAN „realesr-animevideov3“ (BSD-3, github.com/xinntao/Real-ESRGAN, x4) statt einfachem Vergrößern.
-# Gedacht für 3D-/Animations-Look: schärfere Kanten, weniger Matsch als Lanczos + Unscharf-Maske.
+# Hochrechnen auf 1080x1920 mit Real-ESRGAN (BSD-3, github.com/xinntao/Real-ESRGAN, x4) statt einfachem Vergrößern.
+# Animations-Look: realesr-animevideov3 (16 Faltungen). Realistischer Look: realesr-general-x4v3 (32 Faltungen). Anzahl wird aus den Gewichten gelesen.
 #   python -I hochrechnen.py in.mp4 out.mp4 [--test]      (--test: nur ein Bild, misst die Zeit)
-# Gewichte: ESRGAN=<pfad>/realesr-animevideov3.pth (Release v0.2.5.0, 2,4 MB).
+# Gewichte: ESRGAN=<pfad>/realesr-animevideov3.pth oder realesr-general-x4v3.pth (Release v0.2.5.0).
 import os, subprocess, sys, time, cv2, numpy as np, torch, torch.nn as nn, torch.nn.functional as F
 
 M = os.environ.get('ESRGAN', 'models/realesrgan/realesr-animevideov3.pth')
@@ -21,8 +21,8 @@ class SRVGGNetCompact(nn.Module):   # Aufbau wie realesrgan/archs/srvgg_arch.py 
         for l in self.body: y = l(y)
         return self.up(y) + F.interpolate(x, scale_factor=self.scale, mode='nearest')
 
-net = SRVGGNetCompact()
 sd = torch.load(M, map_location='cpu'); sd = sd.get('params', sd.get('params_ema', sd))
+net = SRVGGNetCompact(conv=(max(int(k.split('.')[1]) for k in sd if k.startswith('body.')) + 1 - 3) // 2)
 net.load_state_dict(sd); net.eval(); net = net.to(memory_format=torch.channels_last)   # schneller mit oneDNN
 inp, out = sys.argv[1], sys.argv[2]; test = '--test' in sys.argv
 W, H = 1080, 1920
