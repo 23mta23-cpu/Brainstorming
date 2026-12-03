@@ -235,14 +235,14 @@
    "figuren": [
     "yasmin"
    ],
-   "kamera": "close-up: Yasmin hears her mother behind her and turns toward the door, startled, mouth closed; dust in the light",
+   "kamera": "close-up: Yasmin hears her mother behind her and turns toward the door, startled; J-cut: the line starts 1.0 s earlier over the terminal insert (16), her mouth opens in shock only after it",
    "emotion": "ertappt",
    "zeile": {
     "figur": "selma",
     "text": "Was machst du in seinem Zimmer?",
     "ton": "off"
    },
-   "dauer_s": 2.6
+   "dauer_s": 1.6
   },
   {
    "id": 18,
