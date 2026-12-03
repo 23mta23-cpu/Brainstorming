@@ -7,7 +7,7 @@
 #   --zoom: Zoom des Vordergrunds über den Clip (negativ = Rückfahrt); Hintergrund 40 % davon
 #   --seite: seitliche Fahrt des Vordergrunds in Bildbreiten (Hintergrund 30 % davon); --hand: Stärke der Handkamera (0 = Stativ)
 #   --lichter: Zahl der vorbeiziehenden Lichter je 100 Bilder (0 = keine); --film: Hintergrund je Bild statt Platte (wenn das Video ihn bewegt)
-#   --eben: eine Ebene ohne Parallaxe (Großaufnahmen von Augen oder Händen: Tiefe würde das Gesicht zerteilen)
+#   --eben: ohne Parallaxe, beide Ebenen gleiche Bewegung (Großaufnahmen, dünne Finger vor hellem Himmel); Leben im Hintergrund bleibt
 # Gewichte: DEPTH=<pfad> (depth-anything/Depth-Anything-V2-Small-hf).
 import os, subprocess, sys, cv2, numpy as np, torch, torch.nn.functional as F
 from transformers import AutoImageProcessor, AutoModelForDepthEstimation
@@ -43,7 +43,6 @@ def maske(t):
     m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, k7)
     return cv2.GaussianBlur(m, (0, 0), 1.5)
 M = np.stack([maske(t) for t in tiefe]); M = (np.roll(M, 1, 0) + 2 * M + np.roll(M, -1, 0)) / 4; M[0], M[-1] = maske(tiefe[0]), maske(tiefe[-1])
-if EBEN: M[:] = 1
 
 # --- Hintergrund: Person herausretuschiert (klein rechnen, nur innerhalb der Maske einsetzen) ---
 def ohne_person(f, m):
@@ -52,12 +51,12 @@ def ohne_person(f, m):
     k = cv2.GaussianBlur(cv2.resize(k, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 2)
     return np.where(loch[..., None] > 0, k, f)
 mitte = n // 2
-platte = None if FILM else (fr[mitte] if EBEN else ohne_person(fr[mitte], M[mitte]))
+platte = None if FILM or EBEN else ohne_person(fr[mitte], M[mitte])   # eben: kein Freilegen nötig, Hintergrund = Bild selbst
 
 # --- Leben: Lichter im Hintergrund funkeln, ein paar Lichter ziehen unten vorbei ---
 grau = cv2.cvtColor(fr[mitte], cv2.COLOR_BGR2GRAY).astype(np.float32); hg = M[mitte] < .05
 umfeld = cv2.GaussianBlur(grau, (0, 0), 8)   # nur Lichtpunkte auf dunklerem Grund; Rauschen im hellen Himmel flackerte sonst als weiße Flecken
-hell = ((grau > max(170, np.percentile(grau[hg], 97) if hg.any() else 255)) & (grau > umfeld + 30) & hg).astype(np.uint8)   # eben: kein Hintergrund
+hell = ((grau > max(170, np.percentile(grau[hg], 97) if hg.any() else 255)) & (grau > umfeld + 30) & hg).astype(np.uint8)
 anz, lab, st, _ = cv2.connectedComponentsWithStats(hell)
 flecken = [k for k in range(1, anz) if 2 <= st[k, cv2.CC_STAT_AREA] <= W * H // 400]
 rng.shuffle(flecken); flecken = flecken[:120]
@@ -99,8 +98,8 @@ def matrix(i, anteil):
 
 ff = cv2.VideoWriter(out + '.tmp.mp4', cv2.VideoWriter_fourcc(*'mp4v'), 24, (W, H))
 for i in range(n):
-    hg_bild = leben(platte if platte is not None else ohne_person(fr[i], M[i]), i)
-    mb, mf = matrix(i, .4), matrix(i, 1.0)
+    hg_bild = leben(fr[i] if EBEN else platte if platte is not None else ohne_person(fr[i], M[i]), i)
+    mf = matrix(i, 1.0); mb = mf if EBEN else matrix(i, .4)   # eben: gleiche Bewegung, die Maske legt nur fest, wo Leben hinkommt
     b = cv2.warpAffine(hg_bild, mb, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     v = cv2.warpAffine(fr[i], mf, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
     m = cv2.warpAffine(M[i], mf, (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)[..., None]
