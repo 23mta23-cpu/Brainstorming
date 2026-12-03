@@ -50,7 +50,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
 # 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
-CLIP = {2: ('w02e', 'k02e'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05', 'k04c'), 6: ('w06', 'k07'), 7: ('w07', 'k05'), 8: ('w08_v1m', 'k08m'),
+CLIP = {2: ('w02e', 'k02e'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05', 'k04c'), 6: ('w06', 'k07'), 7: ('w07c', 'k05c'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
@@ -97,6 +97,9 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
              'lips closed; the cold glow of the screen lights her face from the front. In the lower foreground, slightly out of focus, exactly one '
              'smartphone lies flat on the desk, screen up, lighting up with an incoming call. Behind her a dark glass wall with rain drops and soft '
              f'blurred city lights. {FOTO}{REST} No apple logo, no brand marks.'),
+    'k05c': ('behr', f'{B_REF} Close-up, three-quarter view: he holds a smartphone to his right ear, unbothered, his cold pale blue eyes look to '
+             'the side out of the window, past the camera, not into the lens, mouth closed. Warm golden sunrise light on half of his face, dark '
+             f'blurred office background. {FOTO}{REST}'),
     'k10c': ('yasmin', f'{Y_REF} Close-up of her face: she sits at her laptop in a dark loft office before dawn, the cold glow of the screen lights '
              'her face; the fingertips of her right hand are pressed against her lips and her hand covers her mouth. Her wide dark eyes look down '
              f'at the screen in quiet disbelief, not into the lens, smooth forehead. Dark room behind her with a few soft blurred city lights. {FOTO}{REST}'),
@@ -151,6 +154,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k14 Firmenschild auf dem Hochhaus übermalt.
 # k02: „in shock“ ergab eine Grimasse, FLUX-Bearbeitung half nicht -> neu erzeugt mit ruhigem Prompt (Seed 422, ohne Laptop-Logo).
 # Fassung 3: k02 war halbnah, FastWan veränderte das kleine Gesicht in zwei Durchläufen (älter, runder) -> k02e als echte Nahaufnahme.
+# k05 („facing the camera“): Behr sah in zwei Durchläufen immer wieder in die Linse -> k05c mit Blick zum Fenster.
 # Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 # Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
