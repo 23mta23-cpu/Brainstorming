@@ -2,299 +2,281 @@
  "fps": 24,
  "breite": 1080,
  "hoehe": 1920,
- "dauer": 76.125,
+ "dauer": 68.3333,
  "shots": [
   {
    "id": 1,
-   "szene": "loft",
+   "szene": "insert",
    "start": 0.0,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y1.wav",
-    "start": 0.7,
+    "start": 0.5,
     "dauer": 0.922,
     "text": "Das kann nicht sein."
    },
-   "dauer": 2.5
+   "dauer": 1.7917
   },
   {
    "id": 2,
-   "szene": "insert",
-   "start": 2.5,
-   "dauer": 2.0
+   "szene": "loft",
+   "start": 1.7917,
+   "dauer": 2.2083
   },
   {
    "id": 3,
-   "szene": "loft",
-   "start": 4.5,
-   "dauer": 1.5
-  },
-  {
-   "id": 4,
    "szene": "office",
-   "start": 6.0,
+   "start": 4.0,
    "sprecher": "behr",
    "stimme": {
     "datei": "voices/b1.wav",
-    "start": 6.3,
+    "start": 4.3,
     "dauer": 2.63,
     "text": "Guten Morgen, Frau Kaya. Ich habe es schon gehört."
    },
-   "dauer": 4.0
+   "dauer": 3.5833
   },
   {
-   "id": 5,
+   "id": 4,
    "szene": "loft",
-   "start": 10.0,
+   "start": 7.5833,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y2.wav",
-    "start": 10.2,
+    "start": 7.7833,
     "dauer": 2.582,
     "text": "Woher? Ich weiß es seit zwei Minuten."
    },
-   "dauer": 3.2083
+   "dauer": 3.125
   },
   {
-   "id": 6,
+   "id": 5,
    "szene": "office",
-   "start": 13.2083,
+   "start": 10.7083,
    "sprecher": "behr",
    "stimme": {
     "datei": "voices/b2.wav",
-    "start": 13.4083,
+    "start": 10.9083,
     "dauer": 3.068,
     "text": "Meine Bank überwacht Ihr Konto. Steht im Vertrag."
    },
    "dauer": 3.625
   },
   {
-   "id": 7,
+   "id": 6,
    "szene": "office",
-   "start": 16.8333,
+   "start": 14.3333,
    "sprecher": "behr",
    "stimme": {
     "datei": "voices/b3.wav",
-    "start": 16.9833,
+    "start": 14.4833,
     "dauer": 3.347,
     "text": "Sie haben sieben Tage. Dann gehört Fernweg mir."
    },
    "dauer": 3.8333
   },
   {
-   "id": 8,
+   "id": 7,
    "szene": "loft",
-   "start": 20.6667,
+   "start": 18.1667,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y3.wav",
-    "start": 20.8667,
+    "start": 18.3667,
     "dauer": 0.899,
     "text": "Ich finde das Geld."
    },
-   "dauer": 2.2083
+   "dauer": 1.7917
   },
   {
-   "id": 9,
+   "id": 8,
    "szene": "office",
-   "start": 22.875,
+   "start": 19.9583,
    "sprecher": "behr",
    "stimme": {
     "datei": "voices/b4.wav",
-    "start": 23.075,
+    "start": 20.1583,
     "dauer": 2.521,
     "text": "Das hoffe ich. Für Ihre Familie."
    },
-   "dauer": 3.375
+   "dauer": 3.3333
+  },
+  {
+   "id": 9,
+   "szene": "insert",
+   "start": 23.2917,
+   "dauer": 2.0
   },
   {
    "id": 10,
    "szene": "loft",
-   "start": 26.25,
-   "sprecher": "deniz",
-   "stimme": {
-    "datei": "voices/d1.wav",
-    "start": 26.55,
-    "dauer": 3.028,
-    "text": "Hier ist Deniz. Sprich nach dem Piep. Oder lass es."
-   },
-   "dauer": 3.7917
-  },
-  {
-   "id": 11,
-   "szene": "loft",
-   "start": 30.0417,
-   "sprecher": "yasmin",
-   "stimme": {
-    "datei": "voices/y4.wav",
-    "start": 30.2417,
-    "dauer": 2.651,
-    "text": "Deniz. Ruf mich an. Sofort."
-   },
-   "dauer": 3.2083
-  },
-  {
-   "id": 12,
-   "szene": "insert",
-   "start": 33.25,
-   "dauer": 2.0
-  },
-  {
-   "id": 13,
-   "szene": "loft",
-   "start": 35.25,
+   "start": 25.2917,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y5.wav",
-    "start": 35.7,
+    "start": 25.7417,
     "dauer": 0.425,
     "text": "Deniz…?"
    },
    "dauer": 1.0833
   },
   {
-   "id": 14,
+   "id": 11,
+   "szene": "loft",
+   "start": 26.375,
+   "sprecher": "deniz",
+   "stimme": {
+    "datei": "voices/d1.wav",
+    "start": 26.675,
+    "dauer": 3.028,
+    "text": "Hier ist Deniz. Sprich nach dem Piep. Oder lass es."
+   },
+   "dauer": 3.7083
+  },
+  {
+   "id": 12,
+   "szene": "loft",
+   "start": 30.0833,
+   "sprecher": "yasmin",
+   "stimme": {
+    "datei": "voices/y4.wav",
+    "start": 30.2833,
+    "dauer": 2.651,
+    "text": "Deniz. Ruf mich an. Sofort."
+   },
+   "dauer": 3.2083
+  },
+  {
+   "id": 13,
    "szene": "ident",
-   "start": 36.3333,
+   "start": 33.2917,
+   "dauer": 1.5833
+  },
+  {
+   "id": 14,
+   "szene": "stadt",
+   "start": 34.875,
    "dauer": 2.0
   },
   {
    "id": 15,
-   "szene": "stadt",
-   "start": 38.3333,
+   "szene": "wohnung",
+   "start": 36.875,
    "dauer": 2.0
   },
   {
    "id": 16,
-   "szene": "wohnung",
-   "start": 40.3333,
-   "dauer": 2.0
+   "szene": "insert",
+   "start": 38.875,
+   "dauer": 1.5
   },
   {
    "id": 17,
    "szene": "wohnung",
-   "start": 42.3333,
-   "dauer": 2.0
-  },
-  {
-   "id": 18,
-   "szene": "insert",
-   "start": 44.3333,
-   "dauer": 1.5
-  },
-  {
-   "id": 19,
-   "szene": "wohnung",
-   "start": 45.8333,
+   "start": 40.375,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s1.wav",
-    "start": 46.1333,
+    "start": 40.675,
     "dauer": 1.114,
     "text": "Was machst du in seinem Zimmer?"
-   },
-   "dauer": 2.7917
-  },
-  {
-   "id": 20,
-   "szene": "wohnung",
-   "start": 48.625,
-   "sprecher": "yasmin",
-   "stimme": {
-    "datei": "voices/y6.wav",
-    "start": 48.825,
-    "dauer": 1.628,
-    "text": "Wo war Deniz heute Nacht, Mama?"
-   },
-   "dauer": 2.7917
-  },
-  {
-   "id": 21,
-   "szene": "wohnung",
-   "start": 51.4167,
-   "sprecher": "selma",
-   "stimme": {
-    "datei": "voices/s2.wav",
-    "start": 51.6167,
-    "dauer": 2.792,
-    "text": "Bei mir. In der Klinik. Die ganze Nacht."
-   },
-   "dauer": 3.5833
-  },
-  {
-   "id": 22,
-   "szene": "wohnung",
-   "start": 55.0,
-   "sprecher": "yasmin",
-   "stimme": {
-    "datei": "voices/y7.wav",
-    "start": 55.2,
-    "dauer": 2.402,
-    "text": "Sein Laptop war um 3:12 Uhr hier online."
-   },
-   "dauer": 3.5833
-  },
-  {
-   "id": 23,
-   "szene": "wohnung",
-   "start": 58.5833,
-   "sprecher": "selma",
-   "stimme": {
-    "datei": "voices/s3.wav",
-    "start": 58.8833,
-    "dauer": 1.063,
-    "text": "Dann irrt sich der Laptop."
    },
    "dauer": 2.5833
   },
   {
-   "id": 24,
+   "id": 18,
    "szene": "wohnung",
-   "start": 61.1667,
+   "start": 42.9583,
+   "sprecher": "yasmin",
+   "stimme": {
+    "datei": "voices/y6.wav",
+    "start": 43.1583,
+    "dauer": 1.628,
+    "text": "Wo war Deniz heute Nacht, Mama?"
+   },
+   "dauer": 2.5833
+  },
+  {
+   "id": 19,
+   "szene": "wohnung",
+   "start": 45.5417,
+   "sprecher": "selma",
+   "stimme": {
+    "datei": "voices/s2.wav",
+    "start": 45.7417,
+    "dauer": 2.792,
+    "text": "Bei mir. In der Klinik. Die ganze Nacht."
+   },
+   "dauer": 3.4167
+  },
+  {
+   "id": 20,
+   "szene": "wohnung",
+   "start": 48.9583,
+   "sprecher": "yasmin",
+   "stimme": {
+    "datei": "voices/y7.wav",
+    "start": 49.1583,
+    "dauer": 2.402,
+    "text": "Sein Laptop war um 3:12 Uhr hier online."
+   },
+   "dauer": 3.2083
+  },
+  {
+   "id": 21,
+   "szene": "wohnung",
+   "start": 52.1667,
+   "sprecher": "selma",
+   "stimme": {
+    "datei": "voices/s3.wav",
+    "start": 52.4667,
+    "dauer": 1.063,
+    "text": "Dann irrt sich der Laptop."
+   },
+   "dauer": 2.4167
+  },
+  {
+   "id": 22,
+   "szene": "wohnung",
+   "start": 54.5833,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y8.wav",
-    "start": 61.3667,
+    "start": 54.7833,
     "dauer": 1.633,
     "text": "Mama. Sieh mich an."
    },
    "dauer": 2.2917
   },
   {
-   "id": 25,
+   "id": 23,
    "szene": "wohnung",
-   "start": 63.4583,
+   "start": 56.875,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s4.wav",
-    "start": 63.6583,
+    "start": 57.075,
     "dauer": 2.632,
     "text": "Ich hatte eine lange Nacht. Lass mich."
    },
    "dauer": 3.2917
   },
   {
-   "id": 26,
-   "szene": "wohnung",
-   "start": 66.75,
-   "dauer": 1.2083
-  },
-  {
-   "id": 27,
+   "id": 24,
    "szene": "insert",
-   "start": 67.9583,
+   "start": 60.1667,
    "dauer": 2.0
   },
   {
-   "id": 28,
+   "id": 25,
    "szene": "wohnung",
-   "start": 69.9583,
+   "start": 62.1667,
    "dauer": 1.5833
   },
   {
-   "id": 29,
+   "id": 26,
    "szene": "ende",
-   "start": 71.5417,
+   "start": 63.75,
    "dauer": 4.5833
   }
  ]
