@@ -16,7 +16,8 @@
    "zeile": {
     "figur": "yasmin",
     "text": "Das kann nicht sein.",
-    "vo": "aus dem Off, geflüstert"
+    "vo": "aus dem Off, geflüstert",
+    "ton": "off"
    },
    "dauer_s": 1.8
   },
@@ -27,8 +28,8 @@
    "figuren": [
     "yasmin"
    ],
-   "kamera": "medium close-up, she stares at the laptop in the dark loft, her face lit by the screen; the phone on the desk lights up: Behr",
-   "emotion": "Schock",
+   "kamera": "medium close-up: she stares at the laptop, frozen in quiet disbelief; the phone on the desk lights up (Behr); rain on the glass, car lights far below; slow push-in",
+   "emotion": "stille Fassungslosigkeit",
    "zeile": null,
    "dauer_s": 2.2
   },
@@ -39,86 +40,92 @@
    "figuren": [
     "behr"
    ],
-   "kamera": "medium close-up, three-quarter view, phone at his ear, glass office at sunrise, calm, faint polite smile",
+   "kamera": "from behind: Behr at the window at sunrise, phone at his ear, face never visible; the city wakes up below (traffic, a plane); slow dolly",
    "emotion": "Kontrolle",
    "zeile": {
     "figur": "behr",
-    "text": "Guten Morgen, Frau Kaya. Ich habe es schon gehört."
+    "text": "Guten Morgen, Frau Kaya. Ich habe es schon gehört.",
+    "ton": "direkt"
    },
    "dauer_s": 3.6
   },
   {
    "id": 4,
    "quelle": "ki",
-   "ort": "loft",
+   "ort": "office",
    "figuren": [
-    "yasmin"
+    "behr"
    ],
-   "kamera": "medium close-up, phone at her ear, suspicious",
-   "emotion": "Misstrauen",
+   "kamera": "medium close-up, three-quarter view: Behr listens with a faint polite smile, mouth closed; sunrise flares; slow push-in",
+   "emotion": "Überlegenheit",
    "zeile": {
     "figur": "yasmin",
-    "text": "Woher? Ich weiß es seit zwei Minuten."
+    "text": "Woher? Ich weiß es seit zwei Minuten.",
+    "ton": "telefon"
    },
    "dauer_s": 3.0
   },
   {
    "id": 5,
    "quelle": "ki",
-   "ort": "office",
+   "ort": "loft",
    "figuren": [
-    "behr"
+    "yasmin"
    ],
-   "kamera": "close-up, three-quarter view, unbothered",
-   "emotion": "Überlegenheit",
+   "kamera": "medium close-up: Yasmin listens, phone at her ear, lips pressed together; rain on the glass; handheld drift",
+   "emotion": "Misstrauen",
    "zeile": {
     "figur": "behr",
-    "text": "Meine Bank überwacht Ihr Konto. Steht im Vertrag."
+    "text": "Meine Bank überwacht Ihr Konto. Steht im Vertrag.",
+    "ton": "telefon"
    },
    "dauer_s": 3.4
   },
   {
    "id": 6,
    "quelle": "ki",
-   "ort": "office",
+   "ort": "loft",
    "figuren": [
-    "behr"
+    "yasmin"
    ],
-   "kamera": "close-up, he leans in, cold",
-   "emotion": "Drohung",
+   "kamera": "close-up: Yasmin listens to the threat, jaw set, swallows once; slow push-in",
+   "emotion": "Angst, dann Trotz",
    "zeile": {
     "figur": "behr",
-    "text": "Sie haben sieben Tage. Dann gehört Fernweg mir."
+    "text": "Sie haben sieben Tage. Dann gehört Fernweg mir.",
+    "ton": "telefon"
    },
    "dauer_s": 3.6
   },
   {
    "id": 7,
    "quelle": "ki",
-   "ort": "loft",
+   "ort": "office",
    "figuren": [
-    "yasmin"
+    "behr"
    ],
-   "kamera": "close-up, her jaw sets",
-   "emotion": "Trotz",
+   "kamera": "close-up: Behr listens, cold, mouth closed; sunrise light moves across his face",
+   "emotion": "Kälte",
    "zeile": {
     "figur": "yasmin",
-    "text": "Ich finde das Geld."
+    "text": "Ich finde das Geld.",
+    "ton": "telefon"
    },
    "dauer_s": 1.8
   },
   {
    "id": 8,
    "quelle": "ki",
-   "ort": "office",
+   "ort": "loft",
    "figuren": [
-    "behr"
+    "yasmin"
    ],
-   "kamera": "close-up, thin smile, then he ends the call",
-   "emotion": "Kälte",
+   "kamera": "from behind over her shoulder at the glass wall: she slowly lowers the phone; rain, car lights on the wet streets below",
+   "emotion": "getroffen",
    "zeile": {
     "figur": "behr",
-    "text": "Das hoffe ich. Für Ihre Familie."
+    "text": "Das hoffe ich. Für Ihre Familie.",
+    "ton": "telefon"
    },
    "dauer_s": 3.0
   },
@@ -138,12 +145,13 @@
    "figuren": [
     "yasmin"
    ],
-   "kamera": "extreme close-up, three-quarter view, the colour drains from her face",
+   "kamera": "extreme close-up of her eyes only, lit by the laptop screen, lower face in shadow",
    "emotion": "Fassungslosigkeit",
    "zeile": {
     "figur": "yasmin",
     "text": "Deniz…?",
-    "vo": "geflüstert"
+    "vo": "geflüstert",
+    "ton": "direkt"
    },
    "dauer_s": 1.4
   },
@@ -154,12 +162,13 @@
    "figuren": [
     "yasmin"
    ],
-   "kamera": "medium shot, she walks along the glass wall, phone at her ear, listening, mouth closed",
+   "kamera": "medium shot, tracking: she walks along the glass wall, phone at her ear, listening, lips closed; city traffic, rain",
    "emotion": "Ungeduld",
    "zeile": {
     "figur": "deniz",
     "text": "Hier ist Deniz. Sprich nach dem Piep. Oder lass es.",
-    "vo": "Mailbox"
+    "vo": "Mailbox",
+    "ton": "telefon"
    },
    "dauer_s": 3.6
   },
@@ -170,11 +179,12 @@
    "figuren": [
     "yasmin"
    ],
-   "kamera": "close-up, phone at her ear",
+   "kamera": "from behind: she hurries toward the exit, phone at her ear, face never visible; handheld camera follows",
    "emotion": "Sorge",
    "zeile": {
     "figur": "yasmin",
-    "text": "Deniz. Ruf mich an. Sofort."
+    "text": "Deniz. Ruf mich an. Sofort.",
+    "ton": "direkt"
    },
    "dauer_s": 2.6
   },
@@ -192,7 +202,7 @@
    "quelle": "ki",
    "ort": "stadt",
    "figuren": [],
-   "kamera": "aerial: a single car crosses a bridge over the Main at dawn, Frankfurt skyline, overlay 06:20",
+   "kamera": "aerial: a single car crosses a bridge over the Main at dawn, Frankfurt skyline, the drone moves forward, overlay 06:20",
    "emotion": null,
    "zeile": null,
    "dauer_s": 2.0
@@ -223,13 +233,14 @@
    "quelle": "ki",
    "ort": "wohnung",
    "figuren": [
-    "selma"
+    "yasmin"
    ],
-   "kamera": "medium shot from inside the room: Selma in the doorway, keys in hand, hallway behind her",
-   "emotion": "wachsam",
+   "kamera": "close-up: Yasmin hears her mother behind her and turns toward the door, startled, mouth closed; dust in the light",
+   "emotion": "ertappt",
    "zeile": {
     "figur": "selma",
-    "text": "Was machst du in seinem Zimmer?"
+    "text": "Was machst du in seinem Zimmer?",
+    "ton": "off"
    },
    "dauer_s": 2.6
   },
@@ -238,13 +249,14 @@
    "quelle": "ki",
    "ort": "wohnung",
    "figuren": [
-    "yasmin"
+    "selma"
    ],
-   "kamera": "close-up, toward the door",
-   "emotion": "Angst um den Bruder",
+   "kamera": "medium-long shot: Selma in the doorway, keys in hand, listens, mouth closed; the hallway lamp flickers; slow push-in",
+   "emotion": "wachsam",
    "zeile": {
     "figur": "yasmin",
-    "text": "Wo war Deniz heute Nacht, Mama?"
+    "text": "Wo war Deniz heute Nacht, Mama?",
+    "ton": "off"
    },
    "dauer_s": 2.6
   },
@@ -253,13 +265,14 @@
    "quelle": "ki",
    "ort": "wohnung",
    "figuren": [
-    "selma"
+    "yasmin"
    ],
-   "kamera": "close-up in the doorway, perfectly calm, too calm",
-   "emotion": "kontrolliert",
+   "kamera": "close-up: Yasmin listens, doubtful, lips pressed together",
+   "emotion": "Zweifel",
    "zeile": {
     "figur": "selma",
-    "text": "Bei mir. In der Klinik. Die ganze Nacht."
+    "text": "Bei mir. In der Klinik. Die ganze Nacht.",
+    "ton": "off"
    },
    "dauer_s": 3.4
   },
@@ -271,12 +284,13 @@
     "yasmin",
     "selma"
    ],
-   "kamera": "over-the-shoulder: Yasmin turns the laptop toward her mother; Selma listens, mouth closed",
+   "kamera": "over-the-shoulder: Yasmin from behind (out of focus) holds the laptop with the terminal (03:12); Selma faces her, mouth closed",
    "emotion": "Beweis",
    "zeile": {
     "figur": "yasmin",
     "text": "Sein Laptop war um 3:12 Uhr hier online.",
-    "vo": "aus dem Off (Yasmin von hinten)"
+    "vo": "aus dem Off (Yasmin von hinten)",
+    "ton": "direkt"
    },
    "dauer_s": 3.2
   },
@@ -287,11 +301,12 @@
    "figuren": [
     "selma"
    ],
-   "kamera": "close-up, she holds the gaze, then turns toward the hallway",
-   "emotion": "Mauer",
+   "kamera": "extreme close-up: Selma's hand tightens around her keys until the knuckles turn pale; no face",
+   "emotion": "Lüge",
    "zeile": {
     "figur": "selma",
-    "text": "Dann irrt sich der Laptop."
+    "text": "Dann irrt sich der Laptop.",
+    "ton": "off"
    },
    "dauer_s": 2.4
   },
@@ -300,13 +315,14 @@
    "quelle": "ki",
    "ort": "wohnung",
    "figuren": [
-    "yasmin"
+    "selma"
    ],
-   "kamera": "close-up, her voice breaks slightly",
-   "emotion": "verletzt",
+   "kamera": "close-up: Selma avoids her daughter's gaze and turns her head toward the hallway, mouth closed",
+   "emotion": "Mauer",
    "zeile": {
     "figur": "yasmin",
-    "text": "Mama. Sieh mich an."
+    "text": "Mama. Sieh mich an.",
+    "ton": "off"
    },
    "dauer_s": 2.2
   },
@@ -317,12 +333,13 @@
    "figuren": [
     "selma"
    ],
-   "kamera": "from behind in the hallway, she does not turn around",
+   "kamera": "from behind in the hallway, she does not turn around; handheld camera follows",
    "emotion": "Flucht",
    "zeile": {
     "figur": "selma",
     "text": "Ich hatte eine lange Nacht. Lass mich.",
-    "vo": "von hinten"
+    "vo": "von hinten",
+    "ton": "direkt"
    },
    "dauer_s": 3.0
   },
@@ -373,6 +390,6 @@
   "halal_drehbuch": "bestanden (Claude, 03.12.2026, Fassung 2)",
   "gegengelesen_von": null
  },
- "fassung": 2,
- "look": "realistischer Film-Look (Nutzerentscheidung 03.12.2026): fotorealistische Schlüsselbilder, echte Bewegung, Lippen per MuseTalk"
+ "fassung": 3,
+ "look": "realistischer Film-Look (Nutzer 03.12.2026). Fassung 3, umgebaut (Nutzer 03.12.2026: „kostenlos hier, umgebaut“): nie ein sichtbar sprechender Mund. Während einer Zeile sieht man den Zuhörer, den Sprecher von hinten, nur die Augen oder ein Detail; Telefonstimmen gefiltert; jede Einstellung mit Kamerabewegung und Leben im Hintergrund; keine Lippen-Synchronisation"
 }

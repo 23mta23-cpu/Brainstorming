@@ -1,4 +1,4 @@
-"""Folge 1, Fassung 2 (realistischer Film-Look, 26 Einstellungen), echtes Video, 24 fps.
+"""Folge 1, Fassung 3 (realistischer Film-Look, umgebaut: kein sichtbares Sprechen, 26 Einstellungen), echtes Video, 24 fps.
 
   python3 folge_f1.py bilder <auftrag.json> [k02 …]   # Auftrag für bild.py: Schlüsselbilder mit Figuren-Anker als Referenz
 
@@ -8,7 +8,7 @@
   python3 folge_f1.py ton          # Dialog + Musik (musik.wav) + Geräusche, Stereo -> out/f1_mix.wav
   python3 folge_f1.py untertitel   # Wortuntertitel aller Zeilen -> out/f1_untertitel.ass
   python3 folge_f1.py clips <auftrag.json> id[:versuch] …   # Auftrag für video.py
-  python3 folge_f1.py einstellungen [ids]   # Farbe, Lippen, Hochrechnen, Einblendungen -> R/s<id>.mp4
+  python3 folge_f1.py einstellungen [ids]   # Farbe, Hochrechnen mit langsamem Schub, Einblendungen -> R/s<id>.mp4
   python3 folge_f1.py ende         # Schnitt aller Einstellungen, Ton, Untertitel, Lautheit -> out/folge_f1.mp4
 Arbeitsordner (Schlüsselbilder, Clips, Stimm-Versuche) liegt außerhalb des Repos: SP.
 """
@@ -21,7 +21,7 @@ SKILL = os.path.normpath(os.path.join(HIER, '../../../../.claude/skills/halal-se
 SP = os.environ.get('SP', '/tmp/claude-0/-home-user-Brainstorming/9564b1e8-effd-5be8-84ce-dedd2dc0aea2/scratchpad')
 R = SP + '/v2'   # Arbeitsordner Fassung 2
 PY = SP + '/fluxenv/bin/python'
-SCR = os.path.join(SKILL, 'scripts')   # angleichen.py, lipsync.py (Modellpfade relativ zu SP)
+SCR = os.path.join(SKILL, 'scripts')   # angleichen.py, hochrechnen.py (Modellpfade relativ zu SP)
 OUT = os.path.join(PILOT, 'out')
 FPS, SR = 24, 44100
 FONT = os.path.join(SKILL, 'assets/fonts/Rubik-700.ttf')
@@ -33,26 +33,33 @@ TEXT = {'y1': 'Das kann nicht sein.', 'b1': 'Guten Morgen, Frau Kaya. Ich habe e
         'y7': 'Sein Laptop war um 3:12 Uhr hier online.', 's3': 'Dann irrt sich der Laptop.', 'y8': 'Mama. Sieh mich an.',
         's4': 'Ich hatte eine lange Nacht. Lass mich.'}
 # Fassung 2 (03.12.2026, Nutzer: „verwerf das Ganze“): realistischer Film-Look, Kaltstart, 26 Einstellungen. Fassung 1 steht in der Git-Geschichte.
+# Fassung 3 (03.12.2026, Nutzer nach Test-Clip: „Mund sieht komisch aus, im Hintergrund passiert nichts“, Wahl „kostenlos hier, umgebaut“):
+# gleiche Zeilen und Zeiten, aber nie ein sichtbar sprechender Mund. Während einer Zeile sieht man den Zuhörer, den Sprecher von hinten,
+# nur Augen oder ein Detail. Kein MuseTalk mehr. Jede Einstellung mit Kamerabewegung und Leben im Hintergrund.
 # (id, Szene, Sprecher, Stimme, geplante Dauer, Vorlauf, Nachlauf) – aus script.json
 SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2, 0, 0), (3, 'office', 'behr', 'b1', 3.6, .3, .4),
-         (4, 'loft', 'yasmin', 'y2', 3.0, .2, .35), (5, 'office', 'behr', 'b2', 3.4, .2, .35), (6, 'office', 'behr', 'b3', 3.6, .15, .35),
-         (7, 'loft', 'yasmin', 'y3', 1.8, .2, .45), (8, 'office', 'behr', 'b4', 3.0, .2, .6), (9, 'insert', None, None, 2.0, 0, 0),
+         (4, 'office', 'yasmin', 'y2', 3.0, .2, .35), (5, 'loft', 'behr', 'b2', 3.4, .2, .35), (6, 'loft', 'behr', 'b3', 3.6, .15, .35),
+         (7, 'office', 'yasmin', 'y3', 1.8, .2, .45), (8, 'loft', 'behr', 'b4', 3.0, .2, .6), (9, 'insert', None, None, 2.0, 0, 0),
          (10, 'loft', 'yasmin', 'y5', 1.1, .45, .2), (11, 'loft', 'deniz', 'd1', 3.6, .3, .4), (12, 'loft', 'yasmin', 'y4', 2.6, .2, .35),
          (13, 'ident', None, None, 1.6, 0, 0), (14, 'stadt', None, None, 2.0, 0, 0), (15, 'wohnung', None, None, 2.0, 0, 0),
          (16, 'insert', None, None, 1.5, 0, 0), (17, 'wohnung', 'selma', 's1', 2.6, .3, .35), (18, 'wohnung', 'yasmin', 'y6', 2.6, .2, .35),
          (19, 'wohnung', 'selma', 's2', 3.4, .2, .35), (20, 'wohnung', 'yasmin', 'y7', 3.2, .2, .35), (21, 'wohnung', 'selma', 's3', 2.4, .3, .45),
          (22, 'wohnung', 'yasmin', 'y8', 2.2, .2, .45), (23, 'wohnung', 'selma', 's4', 3.0, .2, .45), (24, 'insert', None, None, 2.0, 0, 0),
          (25, 'wohnung', None, None, 1.6, 0, 0), (26, 'ende', None, None, 4.6, 0, 0)]
-# Videoclip, Schlüsselbild, Lippen: True = zur Stimme, 'still' = Mund geschlossen (Zuhören; Modell bewegt sonst die Lippen), False = nichts.
-# Gleiche Kamera-Position teilt ein Schlüsselbild (Schuss/Gegenschuss), Bewegung und Seed sind je Einstellung eigen.
-CLIP = {2: ('w02', 'k02', False), 3: ('w03', 'k03', True), 4: ('w04', 'k04', True), 5: ('w05', 'k05', True), 6: ('w06', 'k05', True),
-        7: ('w07', 'k07', True), 8: ('w08', 'k05', True), 10: ('w10', 'k10', True), 11: ('w11', 'k11', 'still'), 12: ('w12', 'k07', True),
-        14: ('w14', 'k14', False), 15: ('w15', 'k15', False), 17: ('w17', 'k17', True), 18: ('w18', 'k18', True), 19: ('w19', 'k19', True),
-        20: ('w20', 'k20', 'still'), 21: ('w21', 'k19', True), 22: ('w22', 'k18', True), 23: ('w23', 'k23', False), 25: ('w25', 'k25', 'still')}
+# Videoclip, Schlüsselbild (Fassung 3). Während einer Zeile ist der Mund des Sprechers nie lesbar:
+# 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 nur Augen (Flüstern)
+# 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
+# 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
+CLIP = {2: ('w02', 'k02'), 3: ('w03', 'k03b'), 4: ('w04', 'k03'), 5: ('w05', 'k04'), 6: ('w06', 'k07'), 7: ('w07', 'k05'), 8: ('w08', 'k08'),
+        10: ('w10', 'k10b'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
+        18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
+TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
 # Schlüsselbilder (FLUX.2 klein) im realistischen Film-Look; Anker je Figur als Referenz (serien/null/figuren/*_anker_real.jpg)
 FOTO = ('Photorealistic cinematic film still, shot on ARRI Alexa with a 35mm lens, natural skin texture, subtle film grain, realistic lighting, '
         'shallow depth of field, teal and amber color grade, vertical 9:16.')
+# Wo Leben im Hintergrund sichtbar sein soll: keine Unschärfe dahinter (Brei bewegt sich nicht sichtbar)
+FOTO_TIEF = FOTO.replace('shallow depth of field', 'deep focus, the background sharp and detailed')
 Y_REF = ('The woman from the reference image (Yasmin): same face, same dark brown eyes, same low bun, same camel wool coat over cream turtleneck, '
          'small gold stud earrings.')
 S_REF = ('The woman from the reference image (Selma): same face, same black hijab covering her hair, neck and chest, same long dark-green wool coat '
@@ -64,10 +71,14 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             'disbelief, restrained expression, smooth forehead, her face lit '
             'by the cold glow of the screen from the front at eye level, a warm desk lamp behind her. Exactly one smartphone lies flat on the desk '
             'to the left of the laptop, screen up, lighting up with an incoming call. The laptop is seen from the side, its plain dark lid without '
-            f'any logo. City lights through the glass wall behind her. {FOTO} Natural face.{REST} No apple logo, no brand marks.'),
+            f'any logo. Rain drops on the glass wall behind her; through it the city with streets, car lights and lit windows. {FOTO_TIEF} Natural '
+            f'face.{REST} No apple logo, no brand marks.'),
     'k03': ('behr', f'{B_REF} Medium close-up, three-quarter view facing the camera: he stands at the floor-to-ceiling window of a top-floor office '
             'at sunrise and holds a smartphone to his ear, calm, a faint polite smile, mouth closed. Golden sunrise light, blurred Frankfurt '
             f'skyline behind him. {FOTO}{REST}'),
+    'k03b': ('behr', f'{B_REF} Seen from behind: he stands at the floor-to-ceiling window of a top-floor office at sunrise and holds a smartphone '
+             'to his right ear; we see the back of his head, his shoulders and the phone, not his face. Below him the city wakes up: streets with '
+             f'car headlights, lit office windows, a plane with blinking lights in the golden sky. Warm sunrise light. {FOTO_TIEF}{REST} Exactly one phone.'),
     'k04': ('yasmin', f'{Y_REF} Medium close-up: she stands in a dark loft office before dawn and holds a smartphone to her right ear with her right '
             'hand, listening, tense, mouth closed, looking slightly off-camera. Behind her a large glass wall with the blurred city lights of '
             f'Frankfurt. Soft cool light from the window on one side of her face, warm desk-lamp light on the other. {FOTO}{REST} Exactly one phone.'),
@@ -76,12 +87,22 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
     'k07': ('yasmin', f'{Y_REF} Close-up: she holds a smartphone to her right ear in the dark loft office before dawn, jaw set, determined, mouth '
             'closed, looking slightly off-camera. Soft cool window light on one side of her face, warm lamp light on the other, city-light bokeh. '
             f'{FOTO}{REST} Exactly one phone.'),
+    'k08': ('yasmin', f'{Y_REF} Seen from behind over her left shoulder: she stands close to the large glass wall of a dark loft office before '
+            'dawn and holds a smartphone to her right ear; her face is turned away toward the city, only her ear, cheek line and low bun are '
+            'visible. Rain drops on the glass in focus; behind them the city at night with streets, moving car lights and lit windows. Cool blue '
+            f'light. {FOTO_TIEF}{REST} Exactly one phone.'),
+    'k10b': ('yasmin', f'{Y_REF} Extreme close-up of her eyes in a dark loft office before dawn: only her eyes, eyebrows and the bridge of her nose '
+             'are lit by the cold glow of a laptop screen; the lower half of her face falls into deep shadow and is not visible. She stares at the '
+             f'screen in quiet disbelief, eyes slightly widened, smooth forehead. {FOTO}{REST}'),
     'k10': ('yasmin', f'{Y_REF} Extreme close-up of her face in three-quarter view: she looks down at a laptop screen just out of frame, the colour '
             'drained from her face, lips slightly parted in shock. Soft cool light from the screen falls on her face from the side at eye level, '
             f'warm lamp light behind her, dark background with city bokeh. {FOTO} Natural face, not scary, not looking into the camera.{REST}'),
     'k11': ('yasmin', f'{Y_REF} Medium shot: she walks slowly along the large glass wall of the dark loft office before dawn, holding a smartphone to '
             'her right ear with her right hand, her left arm relaxed at her side, listening, mouth closed, worried. City lights through the glass. '
             f'{FOTO}{REST} Exactly one phone.'),
+    'k12': ('yasmin', f'{Y_REF} Seen from behind: she walks quickly away from the camera through the dark loft office toward the exit door, '
+            'a smartphone at her right ear, her camel coat moving with her steps; her face is not visible. The large glass wall on the left with '
+            f'city lights and rain drops, a desk lamp still on. {FOTO_TIEF}{REST} Exactly one phone.'),
     'k14': (None, 'Aerial view at dawn: exactly one dark car crosses a modern concrete bridge over the river Main with its headlights on; in the '
             'background the Frankfurt skyline of modern glass skyscrapers under a pale pink sunrise sky, mist over the water, street lights still on. '
             'Photorealistic cinematic drone shot, natural colors, vertical 9:16. No churches, no towers with spires, no other cars, '
@@ -103,6 +124,9 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
     'k20': ('selma', 'Over-the-shoulder shot from behind a young woman with dark hair in a low bun and a camel wool coat, out of focus in the '
             f'foreground: she holds an open laptop in front of her, facing her mother. {S_REF} She stands in the doorway and looks at the '
             f'screen, composed, mouth closed. Student room with plain walls, early morning light. {FOTO}{REST} Nothing readable on the screen.'),
+    'k21': ('selma', 'Extreme close-up of the hand of the woman from the reference image, in the sleeve of her dark-green wool coat, gripping a '
+            'small key ring so tightly that the knuckles turn pale; behind it, out of focus, a narrow apartment hallway lit by a warm ceiling lamp. '
+            f'Early morning. Only the hand and sleeve are visible, no face. {FOTO}{REST}'),
     'k23': ('selma', f'{S_REF} Seen from behind: she walks slowly away down a narrow apartment hallway without turning around, her black hijab and '
             f'dark-green coat visible from behind. Dim early-morning light, a door at the end of the hallway. {FOTO}{REST}'),
     'k25': ('selma', f'{S_REF} Extreme close-up of her face in a dim apartment hallway in the early morning: fear and guilt in her eyes, about to close '
@@ -110,62 +134,74 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             f'{FOTO} Not lit from below, not scary.{REST}'),
 }
 # Von Hand nachbearbeitet (02./03.12.2026): k04 Laptop-Logo übermalt; k17 = k19 voll, k19 = Ausschnitt daraus (gleicher Flur in 17/19/21);
-# k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k02 Mimik per FLUX-Bearbeitung beruhigt
-# (Referenzen: k02-Bild + Anker), weil „in shock“ eine übertriebene Grimasse ergab.
+# k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k14 Firmenschild auf dem Hochhaus übermalt.
+# k02: „in shock“ ergab eine Grimasse, FLUX-Bearbeitung half nicht -> neu erzeugt mit ruhigem Prompt.
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
 
-# Bewegungs-Prompts für FastWan: Figur, Handlung, Kamera, Stil (realistisch). Lippen-Einstellungen: Figur spricht.
+# Bewegungs-Prompts für FastWan: Figur, Handlung, Kamera, Stil (realistisch).
 YAS = 'A woman with dark hair in a low bun, small gold stud earrings, camel wool coat over a cream turtleneck'
 SEL = 'A woman in her early fifties wearing a black hijab that covers her hair, neck and chest and a long dark-green wool coat over a high-necked navy top'
 BEH = 'A silver-haired man in a navy suit and an open white shirt, no tie,'
 STIL = ('Photorealistic cinematic film, natural skin texture, realistic subtle facial expressions, realistic body movement, steady consistent '
         'lighting. Modest clothing, long sleeves.')
 klein = lambda t: t[0].lower() + t[1:]
-BEWEGUNG = {
-    2: f'{YAS} sits at a laptop in a dark loft office before dawn and stares at the screen, frozen in quiet disbelief, restrained expression, barely moving. Next to the laptop her phone '
-       f'lights up with an incoming call and vibrates; she slowly turns her head toward it. Static camera, very slow push-in. {STIL} No text, no logos.',
-    3: f'{BEH} stands at the window of a top-floor office at sunrise, holding a phone to his ear. He speaks calmly with a faint polite smile, small '
-       f'natural head movements. He keeps holding the phone to his ear the whole time. Golden light, blurred skyline. Static camera. {STIL} No text, no logos.',
-    4: f'{YAS} holds a smartphone to her right ear in a dark loft office before dawn. She listens, then answers with two short, suspicious sentences, '
-       'her eyes narrowing slightly. She keeps holding the phone to her ear the whole time. Blurred city lights behind the glass wall. Static camera, '
-       f'very slow push-in. {STIL} No text, no logos.',
-    5: f'Close-up of {klein(BEH)} holding a phone to his ear. He speaks two short sentences calmly and unbothered, his pale blue eyes steady. He keeps '
-       f'holding the phone to his ear. Warm side light, dark background. Static camera. {STIL} No text, no logos.',
-    6: f'Close-up of {klein(BEH)} holding a phone to his ear. He leans slightly closer and speaks slowly and coldly, polite but threatening, with a thin '
-       f'smile. He keeps holding the phone to his ear. Warm side light, dark background. Slow push-in. {STIL} No text, no logos.',
-    7: f'Close-up of {klein(YAS)} holding a phone to her right ear in a dark loft office before dawn. Her jaw sets and she says one short, firm '
-       f'sentence. She keeps holding the phone to her ear. City-light bokeh behind her. Static camera. {STIL} No text, no logos.',
-    8: f'Close-up of {klein(BEH)} holding a phone to his ear. He says one short sentence slowly with a thin, cold smile, then stays silent and keeps '
-       f'looking ahead calmly. He keeps holding the phone to his ear the whole time. Warm side light. Static camera. {STIL} No text, no logos.',
-    10: f'Extreme close-up of {klein(YAS)} in three-quarter view in a dark loft office before dawn, looking down at a laptop screen just out of frame. '
-        'Stunned but restrained, the colour drains from her face; she whispers a single word. She keeps looking down at the screen and never looks at the camera. '
-        f'Very slow push-in. {STIL} No text.',
-    11: f'{YAS} walks slowly along the large glass wall of a dark loft office before dawn, holding one phone to her right ear. She listens silently, '
-        'her lips pressed together the whole time, worried, then stops. She keeps holding the phone to her ear. City lights twinkle outside. The '
-        f'camera tracks slowly alongside her. {STIL} No text, no logos.',
-    12: f'Close-up of {klein(YAS)} holding a phone to her right ear in a dark loft office before dawn. Worried, she speaks one short urgent sentence, '
-        f'then presses her lips together. She keeps holding the phone to her ear. City-light bokeh behind her. Static camera. {STIL} No text, no logos.',
+BEWEGUNG = {   # Fassung 3: jede Einstellung mit Kamerabewegung und Leben im Hintergrund; Zuhörer mit geschlossenen Lippen, Sprecher nur von hinten
+    2: f'{YAS} sits at a laptop in a dark loft office before dawn, frozen in quiet disbelief, restrained expression, lips closed. Next to the laptop '
+       'her phone lights up with an incoming call and vibrates on the desk; she slowly turns her eyes toward it. Behind her, rain drops run down the '
+       f'glass wall, the city lights flicker and car lights move along the streets far below. Slow smooth push-in. {STIL} No text, no logos.',
+    3: f'Seen from behind: {klein(BEH)} stands at the floor-to-ceiling window of a top-floor office at sunrise, holding a phone to his right ear; his '
+       'face is never visible, he does not turn around. Below him the city wakes up: cars with headlights move along the streets, a plane with '
+       f'blinking lights slowly crosses the golden sky, sunlight flares on the glass towers. Slow dolly toward the window. {STIL} No text, no logos.',
+    4: f'{BEH} stands at the window of a top-floor office at sunrise, holding a phone to his ear. He listens in silence with a faint polite smile, '
+       'lips closed, he does not speak; small natural head movements, one slow blink. Behind him the sun rises over the city, light flares drift '
+       f'slowly across the glass. Slow smooth push-in. {STIL} No text, no logos.',
+    5: f'{YAS} holds a smartphone to her right ear in a dark loft office before dawn. She listens in silence, tense, lips pressed together, she '
+       'does not speak; her eyes narrow slightly. Behind her, rain drops run down the large glass wall and the city lights flicker. Subtle '
+       f'handheld camera drift and slow push-in. {STIL} No text, no logos. Exactly one phone.',
+    6: f'Close-up of {klein(YAS)} holding a smartphone to her right ear in the dark loft office before dawn. She listens in silence to a threat, '
+       'lips pressed together, jaw set, she does not speak; she swallows once and her eyes harden. Rain drops run down the glass behind her, city '
+       f'lights flicker. Very slow push-in. {STIL} No text, no logos. Exactly one phone.',
+    7: f'Close-up of {klein(BEH)} holding a smartphone to his ear in a dark office. He listens in silence, unbothered, cold pale blue eyes, lips '
+       'closed, he does not speak, his expression stays calm, one slow blink. Warm golden sunrise light slowly moves across his face. Slow '
+       f'push-in. {STIL} No text, no logos.',
+    8: f'Seen from behind over her shoulder: {klein(YAS)} stands at the large glass wall of a dark loft office before dawn, phone at her right ear, '
+       'her face turned away toward the city and never visible. She slowly lowers the phone. Rain drops run down the glass, car lights move along '
+       f'the wet streets far below, lit office windows flicker. Slow push-in. {STIL} No text, no logos. Exactly one phone.',
+    10: f'Extreme close-up of the eyes of {klein(YAS)}, lit by the cold glow of a laptop screen in a dark loft office before dawn; the lower half of '
+        'her face stays in deep shadow. Her eyes slowly widen in quiet disbelief and move across the screen; one blink. The screen light flickers '
+        f'softly. Very slow push-in. {STIL} No text.',
+    11: f'{YAS} walks slowly along the large glass wall of a dark loft office before dawn, holding one phone to her right ear. She listens in '
+        'silence, lips pressed together the whole time, worried, she does not speak. Through the glass the city lights flicker, car lights move '
+        f'on the streets far below, rain drops on the glass. The camera tracks slowly alongside her. {STIL} No text, no logos.',
+    12: f'Seen from behind: {klein(YAS)} walks quickly away from the camera through the dark loft office toward the exit door, phone at her right '
+        'ear, her coat moving with her steps; her face is never visible, she does not turn around. City lights and rain drops on the glass wall '
+        f'at the side. Handheld camera follows her. {STIL} No text, no logos. Exactly one phone.',
     14: 'Aerial drone shot at dawn: a single dark car drives across a bridge over the river Main in Frankfurt with its headlights on; mist drifts over '
-        'the water, the skyline glows under a pale pink sunrise sky. The camera slowly follows the car. Photorealistic cinematic film, natural colors. '
-        'No readable signs, no text, no logos.',
-    15: f'{YAS} rushes through the open door into a student room and stops abruptly, breathing hard, one hand on the door frame, her eyes searching the '
-        'empty unmade bed. Plain light walls without posters, a desk with an open laptop with a black screen. Cool early-morning daylight, a warm ceiling '
-        f'light. Handheld camera with a slight shake. {STIL} No posters, no text, no logos.',
-    17: f'{SEL} stands in the doorway of a student room, keys in her hand, just back from a night shift. She notices someone in the room, pauses and '
-        f'calmly asks one short question. Warm hallway light behind her, cool daylight in the room. Static camera. {STIL} No text.',
-    18: f'Close-up of {klein(YAS)} in a student room in the early morning. Afraid for her brother, she looks toward the doorway and asks one short, '
-        f'urgent question. Cool daylight from the window, warm light from the hallway. Static camera, very slow push-in. {STIL} No text.',
-    19: f'Close-up of {klein(SEL)} in a doorway in the early morning. Perfectly calm, too calm, she answers in three short sentences, holding eye '
-        f'contact and barely moving. Warm hallway light behind her, cool daylight on her face. Static camera. {STIL} No text.',
+        'the water, the skyline glows under a pale pink sunrise sky. The drone moves slowly forward and follows the car. Photorealistic cinematic '
+        'film, natural colors. No readable signs, no text, no logos.',
+    15: f'{YAS} rushes through the open door into a student room and stops abruptly, breathing hard, one hand on the door frame, her eyes searching '
+        'the empty unmade bed. Plain light walls without posters, a desk with an open laptop with a black screen. Cool early-morning daylight, dust '
+        f'floats in the light beam, a warm ceiling light. Handheld camera with a slight shake. {STIL} No posters, no text, no logos.',
+    17: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning: she hears a voice behind her and turns her head toward the '
+        'open door, startled, lips closed, she does not speak. Warm hallway light falls on her face, soft cool daylight from the window, dust '
+        f'floats in the light. Subtle handheld camera. {STIL} No text.',
+    18: f'{SEL} stands in the doorway of an apartment hallway in the early morning, keys in her hand, just back from a night shift. She listens in '
+        'silence, composed, lips closed, she does not speak; she slowly lowers the hand with the keys. The warm ceiling lamp of the hallway behind '
+        f'her flickers slightly. Slow push-in. {STIL} No text.',
+    19: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning. She listens in silence, doubtful, lips pressed together, '
+        'she does not speak; her eyes search her mother\'s face, one slow breath. Warm hallway light on her face, cool daylight from the window, '
+        f'dust floating in the light. Very slow push-in. {STIL} No text.',
     20: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop still in front of '
         f'her, its screen toward the camera; {klein(SEL)} stands in a doorway facing her. The older woman looks at her, composed, her lips closed '
         f'the whole time, and blinks once. The laptop does not move. Static camera. {STIL} No text, no logos.',
-    21: f'Close-up of {klein(SEL)} in a doorway in the early morning. She holds the gaze and says one short, cold sentence, then slowly turns her head '
-        f'toward the hallway. Warm hallway light behind her. Static camera. {STIL} No text.',
-    22: f'Close-up of {klein(YAS)} in a student room in the early morning. Hurt, her voice breaks slightly as she says one short sentence; her eyes '
-        f'glisten, no tears fall. Cool daylight from the window, warm hallway light. Static camera, very slow push-in. {STIL} No text.',
-    23: f'{SEL} is seen from behind as she walks slowly away down a narrow apartment hallway without turning around; her black hijab is visible from '
-        f'behind. Dim early-morning light, a door at the end of the hallway. Static camera. {STIL} No text.',
+    21: 'Extreme close-up of a woman\'s hand in the sleeve of a dark-green wool coat, slowly closing tighter around a small key ring until the knuckles '
+        'turn pale. Behind it, out of focus, a narrow apartment hallway with a warm ceiling lamp. Slow push-in. Photorealistic cinematic film, '
+        'natural skin texture. No text, no logos.',
+    22: f'Close-up of {klein(SEL)} in a doorway in the early morning. She avoids her daughter\'s gaze: lips closed, she does not speak, she slowly '
+        f'turns her head away toward the hallway. Warm hallway light behind her, cool daylight on her face. Slow push-in. {STIL} No text.',
+    23: f'{SEL} is seen from behind as she walks slowly away down a narrow apartment hallway and never turns around; her black hijab is visible from '
+        'behind. Dim early-morning light, the warm ceiling lamp sways slightly, a door at the end of the hallway. Handheld camera follows slowly. '
+        f'{STIL} No text.',
     25: f'Extreme close-up of {klein(SEL)} in a dim hallway in the early morning. Fear and guilt in her face, she slowly closes her eyes, her lips '
         f'closed. Very slow push-in. {STIL} No text.',
 }
@@ -322,9 +358,10 @@ def ton(m=None):
     for s in m['shots']:
         if 'stimme' not in s: continue
         a = lade(os.path.join(PILOT, s['stimme']['datei']))
-        if s.get('sprecher') == 'deniz':   # Mailbox: wie Telefon (300–3400 Hz)
+        tel = s['id'] in TELEFON
+        if tel:   # durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
             F = np.fft.rfft(a); f = np.fft.rfftfreq(len(a), 1 / SR); F[(f < 300) | (f > 3400)] = 0; a = np.fft.irfft(F, len(a))
-        ziel = 10 ** ((-23 if s.get('sprecher') == 'deniz' else -20) / 20)      # gleich laute Zeilen (RMS), Spitze höchstens 0,95
+        ziel = 10 ** ((-23 if tel else -20) / 20)      # gleich laute Zeilen (RMS), Spitze höchstens 0,95
         a = a * ziel / (np.sqrt((a ** 2).mean()) + 1e-9); a = a * min(1, .95 / (np.max(np.abs(a)) + 1e-9))
         i = int(s['stimme']['start'] * SR); dialog[i:i + len(a)] += a[:N - i]
     def huelle(n, at=.005, rel=.2):
@@ -424,32 +461,6 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
 
 EINBLENDUNG = {2: 'TAG 1 · 05\\:58', 14: '06\\:20'}
 
-def lippen_versatz(clip, wav, versatz):
-    """Wie viele Bilder der Mund der Stimme hinterherläuft (Kreuzkorrelation dunkler Mundinnenraum gegen Lautstärke).
-    Gemessen F1 02.12.2026: MuseTalk lag je nach Einstellung 0–7 Bilder zu spät. 0, wenn die Messung unsicher ist."""
-    import cv2
-    det = cv2.FaceDetectorYN.create(SP + '/models/yunet/face_detection_yunet_2023mar.onnx', '', (480, 832), 0.5)
-    c = cv2.VideoCapture(clip); d = []
-    while True:
-        ok, f = c.read()
-        if not ok: break
-        _, fa = det.detect(f)
-        if fa is None: d.append(np.nan); continue
-        q = fa[np.argmax(fa[:, 2] * fa[:, 3])]; (rx, ry), (lx, ly), w = q[10:12], q[12:14], q[2]
-        yc, hh = int((ry + ly) / 2), int(.10 * w); x0, x1 = int(min(rx, lx) + .15 * abs(rx - lx)), int(max(rx, lx) - .15 * abs(rx - lx))
-        reg = cv2.cvtColor(f[max(0, yc - hh // 2):yc + hh, max(0, x0):x1], cv2.COLOR_BGR2GRAY)
-        d.append(-np.percentile(reg, 20) if reg.size else np.nan)
-    d = np.array(d); n = len(d)
-    if np.isnan(d).mean() > .2: return 0
-    a = lade(wav, 16000); ton = np.zeros(int(n / FPS * 16000) + 16000, np.float32); o = int(versatz * 16000)
-    if o < 0: a, o = a[-o:], 0
-    ton[o:o + len(a)] = a[:len(ton) - o]
-    rms = np.array([np.sqrt((ton[int(i * 16000 / FPS):int((i + 1) * 16000 / FPS)] ** 2).mean()) for i in range(n)])
-    x = np.where(np.isnan(d), np.nanmean(d), d); x = (x - x.mean()) / (x.std() + 1e-9); y = (rms - rms.mean()) / (rms.std() + 1e-9)
-    kor = {L: float(np.mean(x[max(0, L):n + min(0, L)] * y[max(0, -L):n - max(0, L)])) for L in range(-3, 10)}
-    L = max(kor, key=kor.get)
-    return L if 3 <= L <= 8 and kor[L] >= .3 and kor[L] - kor[0] >= .15 else 0
-
 def einstellungen(m=None, nur=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
     I = INS; fehler = []
@@ -475,36 +486,18 @@ def einstellungen(m=None, nur=None):
             run('ffmpeg', '-v', 'error', '-y', '-i', roh, '-vf', f'tpad=stop_mode=clone:stop_duration=10,trim=end_frame={n},setpts=PTS-STARTPTS',
                 '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-an', ziel)
         else:
-            e, key, lippen = CLIP[sid]; roh = rohclip(sid)
-            if not os.path.exists(roh): print('fehlt', roh); continue
+            e, key = CLIP[sid]; roh = rohclip(sid)
+            if not os.path.exists(roh): print('fehlt', roh); fehler.append(sid); continue
             klein = f'{R}/{e}_k.mp4'
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
-            quelle = klein
-            if lippen == 'still' or (lippen and 'stimme' in s):
-                ls = f'{R}/{e}_ls.mp4'
-                if lippen == 'still':
-                    wav, versatz = f'{R}/stille.wav', 0.0
-                    run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=16000:cl=mono', '-t', str(n / FPS + 1), wav)
-                else: wav, versatz = os.path.join(PILOT, s['stimme']['datei']), s['stimme']['start'] - g[k] / FPS
-                r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz:.3f}', ls], capture_output=True, text=True, cwd=SP)
-                if r.returncode == 0 and lippen is True:   # Mund zu spät? Stimme früher anlegen und einmal neu rechnen
-                    L = lippen_versatz(ls, wav, versatz)
-                    if L:
-                        print(f'Einstellung {sid}: Mund {L} Bilder zu spät, neu mit früherer Stimme', flush=True)
-                        r = subprocess.run([PY, '-I', SCR + '/lipsync.py', klein, wav, f'{versatz - L / FPS:.3f}', ls], capture_output=True, text=True, cwd=SP)
-                if r.returncode == 0: quelle = ls
-                elif lippen is True:   # Sprecher ohne synchrone Lippen ist ein Fehler, kein Ausweichweg (Nutzer, 02.12.2026)
-                    fehler.append(sid); print(f'FEHLER Einstellung {sid}: Lippen nicht möglich ({(r.stderr or r.stdout).strip()[-160:]})'); continue
-                else: print(f'Einstellung {sid}: stiller Mund nicht möglich, Original bleibt ({(r.stderr or r.stdout).strip()[-160:]})')
-            if os.path.exists(os.environ['ESRGAN']): run(PY, '-I', SCR + '/hochrechnen.py', quelle, ziel)   # Real-ESRGAN x4
-            else: run(PY, '-I', SCR + '/angleichen.py', quelle, ziel, '0', '--ref', kbild(key))
+            run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel, '--schub', '1.035')   # Real-ESRGAN x4, langsamer Schub (Kamera lebt)
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
                     "alpha='min(1,max(0,(t-0.2)/0.3))':shadowcolor=0x000000@0.6:shadowx=0:shadowy=2", '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
                 os.replace(tmp, ziel)
         print(f'Einstellung {sid}: {n} Bilder', flush=True)
-    if fehler: raise SystemExit(f'Lippen fehlgeschlagen in Einstellung {fehler}: neu rechnen oder Bild ändern')
+    if fehler: raise SystemExit(f'Rohclips fehlen für Einstellung {fehler}')
 
 def clips(ids, m=None, seed0=1000):   # ids: Einstellung oder "Einstellung:Versuch" (neuer Seed für Neuberechnung)
     """Auftrag für video.py: je Einstellung Bilder = Länge + 8 (Anfang wird verworfen) + 4 Reserve, aufgerundet auf 4k+1."""
@@ -512,12 +505,12 @@ def clips(ids, m=None, seed0=1000):   # ids: Einstellung oder "Einstellung:Versu
     jobs = []
     for x in ids:
         sid, v = (int(y) for y in (str(x) + ':0').split(':')[:2])
-        e, key, _ = CLIP[sid]; n = g[ix[sid] + 1] - g[ix[sid]] + 8 + 4; n = n + (-(n - 1)) % 4   # +4 Reserve (Stimmen stehen vor den Clips fest)
+        e, key = CLIP[sid]; n = g[ix[sid] + 1] - g[ix[sid]] + 8 + 4; n = n + (-(n - 1)) % 4   # +4 Reserve (Stimmen stehen vor den Clips fest)
         jobs.append({'bild': kbild(key), 'prompt': BEWEGUNG[sid], 'out': f'{R}/clips/{e}.mp4', 'w': 480, 'h': 832, 'frames': n, 'seed': seed0 + sid + 100 * v})
     return jobs
 
 def vorschau():
-    """Rohschnitt der ganzen Folge in 480x832 mit Ton und Untertiteln, ohne Lippen-Synchronisation; fehlende Clips als Platzhalter."""
+    """Rohschnitt der ganzen Folge in 480x832 mit Ton und Untertiteln; fehlende Clips als Platzhalter."""
     m = json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m); teile = []
     for k, s in enumerate(m['shots']):
         sid, n = s['id'], g[k + 1] - g[k]; ziel = f'{R}/v{sid}.mp4'
@@ -566,7 +559,7 @@ if __name__ == '__main__':
     if a[:1] == ['manifest']: manifest()
     elif a[:1] == ['bilder']:   # bilder <auftrag.json> [schlüssel …]
         os.makedirs(R, exist_ok=True); keys = a[2:] or list(BILD)
-        jobs = [{'prompt': BILD[k][1], 'out': f'{R}/{k}.png', 'w': 768, 'h': 1344, 'seed': 400 + int(k[1:]),
+        jobs = [{'prompt': BILD[k][1], 'out': f'{R}/{k}.png', 'w': 768, 'h': 1344, 'seed': 400 + int(''.join(c for c in k if c.isdigit())),
                  **({'refs': [ANKER[BILD[k][0]]]} if BILD[k][0] else {})} for k in keys]
         json.dump(jobs, open(a[1], 'w'), ensure_ascii=False, indent=1); print(a[1], len(jobs), 'Bilder')
     elif a[:1] == ['einpassen']: einpassen()
