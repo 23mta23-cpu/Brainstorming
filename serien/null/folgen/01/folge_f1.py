@@ -176,6 +176,8 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 # Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
+# Einstellung 2: w02h ab Bild 21 unbrauchbar (sie reißt die Hand in die Luft) -> umbau2: Bilder 0–20 rückwärts gedehnt, Display an, Vibration.
+# Einstellung 7: w07t ohne Schnur, Mund im Gegenlicht nicht zu sehen, Telefon am rechten Ohr.
 # Einstellung 2: auch w02f (k02f) tauschte das Gesicht nach 4 Bildern -> ohne Gesicht: Hände und Handy (k02h).
 # Einstellung 2: w02e verlor das Gesicht sofort (Blick nach unten, Licht von unten, Gesicht klein) -> k02f im Bildausschnitt von k10c.
 # Einstellung 7: in k07s hing ein dünnes Kabel vom Handgelenk, FastWan machte eine gedrehte Schnur daraus -> k07s retuschiert, w07t.
@@ -258,7 +260,9 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
                # Wo FastWan schon selbst heranfährt (6: Zoom 1,054 gemessen), nur wenig Zoom dazu
                # Heller Himmel hinter Hand am Bildrand (4): eben, die Tiefenmaske erfasst dünne Finger nicht, Parallaxe gäbe einen Schleier
                # eben: beide Ebenen gleiche Bewegung, Funkeln und vorbeiziehende Lichter trotzdem im Hintergrund (8: Autolichter in der nassen Stadt)
-    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
+               # 3: FastWan fährt selbst heran (Zoom 1,049), die Stadt steht aber still (Änderung 0,98): nur Funkeln, eben wegen Haar vor hellem Himmel
+    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 3: {'zoom': .01, 'hand': .3, 'lichter': 0, 'eben': True},
+    4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
     6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 2, 'eben': True}, 8: {'zoom': .06, 'hand': .3, 'lichter': 3, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
@@ -501,8 +505,41 @@ def untertitel(m=None):
 
 # ---------------- Bilder je Einstellung ----------------
 def schreibe(frames, ziel):
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', '1080x1920', '-r', str(FPS), '-i', '-',
+    h, w = frames[0].shape[:2]
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{w}x{h}', '-r', str(FPS), '-i', '-',
                     '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', ziel], input=np.stack(frames).tobytes(), check=True)
+
+def umbau2(datei, n, an=19, summen=(.9, 1.35, 1.8)):
+    """E2 aus w02h (480x832 nach angleichen): ab Bild 21 reißt sie die Hand in die Luft, also nur Bilder 0–20, rückwärts
+    (das Display wird dabei hell) und auf n gedehnt. Display bis Bild `an` aus, dann in 3 Bildern an; das Handy zittert
+    zu den drei Vibrationen im Ton (E2 + 0,9/1,35/1,8 s, je 0,32 s). Gesichtsrand oben links wegretuschiert."""
+    import cv2
+    c = cv2.VideoCapture(datei); fr = []
+    while len(fr) < 21:
+        ok, f = c.read()
+        if not ok: break
+        fr.append(f.astype(np.float32))
+    r = fr[::-1]; last = len(r) - 1
+    hsv = cv2.cvtColor(r[-1].astype(np.uint8), cv2.COLOR_BGR2HSV)   # Bild 0: Display hell türkis (Laptop grau, Tisch braun)
+    m = ((hsv[..., 0] >= 75) & (hsv[..., 0] <= 110) & (hsv[..., 1] > 50) & (hsv[..., 2] > 110)).astype(np.uint8)
+    m[:600] = 0; m[760:] = 0; m[:, :160] = 0; m = cv2.morphologyEx(m, cv2.MORPH_CLOSE, np.ones((7, 7), np.uint8))
+    _, lab, st, _ = cv2.connectedComponentsWithStats(m); k = 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])
+    schirm = cv2.fillConvexPoly(np.zeros(m.shape, np.float32), cv2.convexHull(cv2.findNonZero((lab == k).astype(np.uint8))), 1)
+    handy = cv2.dilate(schirm, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (19, 19)))   # mit Rahmen und Kante
+    schirm, handy = cv2.GaussianBlur(schirm, (0, 0), 1.2)[..., None], cv2.GaussianBlur(handy, (0, 0), 3)[..., None]
+    rand = np.zeros(m.shape, np.uint8); rand[:135, :36] = 255   # Haar reicht oben bis x 28
+    rng = np.random.default_rng(2); out = []
+    for j in range(n):
+        p = j * last / (n - 1); a = int(p); b = min(a + 1, last)
+        f = r[a] * (1 - (p - a)) + r[b] * (p - a)
+        f = f * (1 - schirm * (1 - min(1, .07 + .93 * max(0, j - an + 1) / 3)))
+        if any(s <= j / FPS <= s + .32 for s in summen):   # Vibration: kleiner Versatz plus Bewegungsunschärfe
+            dx, dy = rng.uniform(-.5, .5), rng.uniform(-.3, .3)
+            g = sum(cv2.warpAffine(f, np.float32([[1, 0, dx + d], [0, 1, dy]]), f.shape[1::-1], flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT) for d in (-.7, 0, .7)) / 3
+            f = f * (1 - handy) + g * handy
+        out.append(cv2.inpaint(np.clip(f, 0, 255).astype(np.uint8), rand, 5, cv2.INPAINT_TELEA))
+    schreibe(out, datei)
+    print(f'umbau2: {len(r)} Bilder rückwärts auf {n}, Display {st[k, cv2.CC_STAT_AREA]} px an ab Bild {an}')
 
 def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, flackern=None):
     """bilder: Liste PNG; wechsel: [(ab_s, index)] mit 0,15 s Überblendung; blende: Einblenden aus Schwarz (s)."""
@@ -554,6 +591,7 @@ def einstellungen(m=None, nur=None):
             if not os.path.exists(roh): print('fehlt', roh); fehler.append(sid); continue
             klein = f'{R}/{e}_k.mp4'
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
+            if sid == 2: umbau2(klein, n)
             if sid in KAMERA:   # Kamerabewegung mit Parallaxe und Leben im Hintergrund (FastWan bewegt bei Gesichtern beides nicht)
                 kam = f'{R}/{e}_kam.mp4'
                 run(PY, '-I', SCR + '/kamera.py', klein, kam, '--seed', str(sid),
