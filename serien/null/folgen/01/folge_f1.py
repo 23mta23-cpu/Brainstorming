@@ -519,7 +519,7 @@ def einstellungen(m=None, nur=None):
                 run(PY, '-I', SCR + '/kamera.py', klein, kam, '--seed', str(sid),
                     *[x for k, v in KAMERA[sid].items() for x in ((f'--{k}',) if v is True else (f'--{k}', str(v)))])
                 klein = kam
-            run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel)   # Real-ESRGAN x4
+            run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel, '--mischen', '.5')   # Real-ESRGAN x4, halb mit Lanczos gemischt (Haut sonst wachsartig)
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
