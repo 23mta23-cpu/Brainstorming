@@ -2,7 +2,7 @@
  "fps": 24,
  "breite": 1080,
  "hoehe": 1920,
- "dauer": 68.3333,
+ "dauer": 67.3333,
  "shots": [
   {
    "id": 1,
@@ -177,20 +177,20 @@
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s1.wav",
-    "start": 40.675,
+    "start": 39.375,
     "dauer": 1.114,
     "text": "Was machst du in seinem Zimmer?"
    },
-   "dauer": 2.5833
+   "dauer": 1.5833
   },
   {
    "id": 18,
    "szene": "wohnung",
-   "start": 42.9583,
+   "start": 41.9583,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y6.wav",
-    "start": 43.1583,
+    "start": 42.1583,
     "dauer": 1.628,
     "text": "Wo war Deniz heute Nacht, Mama?"
    },
@@ -199,11 +199,11 @@
   {
    "id": 19,
    "szene": "wohnung",
-   "start": 45.5417,
+   "start": 44.5417,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s2.wav",
-    "start": 45.7417,
+    "start": 44.7417,
     "dauer": 2.792,
     "text": "Bei mir. In der Klinik. Die ganze Nacht."
    },
@@ -212,11 +212,11 @@
   {
    "id": 20,
    "szene": "wohnung",
-   "start": 48.9583,
+   "start": 47.9583,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y7.wav",
-    "start": 49.1583,
+    "start": 48.1583,
     "dauer": 2.402,
     "text": "Sein Laptop war um 3:12 Uhr hier online."
    },
@@ -225,11 +225,11 @@
   {
    "id": 21,
    "szene": "wohnung",
-   "start": 52.1667,
+   "start": 51.1667,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s3.wav",
-    "start": 52.4667,
+    "start": 51.4667,
     "dauer": 1.063,
     "text": "Dann irrt sich der Laptop."
    },
@@ -238,11 +238,11 @@
   {
    "id": 22,
    "szene": "wohnung",
-   "start": 54.5833,
+   "start": 53.5833,
    "sprecher": "yasmin",
    "stimme": {
     "datei": "voices/y8.wav",
-    "start": 54.7833,
+    "start": 53.7833,
     "dauer": 1.633,
     "text": "Mama. Sieh mich an."
    },
@@ -251,11 +251,11 @@
   {
    "id": 23,
    "szene": "wohnung",
-   "start": 56.875,
+   "start": 55.875,
    "sprecher": "selma",
    "stimme": {
     "datei": "voices/s4.wav",
-    "start": 57.075,
+    "start": 56.075,
     "dauer": 2.632,
     "text": "Ich hatte eine lange Nacht. Lass mich."
    },
@@ -264,19 +264,19 @@
   {
    "id": 24,
    "szene": "insert",
-   "start": 60.1667,
+   "start": 59.1667,
    "dauer": 2.0
   },
   {
    "id": 25,
    "szene": "wohnung",
-   "start": 62.1667,
+   "start": 61.1667,
    "dauer": 1.5833
   },
   {
    "id": 26,
    "szene": "ende",
-   "start": 63.75,
+   "start": 62.75,
    "dauer": 4.5833
   }
  ]

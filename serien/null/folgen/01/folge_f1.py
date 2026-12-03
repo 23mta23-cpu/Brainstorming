@@ -42,16 +42,18 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
          (7, 'office', 'yasmin', 'y3', 1.8, .2, .45), (8, 'loft', 'behr', 'b4', 3.0, .2, .6), (9, 'insert', None, None, 2.0, 0, 0),
          (10, 'loft', 'yasmin', 'y5', 1.1, .45, .2), (11, 'loft', 'deniz', 'd1', 3.6, .3, .4), (12, 'loft', 'yasmin', 'y4', 2.6, .2, .35),
          (13, 'ident', None, None, 1.6, 0, 0), (14, 'stadt', None, None, 2.0, 0, 0), (15, 'wohnung', None, None, 2.0, 0, 0),
-         (16, 'insert', None, None, 1.5, 0, 0), (17, 'wohnung', 'selma', 's1', 2.6, .3, .35), (18, 'wohnung', 'yasmin', 'y6', 2.6, .2, .35),
+         (16, 'insert', None, None, 1.5, 0, 0), (17, 'wohnung', 'selma', 's1', 1.6, -1.0, .35), (18, 'wohnung', 'yasmin', 'y6', 2.6, .2, .35),
          (19, 'wohnung', 'selma', 's2', 3.4, .2, .35), (20, 'wohnung', 'yasmin', 'y7', 3.2, .2, .35), (21, 'wohnung', 'selma', 's3', 2.4, .3, .45),
          (22, 'wohnung', 'yasmin', 'y8', 2.2, .2, .45), (23, 'wohnung', 'selma', 's4', 3.0, .2, .45), (24, 'insert', None, None, 2.0, 0, 0),
          (25, 'wohnung', None, None, 1.6, 0, 0), (26, 'ende', None, None, 4.6, 0, 0)]
 # Videoclip, Schlüsselbild (Fassung 3). Während einer Zeile ist der Mund des Sprechers nie lesbar:
 # 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
-# 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
+# 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
+# 17 J-Cut (vor = -1,0): Selmas Frage beginnt schon über dem Terminal (16) und endet 0,11 s nach dem Schnitt; Yasmin erschrickt danach
+#    (w17, w17_v1, w17_v2 öffnen alle ab Rohbild ~18 den Mund vor Schreck, v1 dreht am natürlichsten; Untertitel endet vorher, 03.12.2026)
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
 CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07t', 'k07s'), 8: ('w08_v1m', 'k08m'),
-        10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
+        10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17_v1', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
@@ -272,7 +274,8 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     # 17–19 eben: vor dem scharfen Flur/Zimmer gab die Parallaxe einen verschmierten Rand um Schultern und Mantel (s18, 03.12.2026)
     17: {'zoom': .03, 'hand': 1, 'lichter': 0, 'eben': True, 'punkt': 1}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
     19: {'zoom': .04, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
-    22: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},   # eben: Selma dreht sich weg und geht, aus der festen Platte bliebe ein Fleck 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},
+    22: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},   # eben: Selma dreht sich weg und geht, aus der festen Platte bliebe ein Fleck
+    25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
     # 14: Laternen und Geländer dünn vor Wasser, 15: Hand am Türrahmen vor hellem Fenster -> eben; punkt 40, damit die Laternen nicht flackern
     14: {'zoom': .03, 'hand': .2, 'lichter': 0, 'eben': True, 'punkt': 40}, 15: {'zoom': .03, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
