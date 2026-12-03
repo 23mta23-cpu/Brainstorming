@@ -267,6 +267,7 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     2: {'zoom': .05, 'hand': .5, 'lichter': 3, 'eben': True}, 3: {'zoom': .01, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 40},
     4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
     6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40}, 8: {'zoom': .06, 'hand': .3, 'lichter': 3, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
+    11: {'zoom': .03, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40},   # Zeitlupe: Stadt bewegt sich langsamer, Funkeln und Lichter laufen normal
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
@@ -547,6 +548,27 @@ def umbau2(datei, n, an=19, summen=(.9, 1.35, 1.8)):
     schreibe(out, datei)
     print(f'umbau2: {len(r)} Bilder rückwärts auf {n}, Display {st[k, cv2.CC_STAT_AREA]} px an ab Bild {an}')
 
+def zeitlupe(datei, n, von, bis):
+    """Bilder von..bis (nach angleichen) per optischem Fluss (DIS, vor- und rückwärts) auf n Bilder gedehnt, statt linear zu überblenden.
+    E11: in w11 und w11_v1 öffnet Yasmin während der Mailbox-Ansage den Mund; in w11 ab Bild 62 bleibt er zu (03.12.2026)."""
+    import cv2
+    c = cv2.VideoCapture(datei); fr = []
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        fr.append(f)
+    fr = fr[von:bis + 1]; g = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in fr]
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    fl = [(dis.calc(g[k], g[k + 1], None), dis.calc(g[k + 1], g[k], None)) for k in range(len(fr) - 1)]
+    yy, xx = np.mgrid[0:g[0].shape[0], 0:g[0].shape[1]].astype(np.float32); out = []
+    for j in range(n):
+        p = j * (len(fr) - 1) / (n - 1); a = min(int(p), len(fr) - 2); t = p - a; fab, fba = fl[a]
+        wa = cv2.remap(fr[a], xx - t * fab[..., 0], yy - t * fab[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        wb = cv2.remap(fr[a + 1], xx - (1 - t) * fba[..., 0], yy - (1 - t) * fba[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        out.append(np.clip(wa * (1 - t) + wb * t, 0, 255).astype(np.uint8))
+    schreibe(out, datei)
+    print(f'zeitlupe: Bilder {von}–{bis} auf {n}')
+
 def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, flackern=None):
     """bilder: Liste PNG; wechsel: [(ab_s, index)] mit 0,15 s Überblendung; blende: Einblenden aus Schwarz (s)."""
     import cv2
@@ -599,6 +621,7 @@ def einstellungen(m=None, nur=None):
             klein = f'{R}/{e}_k.mp4'
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(FARBE.get(sid, key)), '--n', str(n), '--klein')
             if sid == 2: umbau2(klein, n)
+            if sid == 11: zeitlupe(klein, n, 62, 88)
             if sid in KAMERA:   # Kamerabewegung mit Parallaxe und Leben im Hintergrund (FastWan bewegt bei Gesichtern beides nicht)
                 kam = f'{R}/{e}_kam.mp4'
                 run(PY, '-I', SCR + '/kamera.py', klein, kam, '--seed', str(sid),
