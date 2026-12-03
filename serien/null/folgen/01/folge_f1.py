@@ -269,7 +269,9 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40}, 8: {'zoom': .06, 'hand': .3, 'lichter': 3, 'eben': True}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     11: {'zoom': .03, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40},   # Zeitlupe: Stadt bewegt sich langsamer, Funkeln und Lichter laufen normal
     # Wohnung (15–25): punkt 1 = kein Funkeln, sonst flackern Deckenlampen, Türgriffe und Spiegelungen
-    17: {'zoom': .03, 'hand': 1, 'lichter': 0, 'punkt': 1}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0, 'punkt': 1}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0, 'punkt': 1},
+    # 17–19 eben: vor dem scharfen Flur/Zimmer gab die Parallaxe einen verschmierten Rand um Schultern und Mantel (s18, 03.12.2026)
+    17: {'zoom': .03, 'hand': 1, 'lichter': 0, 'eben': True, 'punkt': 1}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
+    19: {'zoom': .04, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},   # eben: Selma dreht sich weg und geht, aus der festen Platte bliebe ein Fleck 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},
     # Szene 2–3 ohne Gesicht im Vordergrund: Vorgaben, nach Messung der Rohclips (probe_qa: Zoom/Versatz) angepasst
     # 14: Laternen und Geländer dünn vor Wasser, 15: Hand am Türrahmen vor hellem Fenster -> eben; punkt 40, damit die Laternen nicht flackern
