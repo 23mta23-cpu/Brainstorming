@@ -81,9 +81,10 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
     'k11': ('yasmin', f'{Y_REF} Medium shot: she walks slowly along the large glass wall of the dark loft office before dawn, holding a smartphone to '
             'her right ear with her right hand, her left arm relaxed at her side, listening, mouth closed, worried. City lights through the glass. '
             f'{FOTO}{REST} Exactly one phone.'),
-    'k14': (None, 'Aerial view at dawn: a single dark car crosses a bridge over the river Main in Frankfurt with its headlights on, the skyline under '
-            'a pale pink sunrise sky, mist over the water, street lights still on. Photorealistic cinematic drone shot, natural colors, vertical 9:16. '
-            'No readable signs, no billboards, no text, no logos.'),
+    'k14': (None, 'Aerial view at dawn: exactly one dark car crosses a modern concrete bridge over the river Main with its headlights on; in the '
+            'background the Frankfurt skyline of modern glass skyscrapers under a pale pink sunrise sky, mist over the water, street lights still on. '
+            'Photorealistic cinematic drone shot, natural colors, vertical 9:16. No churches, no towers with spires, no other cars, '
+            'no readable signs, no billboards, no text, no logos.'),
     'k15': ('yasmin', f'{Y_REF} She has just rushed through the open door into her younger brother\'s student room and stops, one hand on the door '
             'frame, breathing hard, lips slightly parted, her eyes searching the empty unmade bed. Plain light walls without posters or pictures, '
             'a plain black desk chair, a desk with an open laptop whose screen is black. Early morning: cool blue daylight from the window, a warm '
