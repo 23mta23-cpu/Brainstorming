@@ -78,7 +78,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             f'skyline behind him. {FOTO}{REST}'),
     'k03b': ('behr', f'{B_REF} Seen from behind: he stands at the floor-to-ceiling window of a top-floor office at sunrise and holds a smartphone '
              'to his right ear; we see the back of his head, his shoulders and the phone, not his face. Below him the city wakes up: streets with '
-             f'car headlights, lit office windows, a plane with blinking lights in the golden sky. Warm sunrise light. {FOTO_TIEF}{REST} Exactly one phone.'),
+             f'car headlights, lit office windows, a golden sky, no aircraft. Warm sunrise light. {FOTO_TIEF}{REST} Exactly one phone.'),
     'k04': ('yasmin', f'{Y_REF} Medium close-up: she stands in a dark loft office before dawn and holds a smartphone to her right ear with her right '
             'hand, listening, tense, mouth closed, looking slightly off-camera. Behind her a large glass wall with the blurred city lights of '
             f'Frankfurt. Soft cool light from the window on one side of her face, warm desk-lamp light on the other. {FOTO}{REST} Exactly one phone.'),
@@ -145,31 +145,32 @@ BEH = 'A silver-haired man in a navy suit and an open white shirt, no tie,'
 STIL = ('Photorealistic cinematic film, natural skin texture, realistic subtle facial expressions, realistic body movement, steady consistent '
         'lighting. Modest clothing, long sleeves.')
 klein = lambda t: t[0].lower() + t[1:]
-BEWEGUNG = {   # Fassung 3: jede Einstellung mit Kamerabewegung und Leben im Hintergrund; Zuhörer mit geschlossenen Lippen, Sprecher nur von hinten
-    2: f'{YAS} sits at a laptop in a dark loft office before dawn, frozen in quiet disbelief, restrained expression, lips closed. Next to the laptop '
-       'her phone lights up with an incoming call and vibrates on the desk; she slowly turns her eyes toward it. Behind her, rain drops run down the '
-       f'glass wall, the city lights flicker and car lights move along the streets far below. Slow smooth push-in. {STIL} No text, no logos.',
+BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von hinten. Bei Gesichtern bewegt FastWan weder Kamera noch Hintergrund
+               # (Probe 03.12.): dort nur Schauspiel (Augen offen, Blick neben die Kamera), Kamera und Leben macht kamera.py (KAMERA)
+    2: f'{YAS} sits at a laptop in a dark loft office before dawn and stares at the screen in quiet disbelief, eyes open, lips closed, she '
+       'does not speak. Next to the laptop her phone screen lights up with an incoming call; her eyes slowly move from the laptop to the phone, '
+       f'one slow blink. {STIL} No text, no logos.',
     3: f'Seen from behind: {klein(BEH)} stands at the floor-to-ceiling window of a top-floor office at sunrise, holding a phone to his right ear; his '
-       'face is never visible, he does not turn around. Below him the city wakes up: cars with headlights move along the streets, a plane with '
-       f'blinking lights slowly crosses the golden sky, sunlight flares on the glass towers. Slow dolly toward the window. {STIL} No text, no logos.',
+       'face is never visible, he does not turn around. Below him the city wakes up: cars with headlights move along the streets, lights go on in '
+       f'office windows, the rising sun glows behind the towers. Slow dolly toward the window. {STIL} No text, no logos, no aircraft.',
     4: f'{BEH} stands at the window of a top-floor office at sunrise, holding a phone to his ear. He listens in silence with a faint polite smile, '
-       'lips closed, he does not speak; small natural head movements, one slow blink. Behind him the sun rises over the city, light flares drift '
-       f'slowly across the glass. Slow smooth push-in. {STIL} No text, no logos.',
-    5: f'{YAS} holds a smartphone to her right ear in a dark loft office before dawn. She listens in silence, tense, lips pressed together, she '
-       'does not speak; her eyes narrow slightly. Behind her, rain drops run down the large glass wall and the city lights flicker. Subtle '
-       f'handheld camera drift and slow push-in. {STIL} No text, no logos. Exactly one phone.',
+       'lips closed, he does not speak; his eyes stay open and calm and rest on a point beside the camera, one slow blink, small natural head '
+       f'movements. {STIL} No text, no logos.',
+    5: f'{YAS} holds a smartphone to her right ear in a dark loft office before dawn. She listens in silence, tense and alert, lips pressed '
+       'together, she does not speak; her eyes stay open the whole time and look to the side past the camera, never into the lens; one slow '
+       f'blink. {STIL} No text, no logos. Exactly one phone.',
     6: f'Close-up of {klein(YAS)} holding a smartphone to her right ear in the dark loft office before dawn. She listens in silence to a threat, '
-       'lips pressed together, jaw set, she does not speak; she swallows once and her eyes harden. Rain drops run down the glass behind her, city '
-       f'lights flicker. Very slow push-in. {STIL} No text, no logos. Exactly one phone.',
-    7: f'Close-up of {klein(BEH)} holding a smartphone to his ear in a dark office. He listens in silence, unbothered, cold pale blue eyes, lips '
-       'closed, he does not speak, his expression stays calm, one slow blink. Warm golden sunrise light slowly moves across his face. Slow '
-       f'push-in. {STIL} No text, no logos.',
+       'lips pressed together, jaw set, she does not speak; her eyes stay open and look past the camera, she swallows once, one slow blink. '
+       f'{STIL} No text, no logos. Exactly one phone.',
+    7: f'Close-up of {klein(BEH)} holding a smartphone to his ear in a dark office. He listens in silence, unbothered; his cold pale blue eyes stay '
+       'open and look past the camera, lips closed, he does not speak, his expression stays calm, one slow blink. '
+       f'{STIL} No text, no logos.',
     8: f'Seen from behind over her shoulder: {klein(YAS)} stands at the large glass wall of a dark loft office before dawn, phone at her right ear, '
        'her face turned away toward the city and never visible. She slowly lowers the phone. Rain drops run down the glass, car lights move along '
        f'the wet streets far below, lit office windows flicker. Slow push-in. {STIL} No text, no logos. Exactly one phone.',
     10: f'Extreme close-up of the eyes of {klein(YAS)}, lit by the cold glow of a laptop screen in a dark loft office before dawn; the lower half of '
-        'her face stays in deep shadow. Her eyes slowly widen in quiet disbelief and move across the screen; one blink. The screen light flickers '
-        f'softly. Very slow push-in. {STIL} No text.',
+        'her face stays in deep shadow. Her eyes stay open, slowly widen in quiet disbelief and move across the screen; one blink. '
+        f'{STIL} No text.',
     11: f'{YAS} walks slowly along the large glass wall of a dark loft office before dawn, holding one phone to her right ear. She listens in '
         'silence, lips pressed together the whole time, worried, she does not speak. Through the glass the city lights flicker, car lights move '
         f'on the streets far below, rain drops on the glass. The camera tracks slowly alongside her. {STIL} No text, no logos.',
@@ -183,27 +184,32 @@ BEWEGUNG = {   # Fassung 3: jede Einstellung mit Kamerabewegung und Leben im Hin
         'the empty unmade bed. Plain light walls without posters, a desk with an open laptop with a black screen. Cool early-morning daylight, dust '
         f'floats in the light beam, a warm ceiling light. Handheld camera with a slight shake. {STIL} No posters, no text, no logos.',
     17: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning: she hears a voice behind her and turns her head toward the '
-        'open door, startled, lips closed, she does not speak. Warm hallway light falls on her face, soft cool daylight from the window, dust '
-        f'floats in the light. Subtle handheld camera. {STIL} No text.',
+        f'open door, startled, eyes open, lips closed, she does not speak. {STIL} No text.',
     18: f'{SEL} stands in the doorway of an apartment hallway in the early morning, keys in her hand, just back from a night shift. She listens in '
-        'silence, composed, lips closed, she does not speak; she slowly lowers the hand with the keys. The warm ceiling lamp of the hallway behind '
-        f'her flickers slightly. Slow push-in. {STIL} No text.',
+        'silence, composed, eyes open, her gaze past the camera, lips closed, she does not speak; she slowly lowers the hand with the keys. '
+        f'{STIL} No text.',
     19: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning. She listens in silence, doubtful, lips pressed together, '
-        'she does not speak; her eyes search her mother\'s face, one slow breath. Warm hallway light on her face, cool daylight from the window, '
-        f'dust floating in the light. Very slow push-in. {STIL} No text.',
+        'she does not speak; her eyes stay open and search her mother\'s face beside the camera, one slow breath, one slow blink. '
+        f'{STIL} No text.',
     20: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop still in front of '
         f'her, its screen toward the camera; {klein(SEL)} stands in a doorway facing her. The older woman looks at her, composed, her lips closed '
         f'the whole time, and blinks once. The laptop does not move. Static camera. {STIL} No text, no logos.',
     21: 'Extreme close-up of a woman\'s hand in the sleeve of a dark-green wool coat, slowly closing tighter around a small key ring until the knuckles '
         'turn pale. Behind it, out of focus, a narrow apartment hallway with a warm ceiling lamp. Slow push-in. Photorealistic cinematic film, '
         'natural skin texture. No text, no logos.',
-    22: f'Close-up of {klein(SEL)} in a doorway in the early morning. She avoids her daughter\'s gaze: lips closed, she does not speak, she slowly '
-        f'turns her head away toward the hallway. Warm hallway light behind her, cool daylight on her face. Slow push-in. {STIL} No text.',
+    22: f'Close-up of {klein(SEL)} in a doorway in the early morning. She avoids her daughter\'s gaze: lips closed, she does not speak, eyes open, '
+        f'she slowly turns her head away toward the hallway. {STIL} No text.',
     23: f'{SEL} is seen from behind as she walks slowly away down a narrow apartment hallway and never turns around; her black hijab is visible from '
         'behind. Dim early-morning light, the warm ceiling lamp sways slightly, a door at the end of the hallway. Handheld camera follows slowly. '
         f'{STIL} No text.',
     25: f'Extreme close-up of {klein(SEL)} in a dim hallway in the early morning. Fear and guilt in her face, she slowly closes her eyes, her lips '
-        f'closed. Very slow push-in. {STIL} No text.',
+        f'closed. {STIL} No text.',
+}
+KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, vorbeiziehende Lichter je 100 Bilder; eben = ohne Parallaxe
+    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 4: {'zoom': .05, 'hand': .5, 'lichter': 2}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
+    6: {'zoom': .06, 'hand': .5, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 0}, 10: {'zoom': .04, 'hand': .3, 'lichter': 0, 'eben': True},
+    17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
+    22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
 }
 INS = SP + '/f1rest/inserts/'   # Code-Inserts (inserts.html), unverändert aus Fassung 1
 os.environ.setdefault('ESRGAN', SP + '/models/realesrgan/realesr-general-x4v3.pth')   # Hochrechnen für realistischen Look
@@ -493,7 +499,12 @@ def einstellungen(m=None, nur=None):
             if not os.path.exists(roh): print('fehlt', roh); fehler.append(sid); continue
             klein = f'{R}/{e}_k.mp4'
             run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
-            run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel, '--schub', '1.035')   # Real-ESRGAN x4, langsamer Schub (Kamera lebt)
+            if sid in KAMERA:   # Kamerabewegung mit Parallaxe und Leben im Hintergrund (FastWan bewegt bei Gesichtern beides nicht)
+                kam = f'{R}/{e}_kam.mp4'
+                run(PY, '-I', SCR + '/kamera.py', klein, kam, '--seed', str(sid),
+                    *[x for k, v in KAMERA[sid].items() for x in ((f'--{k}',) if v is True else (f'--{k}', str(v)))])
+                klein = kam
+            run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel)   # Real-ESRGAN x4
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
