@@ -38,7 +38,7 @@
   },
   {
    "id": 4,
-   "szene": "loft",
+   "szene": "office",
    "start": 7.5833,
    "sprecher": "yasmin",
    "stimme": {
@@ -51,7 +51,7 @@
   },
   {
    "id": 5,
-   "szene": "office",
+   "szene": "loft",
    "start": 10.7083,
    "sprecher": "behr",
    "stimme": {
@@ -64,7 +64,7 @@
   },
   {
    "id": 6,
-   "szene": "office",
+   "szene": "loft",
    "start": 14.3333,
    "sprecher": "behr",
    "stimme": {
@@ -77,7 +77,7 @@
   },
   {
    "id": 7,
-   "szene": "loft",
+   "szene": "office",
    "start": 18.1667,
    "sprecher": "yasmin",
    "stimme": {
@@ -90,7 +90,7 @@
   },
   {
    "id": 8,
-   "szene": "office",
+   "szene": "loft",
    "start": 19.9583,
    "sprecher": "behr",
    "stimme": {

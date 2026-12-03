@@ -431,8 +431,11 @@ def untertitel(m=None):
             a0, a1 = ws[0][0], ws[-1][1]; g = np.cumsum([0] + [len(w) + 2 for w in soll]); g = a0 + (a1 - a0) * g / g[-1]
             ws = [(g[k], g[k + 1], w) for k, w in enumerate(soll)]
         woerter += [(s['stimme']['start'] + x, s['stimme']['start'] + y, w) for x, y, w in ws]
-    open(os.path.join(OUT, 'f1_untertitel.ass'), 'w', encoding='utf-8').write(
-        KOPF + '\n'.join(phrasen(woerter)) + '\n')
+    # Telefonstimmen kursiv (Untertitel-Konvention): ohne sichtbaren Mund ist so klar, wer spricht
+    tel = [(s['stimme']['start'] - .05, s['stimme']['start'] + s['stimme']['dauer'] + .05) for s in m['shots'] if 'stimme' in s and s['id'] in TELEFON]
+    sek = lambda z: (lambda h, mi, se: 3600 * int(h) + 60 * int(mi) + float(se))(*z.split(',')[1].split(':'))
+    zeilen = [z.replace(',,0,0,0,,', ',,0,0,0,,{\\i1}', 1) if any(a <= sek(z) <= b for a, b in tel) else z for z in phrasen(woerter)]
+    open(os.path.join(OUT, 'f1_untertitel.ass'), 'w', encoding='utf-8').write(KOPF + '\n'.join(zeilen) + '\n')
     print(f'untertitel: {len(woerter)} Wörter')
 
 # ---------------- Bilder je Einstellung ----------------
@@ -535,24 +538,28 @@ def vorschau():
     print('Vorschau:', ziel)
 
 # ---------------- Schnitt ----------------
-def ende(m=None):
+def ende(m=None, bis=None):   # bis: nur bis zu dieser Einstellung (eine Szene vorab), Bild und Ton am Schluss kurz ausgeblendet
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json')))
-    teile = [f'{R}/s{s["id"]}.mp4' for s in m['shots']]
+    shots = [s for s in m['shots'] if not bis or s['id'] <= bis]
+    teile = [f'{R}/s{s["id"]}.mp4' for s in shots]
     fehlt = [t for t in teile if not os.path.exists(t)]
     if fehlt: raise SystemExit(f'fehlen: {fehlt}')
     liste = f'{R}/liste.txt'; open(liste, 'w').write(''.join(f"file '{t}'\n" for t in teile))
-    video = os.path.join(OUT, 'f1_video.mp4')
+    video = os.path.join(OUT, f'f1_video{f"_bis{bis}" if bis else ""}.mp4')
     run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), video)
-    mix = os.path.join(OUT, 'f1_mix.wav')
+    mix, blende = os.path.join(OUT, 'f1_mix.wav'), ''
+    if bis:
+        T = grenzen(m)[len(shots)] / FPS; kurz = f'{R}/mix_bis{bis}.wav'; blende = f',fade=t=out:st={T - .5:.3f}:d=.5'
+        run('ffmpeg', '-v', 'error', '-y', '-i', mix, '-t', f'{T:.3f}', '-af', f'afade=t=out:st={T - .6:.3f}:d=.6', kurz); mix = kurz
     mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
                           capture_output=True, text=True).stderr
     j = json.loads(mess[mess.rindex('{'):mess.rindex('}') + 1])
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
           f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
-    run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', mix, '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}",
+    run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', mix, '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}{blende}",
         '-af', ln, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart',
-        '-shortest', os.path.join(OUT, 'folge_f1.mp4'))
-    print('fertig: out/folge_f1.mp4')
+        '-shortest', os.path.join(OUT, f'f1_bis{bis}.mp4' if bis else 'folge_f1.mp4'))
+    print('fertig:', f'out/f1_bis{bis}.mp4' if bis else 'out/folge_f1.mp4')
 
 if __name__ == '__main__':
     a = sys.argv[1:]
@@ -572,5 +579,5 @@ if __name__ == '__main__':
         json.dump({'jobs': clips(a[2:]), 'prompts': list(BEWEGUNG.values())}, open(a[1], 'w'), ensure_ascii=False, indent=1)
         print(a[1])
     elif a[:1] == ['vorschau']: vorschau()
-    elif a[:1] == ['ende']: ende()
+    elif a[:1] == ['ende']: ende(bis=int(a[1]) if a[1:] else None)   # ende [bis_einstellung]
     else: print(__doc__)
