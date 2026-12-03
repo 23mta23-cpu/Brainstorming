@@ -563,6 +563,7 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
     schreibe(out, ziel)
 
 EINBLENDUNG = {2: 'TAG 1 · 05\\:58', 14: '06\\:20'}
+FARBE = {4: 'k03b'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
 
 def einstellungen(m=None, nur=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
@@ -592,7 +593,7 @@ def einstellungen(m=None, nur=None):
             e, key = CLIP[sid]; roh = rohclip(sid)
             if not os.path.exists(roh): print('fehlt', roh); fehler.append(sid); continue
             klein = f'{R}/{e}_k.mp4'
-            run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(key), '--n', str(n), '--klein')
+            run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(FARBE.get(sid, key)), '--n', str(n), '--klein')
             if sid == 2: umbau2(klein, n)
             if sid in KAMERA:   # Kamerabewegung mit Parallaxe und Leben im Hintergrund (FastWan bewegt bei Gesichtern beides nicht)
                 kam = f'{R}/{e}_kam.mp4'
@@ -655,8 +656,8 @@ def ende(m=None, bis=None):   # bis: nur bis zu dieser Einstellung (eine Szene v
     run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', '-r', str(FPS), video)
     mix, blende = os.path.join(OUT, 'f1_mix.wav'), ''
     if bis:
-        T = grenzen(m)[len(shots)] / FPS; kurz = f'{R}/mix_bis{bis}.wav'; blende = f',fade=t=out:st={T - .5:.3f}:d=.5'
-        run('ffmpeg', '-v', 'error', '-y', '-i', mix, '-t', f'{T:.3f}', '-af', f'afade=t=out:st={T - .6:.3f}:d=.6', kurz); mix = kurz
+        T = grenzen(m)[len(shots)] / FPS; kurz = f'{R}/mix_bis{bis}.wav'; blende = f',fade=t=out:st={T - .5:.3f}:d=0.5'
+        run('ffmpeg', '-v', 'error', '-y', '-i', mix, '-t', f'{T:.3f}', '-af', f'afade=t=out:st={T - .6:.3f}:d=0.6', kurz); mix = kurz
     mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
                           capture_output=True, text=True).stderr
     j = json.loads(mess[mess.rindex('{'):mess.rindex('}') + 1])
