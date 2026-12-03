@@ -177,7 +177,8 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
        'open and look past the camera, lips closed, he does not speak, his expression stays calm, one slow blink. '
        f'{STIL} No text, no logos.',
     8: f'Seen from behind over her shoulder: {klein(YAS)} stands at the large glass wall of a dark loft office before dawn, phone at her right ear, '
-       'her face turned away toward the city and never visible. She slowly lowers the phone. Rain drops run down the glass, car lights move along '
+       'her face turned away toward the city and never visible. She stands motionless and listens, the phone stays at her ear the whole time. '
+       'Rain drops run down the glass, car lights move along '
        f'the wet streets far below, lit office windows flicker. Slow push-in. {STIL} No text, no logos. Exactly one phone.',
     10: f'Close-up of {klein(YAS)} at her laptop in a dark loft office before dawn, lit by the cold glow of the screen; the fingertips of her right '
         'hand stay pressed against her lips, her hand covers her mouth the whole time. Her eyes stay open, slowly widen in quiet disbelief and move '
