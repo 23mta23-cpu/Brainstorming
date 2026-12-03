@@ -219,7 +219,8 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
 }
 KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, vorbeiziehende Lichter je 100 Bilder; eben = ohne Parallaxe
                # Wo FastWan schon selbst heranfährt (6: Zoom 1,054 gemessen), nur wenig Zoom dazu
-    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 4: {'zoom': .05, 'hand': .5, 'lichter': 0}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
+               # Heller Himmel hinter Hand am Bildrand (4): eben, die Tiefenmaske erfasst dünne Finger nicht, Parallaxe gäbe einen Schleier
+    2: {'zoom': .05, 'hand': .5, 'lichter': 3}, 4: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True}, 5: {'zoom': .04, 'hand': 1, 'lichter': 3},
     6: {'zoom': .02, 'hand': .3, 'lichter': 2}, 7: {'zoom': .05, 'hand': .3, 'lichter': 0}, 10: {'zoom': .04, 'hand': .3, 'lichter': 2},
     17: {'zoom': .03, 'hand': 1, 'lichter': 0}, 18: {'zoom': .05, 'hand': .5, 'lichter': 0}, 19: {'zoom': .04, 'hand': .5, 'lichter': 0},
     22: {'zoom': .05, 'hand': .5, 'lichter': 0}, 25: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True},
