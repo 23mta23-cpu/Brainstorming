@@ -52,11 +52,11 @@ def ohne_person(f, m):
     k = cv2.GaussianBlur(cv2.resize(k, (W, H), interpolation=cv2.INTER_CUBIC), (0, 0), 2)
     return np.where(loch[..., None] > 0, k, f)
 mitte = n // 2
-platte = None if FILM else ohne_person(fr[mitte], M[mitte])
+platte = None if FILM else (fr[mitte] if EBEN else ohne_person(fr[mitte], M[mitte]))
 
 # --- Leben: Lichter im Hintergrund funkeln, ein paar Lichter ziehen unten vorbei ---
 grau = cv2.cvtColor(fr[mitte], cv2.COLOR_BGR2GRAY).astype(np.float32); hg = M[mitte] < .05
-hell = ((grau > max(170, np.percentile(grau[hg], 97))) & hg).astype(np.uint8)
+hell = ((grau > max(170, np.percentile(grau[hg], 97) if hg.any() else 255)) & hg).astype(np.uint8)   # eben: kein Hintergrund
 anz, lab, st, _ = cv2.connectedComponentsWithStats(hell)
 flecken = [k for k in range(1, anz) if 2 <= st[k, cv2.CC_STAT_AREA] <= W * H // 400]
 rng.shuffle(flecken); flecken = flecken[:120]
