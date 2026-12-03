@@ -50,7 +50,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
 # 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
-CLIP = {2: ('w02e', 'k02e'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07c', 'k05c'), 8: ('w08_v1m', 'k08m'),
+CLIP = {2: ('w02f', 'k02f'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07c', 'k05c'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
@@ -97,6 +97,13 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
              'lips closed; the cold glow of the screen lights her face from the front. In the lower foreground, slightly out of focus, exactly one '
              'smartphone lies flat on the desk, screen up, lighting up with an incoming call. Behind her a dark glass wall with rain drops and soft '
              f'blurred city lights. {FOTO}{REST} No apple logo, no brand marks.'),
+    # k02f: Bildausschnitt und Licht von k10c (dort hielt FastWan das Gesicht), zweite Referenz = k10c
+    'k02f': ('yasmin', Y_REF.replace('the reference image', 'the first reference image') + ' Same place, camera angle, framing and light as the '
+             'second reference image. Close-up of her face: she sits at her laptop in a dark loft office before dawn, the cold glow of the screen '
+             'lights her face from the front. Her hands rest on the keyboard below the frame, nothing touches her face. She stares at the screen, '
+             'frozen in quiet disbelief, restrained expression, smooth forehead, eyes open looking down at the screen, not into the lens, lips '
+             'closed. At the bottom right edge, out of focus, exactly one smartphone lies flat on the desk, its screen lighting up with an incoming '
+             f'call. Dark glass wall behind her with rain drops and a few soft blurred city lights. {FOTO}{REST} No apple logo, no brand marks.', ['k10c']),
     'k05c': ('behr', f'{B_REF} Close-up, three-quarter view: he holds a smartphone to his right ear, unbothered, his cold pale blue eyes look to '
              'the side out of the window, past the camera, not into the lens, mouth closed. Warm golden sunrise light on half of his face, dark '
              f'blurred office background. {FOTO}{REST}'),
@@ -158,6 +165,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
 # Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
+# Einstellung 2: w02e verlor das Gesicht sofort (Blick nach unten, Licht von unten, Gesicht klein) -> k02f im Bildausschnitt von k10c.
 # Einstellung 5: w05 öffnete am Ende die Lippen (Bild 69–84) -> neuer Seed w05_v1, Lippen über alle 93 Bilder geschlossen.
 # Einstellung 6: w06 bleibt. Der zweite Durchlauf w06_v1 öffnete den Mund zweimal (Bild 32–40, 60–68), wirkte wie Sprechen.
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
@@ -605,7 +613,7 @@ if __name__ == '__main__':
     elif a[:1] == ['bilder']:   # bilder <auftrag.json> [schlüssel …]
         os.makedirs(R, exist_ok=True); keys = a[2:] or list(BILD)
         jobs = [{'prompt': BILD[k][1], 'out': f'{R}/{k}.png', 'w': 768, 'h': 1344, 'seed': 400 + int(''.join(c for c in k if c.isdigit())),
-                 **({'refs': [ANKER[BILD[k][0]]]} if BILD[k][0] else {})} for k in keys]
+                 **({'refs': [ANKER[BILD[k][0]]] + [kbild(r) for r in (BILD[k][2] if len(BILD[k]) > 2 else [])]} if BILD[k][0] else {})} for k in keys]
         json.dump(jobs, open(a[1], 'w'), ensure_ascii=False, indent=1); print(a[1], len(jobs), 'Bilder')
     elif a[:1] == ['einpassen']: einpassen()
     elif a[:1] == ['musik']: musik()
