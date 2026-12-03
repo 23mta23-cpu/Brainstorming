@@ -63,7 +63,10 @@ anz, lab, st, _ = cv2.connectedComponentsWithStats(hell)
 flecken = [k for k in range(1, anz) if 2 <= st[k, cv2.CC_STAT_AREA] <= opt('--punkt', W * H // 400)]
 rng.shuffle(flecken); flecken = flecken[:120]
 funkel = np.zeros((len(flecken), H, W), np.float32)
-for j, k in enumerate(flecken): funkel[j] = cv2.GaussianBlur((lab == k).astype(np.float32), (0, 0), 1.2)
+for j, k in enumerate(flecken):   # mit Rand und Lichthof: nur den Kern abzudunkeln machte große Lichter zum Ring (E6, 03.12.2026)
+    r = np.sqrt(st[k, cv2.CC_STAT_AREA] / np.pi); d = 2 * int(np.ceil(r / 2)) + 1
+    f = cv2.dilate((lab == k).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (d, d))).astype(np.float32)
+    f = cv2.GaussianBlur(f, (0, 0), max(1.2, r / 4)); funkel[j] = f / f.max()
 f_frei, f_phase = rng.uniform(.15, .6, len(flecken)), rng.uniform(0, 2 * np.pi, len(flecken))
 radien = [np.sqrt(st[k, cv2.CC_STAT_AREA] / np.pi) for k in flecken] or [3.0]
 r_typ = float(np.clip(np.percentile(radien, 75), 2, 14))
@@ -77,7 +80,7 @@ yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 def leben(bild, i):
     b = bild.astype(np.float32)
     if len(flecken):
-        g = 1 + np.tensordot(.2 * np.sin(2 * np.pi * f_frei * i / 24 + f_phase) + .08 * np.sin(2 * np.pi * 2.3 * f_frei * i / 24 + 2 * f_phase), funkel, 1)
+        g = np.clip(1 + np.tensordot(.2 * np.sin(2 * np.pi * f_frei * i / 24 + f_phase) + .08 * np.sin(2 * np.pi * 2.3 * f_frei * i / 24 + 2 * f_phase), funkel, 1), .6, 1.4)
         b = b * g[..., None]
     for t0, dauer, y, r, rad, farbe in zug:
         u = (i - t0) / dauer
