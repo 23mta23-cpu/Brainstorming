@@ -61,8 +61,9 @@ B_REF = 'The man from the reference image (Behr): same face, same silver hair co
 REST = ' Modest clothing, long sleeves. No text, no logos.'
 BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
     'k02': ('yasmin', f'{Y_REF} Medium close-up before dawn: she sits at a desk in a dark loft office and stares at her laptop in shock, her face lit '
-            'by the cold glow of the screen from the front at eye level, a warm desk lamp behind her. Next to the laptop her smartphone lights up '
-            f'with an incoming call. City lights through the glass wall behind her. {FOTO} Natural face.{REST} No brand marks on the laptop.'),
+            'by the cold glow of the screen from the front at eye level, a warm desk lamp behind her. Exactly one smartphone lies flat on the desk '
+            'to the left of the laptop, screen up, lighting up with an incoming call. The laptop is seen from the side, its plain dark lid without '
+            f'any logo. City lights through the glass wall behind her. {FOTO} Natural face.{REST} No apple logo, no brand marks.'),
     'k03': ('behr', f'{B_REF} Medium close-up, three-quarter view facing the camera: he stands at the floor-to-ceiling window of a top-floor office '
             'at sunrise and holds a smartphone to his ear, calm, a faint polite smile, mouth closed. Golden sunrise light, blurred Frankfurt '
             f'skyline behind him. {FOTO}{REST}'),
