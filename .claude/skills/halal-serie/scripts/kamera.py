@@ -56,7 +56,8 @@ platte = None if FILM else (fr[mitte] if EBEN else ohne_person(fr[mitte], M[mitt
 
 # --- Leben: Lichter im Hintergrund funkeln, ein paar Lichter ziehen unten vorbei ---
 grau = cv2.cvtColor(fr[mitte], cv2.COLOR_BGR2GRAY).astype(np.float32); hg = M[mitte] < .05
-hell = ((grau > max(170, np.percentile(grau[hg], 97) if hg.any() else 255)) & hg).astype(np.uint8)   # eben: kein Hintergrund
+umfeld = cv2.GaussianBlur(grau, (0, 0), 8)   # nur Lichtpunkte auf dunklerem Grund; Rauschen im hellen Himmel flackerte sonst als weiße Flecken
+hell = ((grau > max(170, np.percentile(grau[hg], 97) if hg.any() else 255)) & (grau > umfeld + 30) & hg).astype(np.uint8)   # eben: kein Hintergrund
 anz, lab, st, _ = cv2.connectedComponentsWithStats(hell)
 flecken = [k for k in range(1, anz) if 2 <= st[k, cv2.CC_STAT_AREA] <= W * H // 400]
 rng.shuffle(flecken); flecken = flecken[:120]
