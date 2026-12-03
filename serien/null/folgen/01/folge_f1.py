@@ -678,7 +678,7 @@ def vorschau():
     ziel = os.path.join(OUT, 'f1_vorschau.mp4')
     run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', os.path.join(OUT, 'f1_mix.wav'),
         '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}",
-        '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',
+        '-af', 'loudnorm=I=-14:TP=-2:LRA=11', '-c:v', 'libx264', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '160k',
         '-ar', '44100', '-movflags', '+faststart', '-shortest', ziel)
     print('Vorschau:', ziel)
 
@@ -696,10 +696,11 @@ def ende(m=None, bis=None):   # bis: nur bis zu dieser Einstellung (eine Szene v
     if bis:
         T = grenzen(m)[len(shots)] / FPS; kurz = f'{R}/mix_bis{bis}.wav'; blende = f',fade=t=out:st={T - .5:.3f}:d=0.5'
         run('ffmpeg', '-v', 'error', '-y', '-i', mix, '-t', f'{T:.3f}', '-af', f'afade=t=out:st={T - .6:.3f}:d=0.6', kurz); mix = kurz
-    mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'],
+    # TP -2: die AAC-Kodierung hebt Spitzen um ~0,7 dB (mit -1,5 maß die fertige Folge -0,8 dBTP, 03.12.2026)
+    mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'],
                           capture_output=True, text=True).stderr
     j = json.loads(mess[mess.rindex('{'):mess.rindex('}') + 1])
-    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+    ln = (f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
           f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
     run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', mix, '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}{blende}",
         '-af', ln, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart',

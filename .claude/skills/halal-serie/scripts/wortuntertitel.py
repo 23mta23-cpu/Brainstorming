@@ -76,8 +76,11 @@ def phrasen(woerter, akzent=(), farbe="ffe27a", max_zeichen=22):
             nxt = teile[j + 1][0][0]; ende = nxt if nxt - t[-1][1] < 0.6 else min(ende, nxt)
         for k, (s, e, w) in enumerate(t):
             bis = t[k + 1][0] if k + 1 < len(t) else ende
+            naechst = t[k + 1][0] if k + 1 < len(t) else teile[j + 1][0][0] if j + 1 < len(teile) else None
+            bis = max(bis, s + 0.08)
+            if naechst is not None: bis = min(bis, naechst)   # nie überlappen: libass schiebt sonst eine Zeile nach oben (Sprung, gesehen 03.12.2026)
             txt = " ".join((f"{{\\c&H{bgr}&}}{x}{{\\c&HFFFFFF&}}" if m == k else x) for m, (_, _, x) in enumerate(t))
-            zeilen.append(f"Dialogue: 0,{zeit(s)},{zeit(max(bis, s + 0.08))},Phrase,,0,0,0,,{txt}")
+            zeilen.append(f"Dialogue: 0,{zeit(s)},{zeit(bis)},Phrase,,0,0,0,,{txt}")
     return zeilen
 
 
@@ -115,6 +118,8 @@ if __name__ == "__main__":
         assert ",0:00:01.00,0:00:01.12," in z[2], z[2]                            # Mindestdauer 0,12 s
         z = ereignisse([(2.32, 2.32, "hab"), (2.40, 2.52, "doch")])
         assert ",0:00:02.32,0:00:02.40," in z[0], z[0]                            # keine Überlappung
+        z = phrasen([(0.0, .2, "Was"), (.25, .4, "machst"), (.45, .5, "du"), (.5, .54, "in"), (.56, .7, "seinem"), (.75, 1.0, "Zimmer?")])
+        assert ",0:00:00.45,0:00:00.50," in z[2] and ",0:00:00.50,0:00:00.56," in z[3], z[2:4]   # Mindestdauer ragt nie ins nächste Wort
         print("ok")
     else:
         main()
