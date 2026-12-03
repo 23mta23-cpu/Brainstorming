@@ -50,7 +50,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 3 Behr von hinten | 4 Behr hört Yasmin | 5, 6 Yasmin hört Behr | 7 Behr hört Yasmin | 8 Yasmin von hinten | 10 Hand vor dem Mund (Flüstern)
 # 11 Yasmin hört die Mailbox | 12 Yasmin von hinten | 17, 19 Yasmin hört Selma | 18, 22 Selma hört Yasmin | 20 Yasmin von hinten
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
-CLIP = {2: ('w02', 'k02'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05', 'k04c'), 6: ('w06', 'k07'), 7: ('w07', 'k05'), 8: ('w08_v1', 'k08'),
+CLIP = {2: ('w02', 'k02'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05', 'k04c'), 6: ('w06', 'k07'), 7: ('w07', 'k05'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17', 'k18'),
         18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
@@ -147,6 +147,7 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
 # k02: „in shock“ ergab eine Grimasse, FLUX-Bearbeitung half nicht -> neu erzeugt mit ruhigem Prompt (Seed 422, ohne Laptop-Logo).
 # Fassung 3: k03b Flugzeug wegretuschiert (flog frontal aufs Hochhaus zu); k03b und k04c gespiegelt, damit das Telefon wie in den
 # Nachbar-Einstellungen am rechten Ohr ist (FLUX hält sich nicht an „right ear“).
+# Einstellung 8 (von hinten): Clip w08_v1 und k08 gespiegelt (w08_v1m, k08m), dort war es das linke Ohr.
 ANKER = {f: os.path.join(HIER, f'../../figuren/{f}_anker_real.jpg') for f in ('yasmin', 'selma', 'behr')}
 
 # Bewegungs-Prompts für FastWan: Figur, Handlung, Kamera, Stil (realistisch).
