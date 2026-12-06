@@ -6,6 +6,7 @@
 #   python -I kamera.py in.mp4 out.mp4 [--zoom 0.05] [--seite 0] [--hand 1] [--lichter 1] [--film] [--seed 1] [--bogen pruef.png]
 #   --zoom: Zoom des Vordergrunds über den Clip (negativ = Rückfahrt); Hintergrund 40 % davon
 #   --seite: seitliche Fahrt des Vordergrunds in Bildbreiten (Hintergrund 30 % davon); --hand: Stärke der Handkamera (0 = Stativ)
+#   --lampe: Deckenlampe im Hintergrund setzt kurz aus (Flur); --blaetter: unscharfe Astschatten im Wind auf hellem Fenster (Regie 06.12.2026)
 #   --lichter: Zahl der vorbeiziehenden Lichter je 100 Bilder (0 = keine); --film: Hintergrund je Bild statt Platte (wenn das Video ihn bewegt)
 #   --eben: ohne Parallaxe, beide Ebenen gleiche Bewegung (Großaufnahmen, dünne Finger vor hellem Himmel); Leben im Hintergrund bleibt
 #   --punkt: größte Fläche eines funkelnden Lichts in Pixeln (Vorgabe Breite*Höhe/400). Bei Sonne oder Spiegelung im Bild klein halten (40):
@@ -77,8 +78,28 @@ for _ in range(int(round(LICHTER * n / 100))):
     zug.append((rng.uniform(-.3, .9) * n, rng.uniform(.8, 1.6) * n, float(rng.choice(y_unten)), rng.choice([-1, 1]),
                 r_typ * rng.uniform(.7, 1.2), farben[rng.integers(len(farben))] * rng.uniform(.6, .9)))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+# --lampe: die hellste Stelle im oberen Drittel des Hintergrunds (Deckenlampe) setzt kurz aus wie eine alte Birne, ihr Lichthof auf den
+#          Wänden mit. Meist ruhig, alle 1–1,5 s ein Aussetzer von 2–4 Bildern. Nur wenn die Lampe im Bild ist (sonst flackert das Fenster)
+lampe, fl = None, np.ones(n, np.float32)
+oben = hg.copy(); oben[H // 3:] = False
+if '--lampe' in a and oben.any():
+    y0, x0 = np.unravel_index(np.argmax(np.where(oben, cv2.GaussianBlur(grau, (0, 0), 4), 0)), grau.shape)
+    lampe = np.exp(-((xx - x0) ** 2 + (yy - y0) ** 2) / (2 * (W * .3) ** 2))
+    i = int(rng.integers(8, 20))
+    while i < n:
+        fl[i:i + int(rng.integers(2, 5))] = rng.uniform(.55, .8); i += int(rng.integers(24, 38))
+# --blaetter: helle Flächen im Hintergrund (Fenster) bekommen weiche, wandernde Schatten wie unscharfe Äste im Wind vor dem Fenster
+blatt = None
+if '--blaetter' in a and hg.any():
+    blatt = cv2.GaussianBlur((np.clip((cv2.GaussianBlur(grau, (0, 0), 6) - np.percentile(grau[hg], 80)) / 25, 0, 1) * hg).astype(np.float32), (0, 0), 6)
+    flecke = cv2.GaussianBlur(cv2.resize(rng.random((H // 40 + 6, W // 40 + 6)).astype(np.float32), (W + 160, H + 160), interpolation=cv2.INTER_CUBIC), (0, 0), 14)
+    flecke = np.clip((flecke - flecke.mean()) / (3 * flecke.std() + 1e-6) + .5, 0, 1)
 def leben(bild, i):
     b = bild.astype(np.float32)
+    if lampe is not None: b *= (1 + (fl[i] - 1) * lampe)[..., None]
+    if blatt is not None:   # Wind: langsames Pendeln plus kleines Zittern, verschiebt das Fleckenmuster
+        t = i / 24; dx = int(80 + 45 * np.sin(2 * np.pi * .3 * t) + 10 * np.sin(2 * np.pi * 1.1 * t + 1)); dy = int(80 + 15 * np.sin(2 * np.pi * .45 * t + 2))
+        b *= (1 - .3 * blatt * flecke[dy:dy + H, dx:dx + W])[..., None]
     if len(flecken):
         g = np.clip(1 + np.tensordot(.2 * np.sin(2 * np.pi * f_frei * i / 24 + f_phase) + .08 * np.sin(2 * np.pi * 2.3 * f_frei * i / 24 + 2 * f_phase), funkel, 1), .6, 1.4)
         b = b * g[..., None]
@@ -112,4 +133,5 @@ for i in range(n):
     if BOGEN and i in (0, n - 1): cv2.imwrite(BOGEN.replace('.png', f'_{i}.png'), np.hstack([fr[i], (np.repeat(M[i][..., None], 3, 2) * 255).astype(np.uint8), (v * m + b * (1 - m)).astype(np.uint8)]))
 ff.release()
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out + '.tmp.mp4', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', out], check=True); os.remove(out + '.tmp.mp4')
-print(f'{out}: {n} Bilder, Schwelle {schwelle:.2f}, {len(flecken)} Lichter funkeln, {len(zug)} ziehen vorbei, Zoom {ZOOM:+.3f}, Seite {SEITE:+.3f}')
+print(f'{out}: {n} Bilder, Schwelle {schwelle:.2f}, {len(flecken)} Lichter funkeln, Lampe {int((fl < 1).sum())} Bilder aus, '
+      f'{len(zug)} ziehen vorbei, Zoom {ZOOM:+.3f}, Seite {SEITE:+.3f}')
