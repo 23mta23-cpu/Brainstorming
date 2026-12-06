@@ -591,27 +591,58 @@ def nasenring_weg(datei, fenster=(335, 385, 235, 290)):
     m[y0:y1, x0:x1] = cv2.dilate((lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     schreibe([cv2.inpaint(f, m, 5, cv2.INPAINT_TELEA) for f in fr], datei); print('nasenring_weg:', int(m.sum()), 'Pixel übermalt')
 
-def terminal_einsetzen(datei, mitte=(525, 1240), suche=260):
+def augen_entfaerben(datei, r=14):
+    """E20 (w20_v2, F16, 06.12.2026): Selmas bildlinkes Auge ist blau-violett (73–257 Pixel je Bild), das andere braun. Bibel: pale grey-green eyes.
+    Je Bild YuNet-Augenpunkte, im Fenster ±r alles Bläuliche (Lab b* < 122, auch Violett) in a*/b* auf Grau-Grün ziehen, Helligkeit bleibt.
+    (Erster Versuch HSV-Entsättigung: Fleck nur halb weg, dunkle Pixel haben in HSV keinen stabilen Farbton.)"""
+    import cv2
+    det = cv2.FaceDetectorYN.create(SP + '/models/yunet/face_detection_yunet_2023mar.onnx', '', (1080, 1920), .5)
+    c = cv2.VideoCapture(datei); fr = []; d = None
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        _, n = det.detect(f); d = n[np.argmax(n[:, 2] * n[:, 3])] if n is not None else d   # ohne Treffer: Augen vom Bild davor
+        for ex, ey in (d[4:6], d[6:8]):
+            x0, y0 = int(ex) - r, int(ey) - r; w = f[y0:y0 + 2 * r, x0:x0 + 2 * r]; lab = cv2.cvtColor(w, cv2.COLOR_BGR2LAB).astype(np.float32)
+            m = (lab[..., 2] < 122).astype(np.uint8)   # Haut ist gelblich (b* > 128), das braune Auge auch
+            m = np.clip(cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.5) * 1.5, 0, 1)[..., None]
+            lab[..., 1:] = lab[..., 1:] * (1 - m) + np.float32([126, 131]) * m   # grau-grün
+            w[:] = (w * (1 - m) + cv2.cvtColor(lab.astype(np.uint8), cv2.COLOR_LAB2BGR) * m).astype(np.uint8)   # nur dort ändern: kein Rundungsquadrat
+        fr.append(f)
+    schreibe(fr, datei); print('augen_entfaerben:', len(fr), 'Bilder')
+
+def terminal_einsetzen(datei, ecken0=((393.2, 1123.0), (779.9, 1182.0), (712.9, 1486.8), (316.1, 1398.8))):
     """E20 (w20_v2): FastWan löscht die 1–2 px hohe Terminal-Schrift aus k20, der Bildschirm wird schwarz im hellen Rahmen (06.12.2026).
-    Je Bild der fertigen Einstellung (1080x1920, nach kamera.py) die dunkle Fläche um `mitte` messen, Ecken über 5 Bilder per Median glätten,
-    terminal_1.png scharf einsetzen (scripts/schirm_einsetzen.py). Der Bildschirm leuchtet selbst und dimmt nicht mit der Flurlampe."""
+    ecken0 (ol, or, ur, ul): Innenkante des weißen Rahmens in Bild 0 der fertigen Einstellung (1080x1920), je Kante eine Gerade durch
+    Helligkeitsprofile. ul liegt hinter Yasmins Mantel (Schnitt der linken und unteren Kante). Neuer Clip = neu messen.
+    Je Bild affine ECC-Ausrichtung auf Bild 0, nur Laptop-Pixel ohne warme (Mantel, Hand), Ecken mitgeführt. Gegenprobe an den drei sichtbaren
+    Kanten: im Mittel 0,8 px, höchstens 2,7 px; das Insert ist 1 % größer. Dann terminal_1.png scharf einsetzen (scripts/schirm_einsetzen.py).
+    Der Bildschirm leuchtet selbst und dimmt nicht mit der Flurlampe. Verworfen: dunkle Fläche je Bild, lief links in den Mantel und unten
+    unter die Scharnierkante."""
     import cv2; sys.path.insert(0, SCR); import schirm_einsetzen as se
     c = cv2.VideoCapture(datei); fr = []
     while True:
         ok, f = c.read()
         if not ok: break
         fr.append(f)
-    x, y = mitte; x0, y0 = x - suche, y - suche; Q = []
-    for f in fr:
-        v = cv2.cvtColor(f[y0:y + suche, x0:x + suche], cv2.COLOR_BGR2HSV)[..., 2]
-        _, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((v < 60).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)))
-        i = lab[suche, suche] or 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))   # Fläche unter der erwarteten Mitte, sonst die größte
-        Q.append(se.ecken((lab == i).astype(np.uint8)) + (x0, y0))
-    Q = np.array(Q); roh = Q.copy()
-    Q = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(Q, ((2, 2), (0, 0), (0, 0)), mode='edge'), 5, axis=0), axis=-1)
+    E0 = np.float32(ecken0); x0, y0 = (E0.min(0) - 40).astype(int).clip(0); x1, y1 = (E0.max(0) + 40).astype(int)
+    roi = lambda f, code: cv2.cvtColor(f[y0:y1, x0:x1], code)
+    m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillConvexPoly(m, np.round(E0 - (x0, y0)).astype(np.int32), 1)
+    m = cv2.dilate(m, np.ones((31, 31), np.uint8))   # Rahmen mit drin
+    warm = np.any([(h[..., 0] < 25) & (h[..., 1] > 45) & (h[..., 2] > 70) for h in (roi(f, cv2.COLOR_BGR2HSV) for f in fr)], 0)
+    m[cv2.dilate(warm.astype(np.uint8), np.ones((11, 11), np.uint8)) > 0] = 0
+    I = roi(fr[0], cv2.COLOR_BGR2GRAY).astype(np.float32); W = np.eye(2, 3, dtype=np.float32); Q = []
+    for f in fr:   # Vorlage = dieses Bild, Eingabe = Bild 0 mit Maske: W bildet dieses Bild auf Bild 0 ab
+        r, W = cv2.findTransformECC(roi(f, cv2.COLOR_BGR2GRAY).astype(np.float32), I, W, cv2.MOTION_AFFINE,
+                                    (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-7), m, 5)
+        assert r > .9, f'ECC verliert den Laptop (Korrelation {r:.3f})'
+        Q.append(cv2.perspectiveTransform(np.float32(E0 - (x0, y0))[None], np.linalg.inv(np.vstack([W, [0, 0, 1]])))[0] + (x0, y0))
+    def vorne(f):   # Schirm und sein blauer Rand haben kein Rot (R ≤ 5): alles mit Rot liegt davor (Mantel, Daumen, weißer Rahmen)
+        r, b = f[..., 2].astype(np.float32), f[..., 0].astype(np.float32)   # (Warm-Schwelle aus HSV zerfranste den dunklen Mantel, Daumen ist kaum gesättigt)
+        return cv2.GaussianBlur(np.maximum(np.clip((r - 6) / 54, 0, 1), np.clip((r - b - 20) / 30, 0, 1)), (0, 0), .7)
     x, y, w, h = se.TERMINAL; t = cv2.imread(INS + 'terminal_1.png')[y:y + h, x:x + w]
-    schreibe([se.einsetzen(f, t, q, 1.2, 1.01) for f, q in zip(fr, Q)], datei)
-    print('terminal_einsetzen:', len(fr), 'Bilder, Ecke Bild 0', np.round(Q[0], 1).tolist(), 'Ausreißer bis', round(float(np.abs(roh - Q).max()), 1), 'px')
+    schreibe([se.einsetzen(f, t, q, 1.2, 1.01, vorne(f)) for f, q in zip(fr, Q)], datei)
+    print('terminal_einsetzen:', len(fr), 'Bilder, Ecke ol Bild 0 / letztes', np.round(Q[0][0], 1).tolist(), np.round(Q[-1][0], 1).tolist())
 
 def zeitlupe(datei, n, von, bis):
     """Bilder von..bis (nach angleichen) per optischem Fluss (DIS, vor- und rückwärts) auf n Bilder gedehnt, statt linear zu überblenden.
@@ -705,7 +736,7 @@ def einstellungen(m=None, nur=None):
                     *[x for k, v in KAMERA[sid].items() for x in ((f'--{k}',) if v is True else (f'--{k}', str(v)))])
                 klein = kam
             run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel, '--mischen', '.5')   # Real-ESRGAN x4, halb mit Lanczos gemischt (Haut sonst wachsartig)
-            if sid == 20: terminal_einsetzen(ziel)   # nach dem Hochrechnen: Schrift bleibt scharf
+            if sid == 20: augen_entfaerben(ziel); terminal_einsetzen(ziel)   # nach dem Hochrechnen: Schrift bleibt scharf, Augen in Endgröße
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"

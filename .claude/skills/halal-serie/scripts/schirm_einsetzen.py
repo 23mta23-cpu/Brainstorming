@@ -20,16 +20,22 @@ def ecken(maske):
         t = np.linalg.solve(np.array([[vx1, -vx2], [vy1, -vy2]]), np.array([x2 - x1, y2 - y1]))[0]; return x1 + t * vx1, y1 + t * vy1
     return np.float32([schnitt(lin[(j - 1) % 4], lin[j]) for j in range(4)])   # Ecke j = Schnitt der Seiten davor und danach
 
-def einsetzen(b, t, quad, sigma, gross=1.006):
-    """Insert t (BGR) in das Viereck quad von b; etwas größer, damit der Saum innen am Rahmen verschwindet. Warme Pixel bleiben vorne."""
+def einsetzen(b, t, quad, sigma, gross=1.006, vorne=None):
+    """Insert t (BGR) in das Viereck quad von b; etwas größer, damit der Saum innen am Rahmen verschwindet.
+    vorne: Deckkraft dessen, was vor dem Bildschirm liegt (0..1: Hand, Mantel), Standard: warme Pixel. An weichen Kanten wird der alte
+    Bildschirm herausgerechnet (b = a·Vordergrund + (1−a)·Schirm), nicht überblendet: so bleibt die Unschärfe des Vordergrunds erhalten."""
     H, W = b.shape[:2]; h, w = t.shape[:2]; mitte = quad.mean(0); quad = mitte + (quad - mitte) * gross
     M = cv2.getPerspectiveTransform(np.float32([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]]), np.float32(quad))
-    bild = cv2.GaussianBlur(cv2.warpPerspective(t, M, (W, H), flags=cv2.INTER_AREA), (0, 0), sigma)
-    mk = cv2.warpPerspective(np.full((h, w), 255, np.uint8), M, (W, H)).astype(np.float32) / 255
-    hsv = cv2.cvtColor(b, cv2.COLOR_BGR2HSV)
-    warm = cv2.GaussianBlur(cv2.dilate(((hsv[..., 0] < 25) & (hsv[..., 1] > 45) & (hsv[..., 2] > 70)).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 1.5)
-    a = (cv2.GaussianBlur(mk, (0, 0), sigma * .8) * (1 - warm))[..., None]
-    return (b * (1 - a) + bild * a).astype(np.uint8)
+    bild = cv2.GaussianBlur(cv2.warpPerspective(t, M, (W, H), flags=cv2.INTER_AREA), (0, 0), sigma).astype(np.float32)
+    mk = cv2.GaussianBlur(cv2.warpPerspective(np.full((h, w), 255, np.uint8), M, (W, H)).astype(np.float32) / 255, (0, 0), sigma * .8)[..., None]
+    if vorne is None:
+        hsv = cv2.cvtColor(b, cv2.COLOR_BGR2HSV)
+        vorne = cv2.GaussianBlur(cv2.dilate(((hsv[..., 0] < 25) & (hsv[..., 1] > 45) & (hsv[..., 2] > 70)).astype(np.float32), np.ones((3, 3), np.uint8)), (0, 0), 1.5)
+    a = vorne[..., None]; bf = b.astype(np.float32); frei = (mk[..., 0] > .99) & (vorne < .01)
+    schirm = np.median(bf[frei], 0) if frei.any() else np.zeros(3, np.float32)   # Farbe des alten Bildschirms
+    k = np.clip(a / .1, 0, 1)   # wo nichts davor liegt, ganz ersetzen (Rand-Farbsäume des alten Schirms verschwinden)
+    neu = (1 - k) * bild + k * (bf + (1 - a) * (bild - schirm))
+    return np.clip(bf * (1 - mk) + mk * neu, 0, 255).astype(np.uint8)
 
 def hell_flaeche(b, ab=.55):
     """Größte helle, graue Fläche unterhalb von ab·Höhe (Bildschirm eines gehaltenen Laptops mit weißer Seite)."""
@@ -43,6 +49,10 @@ if __name__ == '__main__':
         g = np.full((1344, 768, 3), 90, np.uint8); cv2.fillConvexPoly(g, soll.astype(np.int32), (250, 250, 250))
         ist = ecken(hell_flaeche(g)); assert np.abs(ist - soll).max() < 2, (ist, soll)
         z = einsetzen(g, np.full((40, 60, 3), 30, np.uint8), ist, 1); assert z[900, 370].max() < 60 and z[700, 100].max() == 90
+        # weiche Kante vor schwarzem Schirm: Ergebnis = a·Vordergrund + (1−a)·Insert, nicht dunkler
+        a = np.tile(np.linspace(0, 1, 768, dtype=np.float32), (1344, 1)); F, S, T = np.float32([5, 50, 80]), np.float32([0, 9, 0]), np.float32([40, 200, 40])
+        z = einsetzen((a[..., None] * F + (1 - a[..., None]) * S).astype(np.uint8), np.full((40, 60, 3), T, np.uint8), np.float32([[200, 600], [700, 600], [700, 900], [200, 900]]), 1, 1, a)
+        soll = a[750, 250:650, None] * F + (1 - a[750, 250:650, None]) * T; assert np.abs(z[750, 250:650] - soll).max() < 6, np.abs(z[750, 250:650] - soll).max()
         print('Selbsttest ok'); sys.exit()
     src, ins, ziel = sys.argv[1:4]; sigma = float(sys.argv[4]) if len(sys.argv) > 4 and not sys.argv[4].startswith('--') else 1.4
     b = cv2.imread(src); x0, y0, w, h = TERMINAL
