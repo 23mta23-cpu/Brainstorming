@@ -112,6 +112,8 @@ Vorrang: Entscheidungen des Nutzers und `halal-richtlinie.md` > dieser Skill > R
   - `kamera.py --lampe`: die Deckenlampe setzt kurz aus.
   - `kamera.py --blaetter`: unscharfe Astschatten im Wind auf einem hellen Fenster.
   - Nur dort, wo die Lampe oder das Fenster im Bild ist; vorher an einem Bildpaar prüfen.
+- **Ort hinter der Figur:** Der Schlüsselbild-Prompt beschreibt, was die Kamera hinter der Figur sieht, nicht den Raum, in dem die Kamera steht. E20 („Student room with plain walls“) stellte Selma vor eine Zimmerwand statt in den Flur aus E18, E21 und E22 (F7, 06.12.2026). Referenzbild ist das Schlüsselbild, das den Ort schon zeigt.
+- **Schnittbogen vor jeder Abgabe:** `scripts/schnittbogen.py` auf die fertige Folge. Einzelne Clips verraten keine Ortswechsel; E20 fiel erst im Bogen auf.
 - **Spiegeln** (`SPIEGELN` in `folge_f1.py`) ist die billigste Reparatur für Blickachse und Telefonohr. Alle Nahaufnahmen aus demselben Schlüsselbild gemeinsam spiegeln, sonst wechseln Tür und Fenster die Seite.
 - **Bezahlte Modelle** in den Adaptern (Runway, Veo, Kling usw.) werden nur auf ausdrücklichen Wunsch des Nutzers genutzt.
 
