@@ -105,6 +105,14 @@ Vorrang: Entscheidungen des Nutzers und `halal-richtlinie.md` > dieser Skill > R
 - **Genre:** Psychothriller in Familiendrama-Hülle. Format: Social Vertical. Das Format setzt 9:16, die Schutzzonen (oben ~12 %, unten ~20 %) und die Untergrenze für die Schnittlänge (0,7 s). Keine Stil-Linse, solange der Nutzer keinen Regisseur nennt.
 - **Achse:** Pro Szene die 180°-Linie festlegen, danach Blickrichtung und Bildseite in jedem Schlüsselbild-Prompt ausdrücklich nennen. Ein Blickachsenfehler wiegt schwerer als ein Hintergrund, der sich über einen Zwischenschnitt hinweg ändert (F7, L6).
 - **Identität:** Jede Figur bekommt einen Identitäts-String nach `references/continuity-bible.md` (30–50 Wörter, ein Prüfmerkmal, Kleidung zuletzt). Er steht in `serien/<serie>/bibel.md` und wird wörtlich in jeden Prompt kopiert.
+  - In Skripten nie abtippen, sondern aus der Bibel lesen (wie `ID` in `folge_f1.py`).
+  - Referenzbild für ein neues Schlüsselbild ist das Gesicht, das schon im Film zu sehen ist, nicht der alte Anker.
+  - Gefühle als Verhalten schreiben („gaze lowered, lips pressed together, forehead smooth“). „fear and guilt“ in Extremnah ergab eine ältere, fremde Selma (F1, 06.12.2026).
+- **Leben im Hintergrund in Innenräumen** (FastWan bewegt dort nichts):
+  - `kamera.py --lampe`: die Deckenlampe setzt kurz aus.
+  - `kamera.py --blaetter`: unscharfe Astschatten im Wind auf einem hellen Fenster.
+  - Nur dort, wo die Lampe oder das Fenster im Bild ist; vorher an einem Bildpaar prüfen.
+- **Spiegeln** (`SPIEGELN` in `folge_f1.py`) ist die billigste Reparatur für Blickachse und Telefonohr. Alle Nahaufnahmen aus demselben Schlüsselbild gemeinsam spiegeln, sonst wechseln Tür und Fenster die Seite.
 - **Bezahlte Modelle** in den Adaptern (Runway, Veo, Kling usw.) werden nur auf ausdrücklichen Wunsch des Nutzers genutzt.
 
 ## Ordnerstruktur pro Serie

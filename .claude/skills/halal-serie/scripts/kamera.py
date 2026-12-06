@@ -133,5 +133,6 @@ for i in range(n):
     if BOGEN and i in (0, n - 1): cv2.imwrite(BOGEN.replace('.png', f'_{i}.png'), np.hstack([fr[i], (np.repeat(M[i][..., None], 3, 2) * 255).astype(np.uint8), (v * m + b * (1 - m)).astype(np.uint8)]))
 ff.release()
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out + '.tmp.mp4', '-c:v', 'libx264', '-crf', '14', '-pix_fmt', 'yuv420p', out], check=True); os.remove(out + '.tmp.mp4')
-print(f'{out}: {n} Bilder, Schwelle {schwelle:.2f}, {len(flecken)} Lichter funkeln, Lampe {int((fl < 1).sum())} Bilder aus, '
+lage = f' bei x={x0} y={y0}' if lampe is not None else ''
+print(f'{out}: {n} Bilder, Schwelle {schwelle:.2f}, {len(flecken)} Lichter funkeln, Lampe {int((fl < 1).sum())} Bilder aus{lage}, '
       f'{len(zug)} ziehen vorbei, Zoom {ZOOM:+.3f}, Seite {SEITE:+.3f}')

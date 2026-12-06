@@ -25,15 +25,15 @@ Regie-Durchgang über Fassung 3 (67,3 s) mit dem Skill `cinematic-director`. Pro
 ## Achse Szene 3 (Wohnung)
 
 - Yasmin steht im Zimmer links, Selma in der Tür rechts. So zeigt es E20 (über die Schulter).
-- Yasmin schaut in Nahaufnahmen nach rechts (E17, E19).
+- Yasmin dreht sich in E17 nach rechts zu Selmas Stimme und schaut in E19 nach rechts. Beide Nahaufnahmen sind gespiegelt aus k18.
 - Selma schaut zur Kamera oder leicht nach links (E18, E22).
-- Die braune Tür steht hinter Yasmin links (E17, E19).
+- Hinter Yasmin (E17, E19): Fenster links, braune Tür rechts.
 
 ## QC-Befunde und Entscheidungen
 
 | Code | Einstellung | Befund | Entscheidung | Stand |
 |---|---|---|---|---|
-| F7 | 17 → 19 | Blick über die Achse: E19 schaute nach links, E17 und E20 sagen rechts. Tür in E19 auf der falschen Seite | E19 gespiegelt (Schnitt, keine Neuberechnung). Behebt Blick und Tür | erledigt, geprüft |
+| F7 | 17, 19 → 20 | Blick über die Achse: in E17 dreht Yasmin den Kopf nach links, in E19 schaut sie nach links, E20 stellt Selma aber rechts von ihr hin | E17 und E19 gespiegelt (Schnitt, keine Neuberechnung). Nur E19 zu spiegeln hätte Tür und Fenster zwischen E17 und E19 vertauscht | erledigt |
 | F12 | 22 → 23 | Lichtsprung: warmer Flur in E22, kalt-grüner Flur in E23 | E23 nur in der Lichtfarbe an k17 angeglichen, Helligkeit bleibt (`--nur-farbe`) | erledigt, geprüft |
 | F1 (Blocker) | 25 | Selma hat ein anderes, älteres Gesicht. Ursache: „fear and guilt“ in Extremnah, Anker statt Bildschirm-Gesicht als Referenz | Neues Schlüsselbild k25: Referenz k19, Identitäts-String, Verhalten statt Gefühl, Nahaufnahme statt Extremnah | in Arbeit |
 | F2 | 18 | Selma ist eine Pose ohne Reaktion auf Yasmins Frage | Neuer Clip: Blick kurz zu Boden und zurück. Höchstens 2 Versuche, sonst bleibt E18 | in Arbeit |
@@ -42,4 +42,4 @@ Regie-Durchgang über Fassung 3 (67,3 s) mit dem Skill `cinematic-director`. Pro
 **Bewusst gelassen:**
 - **Szene 1, Telefon:** Blickrichtungen im Telefonat bleiben. Ein Spiegeln würde das Telefon in Nachbar-Einstellungen ans andere Ohr setzen.
 - **Yasmins Identität:** hält (E5, E11, E17, E19).
-- **Meine frühere Empfehlung „E17/E19 so lassen“ war falsch.** Nach der Achsenregel des Skills ist ein Blickfehler zwischen direkt aufeinanderfolgenden Einstellungen schwerer als ein Hintergrundwechsel über einen Zwischenschnitt (F7, L6).
+- **Meine frühere Empfehlung „E17/E19 so lassen“ war falsch.** E19 schneidet direkt auf E20. Ein Blickfehler zwischen direkt aufeinanderfolgenden Einstellungen wiegt nach der Achsenregel des Skills schwerer als alles, was nur über einen Zwischenschnitt auseinanderliegt (F7, L6). Spiegeln kostet keine Neuberechnung.
