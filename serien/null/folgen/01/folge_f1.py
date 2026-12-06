@@ -180,7 +180,9 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             f'in soft shadow. {FOTO}{REST}'),
 }
 # Von Hand nachbearbeitet (02./03.12.2026): k04 Laptop-Logo übermalt; k17 = k19 voll, k19 = Ausschnitt daraus (gleicher Flur in 17/19/21);
-# k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k14 Firmenschild auf dem Hochhaus übermalt.
+# k20 (06.12.2026): FLUX-Kandidat Seed 420 (k20_420.png), Bildschirm = inserts/terminal_1.png per scripts/schirm_einsetzen.py, Ecken an den
+#   Rahmenlinien gemessen: --ecken 280.5,784 511.5,820 466.5,986.5 235.5,936.5 (unten links hinter Yasmins Schulter, aus den Kanten errechnet).
+# k14 Firmenschild auf dem Hochhaus übermalt.
 # k02: „in shock“ ergab eine Grimasse, FLUX-Bearbeitung half nicht -> neu erzeugt mit ruhigem Prompt (Seed 422, ohne Laptop-Logo).
 # Fassung 3: k02 war halbnah, FastWan veränderte das kleine Gesicht in zwei Durchläufen (älter, runder) -> k02e als echte Nahaufnahme.
 # k05 („facing the camera“): Behr sah in zwei Durchläufen immer wieder in die Linse -> k05c mit Blick zum Fenster.
