@@ -54,7 +54,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
 CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07t', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17_v1', 'k18'),
-        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
+        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20_v1', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
 # Schlüsselbilder (FLUX.2 klein) im realistischen Film-Look; Anker je Figur als Referenz (serien/null/figuren/*_anker_real.jpg)
@@ -160,9 +160,13 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
     'k19': ('selma', f'{S_REF} Close-up in the doorway, behind her a narrow apartment hallway with a coat rack lit by a warm ceiling lamp (no bed, no '
             'bedroom): she looks calmly at someone in front of her, '
             f'perfectly composed, too calm, mouth closed. Cool daylight on her face. {FOTO} Dignified, early fifties, no sadness. No other people.{REST}'),
-    'k20': ('selma', 'Over-the-shoulder shot from behind a young woman with dark hair in a low bun and a camel wool coat, out of focus in the '
-            f'foreground: she holds an open laptop in front of her, facing her mother. {S_REF} She stands in the doorway and looks at the '
-            f'screen, composed, mouth closed. Student room with plain walls, early morning light. {FOTO}{REST} Nothing readable on the screen.'),
+    # Regie 06.12.2026 (F7): Kamera steht im Zimmer und schaut hinaus, hinter Selma also der Flur aus E18/E21/E22, keine Zimmerwand. Referenz k17 = Selma im Flur
+    'k20': ('k17', f'The woman from the reference image: same face, same eyes, same black hijab. {ID["SELMA"]}. Over-the-shoulder shot from inside a '
+            'bright student bedroom toward its open white door: in the left foreground, out of focus and seen from behind, a young woman with dark '
+            'brown hair in a low bun and a camel wool coat holds an open plain silver laptop in front of her, its screen facing the camera and showing '
+            'a plain white page. In the open doorway on the right stands the older woman, facing the young woman, composed, mouth closed. Behind her '
+            'the same narrow apartment hallway as in the reference image recedes into depth: cream walls, dark wooden door frames, a warm ceiling '
+            f'lamp, soft early morning light. {FOTO}{REST}'),
     'k21': ('selma', 'Extreme close-up of the hand of the woman from the reference image, in the sleeve of her dark-green wool coat, gripping a '
             'small key ring so tightly that the knuckles turn pale; behind it, out of focus, a narrow apartment hallway lit by a warm ceiling lamp. '
             f'Early morning. Only the hand and sleeve are visible, no face. {FOTO}{REST}'),
@@ -252,8 +256,9 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
         'she does not speak; her eyes stay open and search her mother\'s face beside the camera, one slow breath, one slow blink. '
         f'{STIL} No text.',
     20: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop still in front of '
-        f'her, its screen toward the camera; {klein(SEL)} stands in a doorway facing her. The older woman looks at her, composed, her lips closed '
-        f'the whole time, and blinks once. The laptop does not move. Static camera. {STIL} No text, no logos.',
+        f'her, its screen toward the camera; in the open doorway stands {ID["SELMA"]}, with the narrow apartment hallway behind her: cream walls, '
+        f'dark wooden door frames and a warm ceiling lamp. The older woman looks at her, composed, her lips closed the whole time, and blinks once. '
+        f'The laptop does not move. Static camera. {STIL} No text, no logos.',
     21: 'Extreme close-up of a woman\'s hand in the sleeve of a dark-green wool coat, slowly closing tighter around a small key ring until the knuckles '
         'turn pale. Behind it, out of focus, a narrow apartment hallway with a warm ceiling lamp. Slow push-in. Photorealistic cinematic film, '
         'natural skin texture. No text, no logos.',
@@ -732,11 +737,11 @@ def ende(m=None, bis=None):   # bis: nur bis zu dieser Einstellung (eine Szene v
     if bis:
         T = grenzen(m)[len(shots)] / FPS; kurz = f'{R}/mix_bis{bis}.wav'; blende = f',fade=t=out:st={T - .5:.3f}:d=0.5'
         run('ffmpeg', '-v', 'error', '-y', '-i', mix, '-t', f'{T:.3f}', '-af', f'afade=t=out:st={T - .6:.3f}:d=0.6', kurz); mix = kurz
-    # TP -2: die AAC-Kodierung hebt Spitzen um ~0,7 dB (mit -1,5 maß die fertige Folge -0,8 dBTP, 03.12.2026)
-    mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-2:LRA=11:print_format=json', '-f', 'null', '-'],
+    # TP -2,3: die AAC-Kodierung hebt Spitzen um ~0,6–0,7 dB (mit -1,5 maß die fertige Folge -0,8 dBTP, 03.12.; mit -2 noch -1,4 dBTP, 06.12.2026)
+    mess = subprocess.run(['ffmpeg', '-hide_banner', '-i', mix, '-af', 'loudnorm=I=-14:TP=-2.3:LRA=11:print_format=json', '-f', 'null', '-'],
                           capture_output=True, text=True).stderr
     j = json.loads(mess[mess.rindex('{'):mess.rindex('}') + 1])
-    ln = (f"loudnorm=I=-14:TP=-2:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
+    ln = (f"loudnorm=I=-14:TP=-2.3:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:measured_LRA={j['input_lra']}:"
           f"measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
     run('ffmpeg', '-v', 'error', '-y', '-i', video, '-i', mix, '-vf', f"subtitles={os.path.join(OUT, 'f1_untertitel.ass')}:fontsdir={os.path.join(SKILL, 'assets/fonts')}{blende}",
         '-af', ln, '-c:v', 'libx264', '-crf', '18', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-movflags', '+faststart',
