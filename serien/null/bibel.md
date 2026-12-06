@@ -55,6 +55,24 @@ Die Entscheidung stützt sich auf Recherche vom 01.12.2026; Quellen im Chatberic
 - Selma trägt Kopftuch, Yasmin nicht.
 - Bescheidene Kleidung (lange Ärmel, nicht eng, nicht kurz) gilt für alle Figuren, Frauen wie Männer.
 
+**Identitäts-Strings** (Regie, 06.12.2026, nach `cinematic-director/references/continuity-bible.md`):
+- Wortgleich in jeden Bild- und Video-Prompt der Figur kopieren. Nie umformulieren, nie für Nahaufnahmen kürzen.
+- Aufbau: Alter, 2–3 Gesichtsmerkmale, genau eine Landmarke, Haar, Kleidung zuletzt (30–50 Wörter).
+- QC: zuerst die Landmarke prüfen. Fehlt sie oder stimmt sie nicht, ist die Figur gekippt (Fehlercode F1).
+- Selma, Yasmin, Behr: abgeleitet aus dem, was F1 zeigt (Selma aus E18/E22, nicht aus dem Anker).
+  - Landmarke ist hier ein Merkmal, das F1 schon zeigt (Augenfarbe, Ohrstecker). Ein neues Muttermal würde F1 widersprechen.
+  - Behr trägt in F1 keine Weste, der String folgt dem Bild.
+- Deniz, Elias, Malik sind noch nicht im Bild. Ihre Landmarke ist neu gesetzt; vor dem ersten Einsatz einmal mit dem Nutzer abgleichen.
+
+```text
+SELMA, 54, a fair-skinned Turkish-German woman with a narrow oval face, thin arched eyebrows and a slim straight nose, pale grey-green eyes, her hair fully hidden under a black jersey hijab that covers her neck and chest, in a long dark-green wool coat over a high-necked navy top
+YASMIN, 29, a Turkish-German woman with an oval face, high cheekbones and thick dark arched eyebrows, small gold stud earrings, dark brown hair parted in the centre and pulled back into a low bun, in a camel wool coat over a cream turtleneck
+BEHR, 58, a lean German man with a square jaw, thin lips and deep lines from nose to mouth, pale blue eyes, thick silver hair combed back from a high forehead, in a navy wool suit with an open-collared white shirt and no tie
+DENIZ, 22, a lanky Turkish-German man with a narrow face, a sharp jawline and thick dark eyebrows, a small mole on his left cheekbone, short dark wavy hair pushed back from the forehead, in an oversized grey cotton hoodie with the hood down
+ELIAS, 31, a slim olive-skinned man with a long face, deep-set dark eyes and a short trimmed black beard, thin round metal glasses, short black hair parted on the left, in a charcoal wool coat over a black knit sweater
+MALIK, 34, an olive-skinned man with a long face, deep-set dark eyes with heavy lower lids and a short black beard, a thin pale scar across the bridge of his nose, close-cropped black hair, in a black hooded nylon parka with a frayed left cuff
+```
+
 **Stimmen:** pro Figur eine feste TTS-Stimme. Wird im Piloten ausgewählt, der Nutzer hört gegen (Claude kann keinen Ton hören).
 
 **Gäste** (nicht wiederkehrend, minimal):

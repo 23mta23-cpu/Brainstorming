@@ -68,6 +68,8 @@ S_REF = ('The woman from the reference image (Selma): same face, same black hija
          'over a high-necked navy top.')
 B_REF = 'The man from the reference image (Behr): same face, same silver hair combed back, same navy suit and open white shirt.'
 REST = ' Modest clothing, long sleeves. No text, no logos.'
+# Identitäts-Strings wortgleich aus der Serienbibel (Regie 06.12.2026), nie abtippen: ID['SELMA'] usw.
+ID = {z.split(',')[0]: z for z in open(os.path.join(HIER, '../../bibel.md'), encoding='utf-8').read().split('```text')[1].split('```')[0].split('\n') if z}
 BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
     'k02': ('yasmin', f'{Y_REF} Medium close-up before dawn: she sits at a desk in a dark loft office and stares at her laptop, frozen in quiet '
             'disbelief, restrained expression, smooth forehead, her face lit '
@@ -166,9 +168,12 @@ BILD = {   # Schlüssel: (Figur für den Anker oder None, Prompt)
             f'Early morning. Only the hand and sleeve are visible, no face. {FOTO}{REST}'),
     'k23': ('selma', f'{S_REF} Seen from behind: she walks slowly away down a narrow apartment hallway without turning around, her black hijab and '
             f'dark-green coat visible from behind. Dim early-morning light, a door at the end of the hallway. {FOTO}{REST}'),
-    'k25': ('selma', f'{S_REF} Extreme close-up of her face in a dim apartment hallway in the early morning: fear and guilt in her eyes, about to close '
-            'them, mouth closed. Soft cool light from a window at the end of the hallway on one side of her face, the other side in soft shadow. '
-            f'{FOTO} Not lit from below, not scary.{REST}'),
+    # k25 (Regie-QC F1, 06.12.2026): „fear and guilt“ in Extremnah machte Selma älter und fremd. Jetzt Verhalten statt Gefühl,
+    # Referenz ist k19 (ihr Gesicht in E18/E22), nicht der Anker
+    'k25': ('k19', f'The woman from the reference image: same face, same eyes, same black hijab. {ID["SELMA"]}. Close-up in a dim narrow '
+            'apartment hallway in the early morning, a warm ceiling lamp far behind her out of focus: she stands alone, her gaze lowered to the floor, '
+            'eyelids half closed, lips pressed together, forehead smooth, face still. Soft cool daylight on the left side of her face, the right side '
+            f'in soft shadow. {FOTO}{REST}'),
 }
 # Von Hand nachbearbeitet (02./03.12.2026): k04 Laptop-Logo übermalt; k17 = k19 voll, k19 = Ausschnitt daraus (gleicher Flur in 17/19/21);
 # k20 Bildschirm = inserts/terminal_1.png perspektivisch eingesetzt, Schriftzug am Rahmen übermalt; k14 Firmenschild auf dem Hochhaus übermalt.
@@ -239,8 +244,9 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     17: f'Close-up of {klein(YAS)} standing alone in her brother\'s student room in the early morning. Startled, she slowly turns her head over '
         'her shoulder toward the doorway, eyes wide open, lips pressed together the whole time, she does not speak. The doorway behind her stays '
         f'empty, nobody appears in it. {STIL} No text. Only one person in the shot.',
-    18: f'{SEL} stands in the doorway of an apartment hallway in the early morning, keys in her hand, just back from a night shift. She listens in '
-        'silence, composed, eyes open, her gaze past the camera, lips closed, she does not speak; she slowly lowers the hand with the keys. '
+    # 18 (Regie-QC F2): vorher nur Pose. Jetzt der Moment, der die Lüge verrät: Blick kurz zu Boden und zurück
+    18: f'{ID["SELMA"]}, stands in the doorway of an apartment hallway in the early morning, keys in her right hand. She listens in silence, her lips '
+        'pressed together the whole time, her eyes on her daughter beside the camera; then her gaze drops briefly to the floor and comes back up. '
         f'{STIL} No text.',
     19: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning. She listens in silence, doubtful, lips pressed together, '
         'she does not speak; her eyes stay open and search her mother\'s face beside the camera, one slow breath, one slow blink. '
@@ -256,8 +262,9 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     23: f'{SEL} is seen from behind as she walks slowly away down a narrow apartment hallway and never turns around; her black hijab is visible from '
         'behind. Dim early-morning light, the warm ceiling lamp sways slightly, a door at the end of the hallway. Handheld camera follows slowly. '
         f'{STIL} No text.',
-    25: f'Extreme close-up of {klein(SEL)} in a dim hallway in the early morning. Fear and guilt in her face, she slowly closes her eyes, her lips '
-        f'closed. {STIL} No text.',
+    # 25, 18 nach Regie-Skill (S1: Start, eine Handlung, Ende, Sperre; ohne CFG nur positive Fakten), Identitäts-String wortgleich
+    25: f'Close-up of {ID["SELMA"]}, in a dim apartment hallway in the early morning. She stands still with her gaze lowered; she slowly closes her '
+        f'eyes and lowers her head slightly, and her eyes stay closed until the end. Her lips stay pressed together the whole time. {STIL} No text.',
 }
 KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, vorbeiziehende Lichter je 100 Bilder; eben = ohne Parallaxe
                # Wo FastWan schon selbst heranfährt (6: Zoom 1,054 gemessen), nur wenig Zoom dazu
@@ -596,7 +603,9 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
 
 EINBLENDUNG = {2: 'TAG 1 · 05\\:58', 14: '06\\:20'}
 AUSSCHNITT = {19: '376:668:104:30'}   # crop=B:H:x:y nach angleichen, zurück auf 480x832: in w19 schiebt sich ab Bild 35 links ein zweites Gesicht (Selma ohne Hijab) ins Bild
-FARBE = {4: 'k03b'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
+FARBE = {4: 'k03b', 23: 'k17'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
+NUR_FARBE = {23}   # nur Lichtfarbe angleichen, Helligkeit bleibt: E23 war kalt-grün nach dem warmen Flur in E22 (Regie-QC F12, 06.12.2026), soll aber dunkel bleiben
+SPIEGELN = {19}    # Blickachse: in E20 steht Yasmin links, Selma rechts, also schaut Yasmin nach rechts (wie E17); w19 schaute nach links (Regie-QC F7, 06.12.2026)
 
 def einstellungen(m=None, nur=None):
     m = m or json.load(open(os.path.join(HIER, 'manifest_f1.json'))); g = grenzen(m)
@@ -626,12 +635,14 @@ def einstellungen(m=None, nur=None):
             e, key = CLIP[sid]; roh = rohclip(sid)
             if not os.path.exists(roh): print('fehlt', roh); fehler.append(sid); continue
             klein = f'{R}/{e}_k.mp4'
-            run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(FARBE.get(sid, key)), '--n', str(n), '--klein')
+            run(PY, '-I', SCR + '/angleichen.py', roh, klein, '8', '--ref', kbild(FARBE.get(sid, key)), '--n', str(n), '--klein',
+                *(['--nur-farbe'] if sid in NUR_FARBE else []))
             if sid == 2: umbau2(klein, n)
             if sid == 11: zeitlupe(klein, n, 62, 88)
-            if sid in AUSSCHNITT:
+            vf = ([f'crop={AUSSCHNITT[sid]}'] if sid in AUSSCHNITT else []) + (['hflip'] if sid in SPIEGELN else [])
+            if vf:   # vor kamera.py, damit Tiefe und Drift auf dem fertigen Bildausschnitt rechnen
                 tmp = klein.replace('.mp4', '_a.mp4')
-                run('ffmpeg', '-v', 'error', '-y', '-i', klein, '-vf', f'crop={AUSSCHNITT[sid]},scale=480:832:flags=lanczos', '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
+                run('ffmpeg', '-v', 'error', '-y', '-i', klein, '-vf', ','.join(vf + ['scale=480:832:flags=lanczos']), '-c:v', 'libx264', '-crf', '15', '-pix_fmt', 'yuv420p', tmp)
                 os.replace(tmp, klein)
             if sid in KAMERA:   # Kamerabewegung mit Parallaxe und Leben im Hintergrund (FastWan bewegt bei Gesichtern beides nicht)
                 kam = f'{R}/{e}_kam.mp4'
@@ -713,7 +724,7 @@ if __name__ == '__main__':
     elif a[:1] == ['bilder']:   # bilder <auftrag.json> [schlüssel …]
         os.makedirs(R, exist_ok=True); keys = a[2:] or list(BILD)
         jobs = [{'prompt': BILD[k][1], 'out': f'{R}/{k}.png', 'w': 768, 'h': 1344, 'seed': 400 + int(''.join(c for c in k if c.isdigit())),
-                 **({'refs': [ANKER[BILD[k][0]]] + [kbild(r) for r in (BILD[k][2] if len(BILD[k]) > 2 else [])]} if BILD[k][0] else {})} for k in keys]
+                 **({'refs': [ANKER.get(BILD[k][0]) or kbild(BILD[k][0])] +[kbild(r) for r in (BILD[k][2] if len(BILD[k]) > 2 else [])]} if BILD[k][0] else {})} for k in keys]
         json.dump(jobs, open(a[1], 'w'), ensure_ascii=False, indent=1); print(a[1], len(jobs), 'Bilder')
     elif a[:1] == ['einpassen']: einpassen()
     elif a[:1] == ['musik']: musik()

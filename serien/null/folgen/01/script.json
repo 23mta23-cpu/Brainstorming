@@ -251,7 +251,7 @@
    "figuren": [
     "selma"
    ],
-   "kamera": "medium-long shot: Selma in the doorway, keys in hand, listens, mouth closed; the hallway lamp flickers; slow push-in",
+   "kamera": "medium-long shot: Selma in the doorway, keys in hand, listens, mouth closed; after the question her gaze drops briefly to the floor and comes back (the tell); the hallway lamp flickers; slow push-in",
    "emotion": "wachsam",
    "zeile": {
     "figur": "yasmin",
@@ -359,8 +359,8 @@
    "figuren": [
     "selma"
    ],
-   "kamera": "extreme close-up in the dim hallway, she closes her eyes",
-   "emotion": "Angst, Schuld",
+   "kamera": "close-up in the dim hallway, gaze lowered, she closes her eyes and lowers her head slightly; the hallway lamp flickers behind her",
+   "emotion": "Angst, Schuld (gespielt als Verhalten, nicht als Grimasse)",
    "zeile": null,
    "dauer_s": 1.6
   },

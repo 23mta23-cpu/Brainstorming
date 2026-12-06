@@ -1,5 +1,5 @@
 # Farbangleich jedes Videobilds (Lab, Mittelwert/Streuung je Kanal), dann 1080x1920.
-#   python -I angleichen.py in.mp4 out.mp4 [ab=8] [--ref schlüsselbild.png] [--n ANZAHL] [--klein]
+#   python -I angleichen.py in.mp4 out.mp4 [ab=8] [--ref schlüsselbild.png] [--n ANZAHL] [--klein] [--nur-farbe]
 # ab: die ersten Bilder sind ein Übergang vom Schlüsselbild ins Video (Licht ändert sich, Hände tauchen auf), sie fallen weg.
 # --ref: Farbziel ist das Schlüsselbild (Lichtstimmung der Serie); sonst das erste Bild des Clips.
 # --n: genau so viele Bilder ausgeben (Länge der Einstellung). --klein: Größe behalten (für die Lippen-Synchronisation).
@@ -27,6 +27,7 @@ p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt
 for f in fr:
     L = cv2.cvtColor(f, cv2.COLOR_BGR2LAB).astype(np.float32)
     g = (L - L.mean((0, 1))) / (L.std((0, 1)) + 1e-6) * s0 + m0
+    if '--nur-farbe' in arg: g[..., 0] = L[..., 0]   # Helligkeit bleibt (dunkler Flur bleibt dunkel), nur die Lichtfarbe folgt dem Ziel
     f = cv2.cvtColor(np.clip(g, 0, 255).astype(np.uint8), cv2.COLOR_LAB2BGR)
     if not klein:
         k = max(W / w0, H / h0); f = cv2.resize(f, (round(w0 * k), round(h0 * k)), interpolation=cv2.INTER_LANCZOS4)
