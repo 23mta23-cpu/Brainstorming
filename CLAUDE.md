@@ -22,7 +22,7 @@ Analysen und Entscheidungsgrundlagen liegen in `analysen/`.
 
 ## Mitgelieferte Skills
 
-Alle unter MIT-Lizenz, je mit `LICENSE`. Kopiert und gekürzt am 01.12.2026:
+Alle unter MIT-Lizenz, je mit `LICENSE`. Kopiert und gekürzt am 01.12.2026 (`cinematic-director` am 06.12.2026):
 
 | Skill | Upstream | Commit | Gekürzt um |
 |---|---|---|---|
@@ -30,6 +30,7 @@ Alle unter MIT-Lizenz, je mit `LICENSE`. Kopiert und gekürzt am 01.12.2026:
 | `bang-motion` | github.com/bangtutorial/bang-motion | c1aa65e | `docs/gallery` |
 | `claude-drawing` | github.com/cloveric/claude-drawing-skill | 6af36dc | Beispielbilder und GIFs, `docs/thumbs`. Original-SKILL.md jetzt `REFERENCE.md`, neue Kurz-SKILL.md |
 | `code-animation` | github.com/JohnHeibel/ClaudeAnimationBase | 0ac8bf2 | `docs/` (Model-Sheets). Clawd gehört Anthropic, nur für Tests |
+| `cinematic-director` | github.com/wuwangzhang1216/DirectorSKILL | c65ae0d | `.github`, `evals`, README, CHANGELOG, CONTRIBUTING, Lint-Konfiguration. Regie-Werkzeug (Analyse, Auflösung, Blockaden, QC mit Fehlercodes F1–F19); Projektregeln in `halal-serie` haben Vorrang |
 
 - Die Review-Rubrik in `halal-serie` ist angelehnt an `rubric.md` aus github.com/Vincentwei1021/mg-styles-15 (MIT).
 - **Aktualisieren:** Upstream neu klonen, dieselben Kürzungen anwenden. Projekt-Anpassungen nur in `halal-serie`.

@@ -1,6 +1,6 @@
 ---
 name: halal-serie
-description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf Netflix-Niveau (modernes Deutschland, 9:16, TikTok, nur Deutsch) mit Zuschauer-Abstimmung am Folgenende, plus Erklärvideos. Nutze diesen Skill, sobald eine Serie, Folge, Figur, ein Drehbuch, eine Abstimmungskarte, ein Thumbnail oder ein Erklärvideo für dieses Projekt entstehen soll. Er verbindet die mitgelieferten Skills (vox-explainer, bang-motion, claude-drawing, code-animation) und legt fest, wo deren Voreinstellungen überschrieben werden.
+description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf Netflix-Niveau (modernes Deutschland, 9:16, TikTok, nur Deutsch) mit Zuschauer-Abstimmung am Folgenende, plus Erklärvideos. Nutze diesen Skill, sobald eine Serie, Folge, Figur, ein Drehbuch, eine Abstimmungskarte, ein Thumbnail oder ein Erklärvideo für dieses Projekt entstehen soll. Er verbindet die mitgelieferten Skills (vox-explainer, bang-motion, claude-drawing, code-animation, cinematic-director) und legt fest, wo deren Voreinstellungen überschrieben werden.
 ---
 
 # Halal-Serie: Produktionspipeline
@@ -84,6 +84,7 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 | **bang-motion** | Serien-Intro, Ergebnis- und Endkarte, Rückblick, animierte Texte | Keine Dialogszenen |
 | **code-animation** | Weg B | Renderzeit, einfacher Look; Clawd darf nicht vorkommen |
 | **claude-drawing** | Thumbnails, Titelkarten, Hintergründe | Keine Spielszenen mit Figuren |
+| **cinematic-director** | Regie für jede Folge: Subtext, Beats, Regiebuch, Blocking, Auflösung, Bewegungs-Prompts, Schnitt, QC (Tore, Fehlercodes F1–F19, Kostenleiter) | Englische Vorlagen; Werkzeug-Adapter nennen bezahlte Modelle (hier nicht genutzt) |
 | **lemo-opuscar** (Plugin, siehe CLAUDE.md) | 99 Code-Filmstile für Intros oder Erklärvideos | Dokumente CC BY-NC, deshalb nicht ins Repo kopiert |
 
 ## Überschreibungen der mitgelieferten Skills
@@ -92,6 +93,19 @@ description: Produktionspipeline für fesselnde, halal-konforme Kurzserien auf N
 - **Export von bang-motion:** `scripts/export-mp4.cjs` (Playwright). Nicht `bang-motion/scripts/export-frames.mjs` (puppeteer, fest 16:9).
 - **Stimmen:** pro Figur genau eine feste Stimme, eingetragen in `bibel.md`. vox-explainer kennt nur einen Erzähler.
 - **Musik:** vox-explainer Stufe 5 (`is_instrumental: true`) ist erlaubt. Alternativ Musik als Code synthetisiert. Nie Chart-Titel.
+
+### Regie mit `cinematic-director` (seit 06.12.2026)
+
+Vorrang: Entscheidungen des Nutzers und `halal-richtlinie.md` > dieser Skill > Regie-Skill (dort: Stil-Linse > Genre > Ton > Vorgaben).
+
+- **Dialog:** Nur die Stufen 3–5 der Dialog-Leiter (`references/sound-and-dialogue.md`): Stimme aus dem Off über einer Zuhörer-Einstellung, Erzählstimme über Inserts, nur Reaktion. Stufe 2 (sichtbar sprechender Mund) ist verboten. Überlappungen und Antworten entstehen im Schnitt (J-Cut), nie im Clip.
+- **Werkzeug:** Der kostenlose CPU-Weg ist die Klasse „Open-source (Wan)“. FLUX.2 klein macht die Schlüsselbilder, FastWan2.2-TI2V-5B macht Bild-zu-Video. Prompt-Form S1 (nur Bewegung) mit Endzustand.
+  - FastWan läuft ohne CFG (`guidance_scale=1`), also gibt es kein Negativ-Feld. Verbote werden als positive Fakten geschrieben, zum Beispiel „the doorway behind her stays empty“ statt „no one appears“.
+  - Die Kamerabewegung kommt nachträglich aus `kamera.py`. Das ist die vom Skill genannte Abhilfe für Mikro-Drift.
+- **Genre:** Psychothriller in Familiendrama-Hülle. Format: Social Vertical. Das Format setzt 9:16, die Schutzzonen (oben ~12 %, unten ~20 %) und die Untergrenze für die Schnittlänge (0,7 s). Keine Stil-Linse, solange der Nutzer keinen Regisseur nennt.
+- **Achse:** Pro Szene die 180°-Linie festlegen, danach Blickrichtung und Bildseite in jedem Schlüsselbild-Prompt ausdrücklich nennen. Ein Blickachsenfehler wiegt schwerer als ein Hintergrund, der sich über einen Zwischenschnitt hinweg ändert (F7, L6).
+- **Identität:** Jede Figur bekommt einen Identitäts-String nach `references/continuity-bible.md` (30–50 Wörter, ein Prüfmerkmal, Kleidung zuletzt). Er steht in `serien/<serie>/bibel.md` und wird wörtlich in jeden Prompt kopiert.
+- **Bezahlte Modelle** in den Adaptern (Runway, Veo, Kling usw.) werden nur auf ausdrücklichen Wunsch des Nutzers genutzt.
 
 ## Ordnerstruktur pro Serie
 
