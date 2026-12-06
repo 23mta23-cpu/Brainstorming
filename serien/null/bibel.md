@@ -56,7 +56,8 @@ Die Entscheidung stützt sich auf Recherche vom 01.12.2026; Quellen im Chatberic
 - Bescheidene Kleidung (lange Ärmel, nicht eng, nicht kurz) gilt für alle Figuren, Frauen wie Männer.
 
 **Identitäts-Strings** (Regie, 06.12.2026, nach `cinematic-director/references/continuity-bible.md`):
-- Wortgleich in jeden Bild- und Video-Prompt der Figur kopieren. Nie umformulieren, nie für Nahaufnahmen kürzen.
+- Wortgleich in jeden Schlüsselbild-Prompt der Figur kopieren. Nie umformulieren, nie für Nahaufnahmen kürzen.
+- Bild-zu-Video-Prompts (S1) tragen keinen String, nur Veränderung und einen Sperrsatz. Das Schlüsselbild hält das Aussehen (E20, 06.12.2026).
 - Aufbau: Alter, 2–3 Gesichtsmerkmale, genau eine Landmarke, Haar, Kleidung zuletzt (30–50 Wörter).
 - QC: zuerst die Landmarke prüfen. Fehlt sie oder stimmt sie nicht, ist die Figur gekippt (Fehlercode F1).
 - Selma, Yasmin, Behr: abgeleitet aus dem, was F1 zeigt (Selma aus E18/E22, nicht aus dem Anker).

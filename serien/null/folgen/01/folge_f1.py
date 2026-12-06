@@ -54,7 +54,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
 CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07t', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17_v1', 'k18'),
-        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20_v1', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
+        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20_v2', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
 # Schlüsselbilder (FLUX.2 klein) im realistischen Film-Look; Anker je Figur als Referenz (serien/null/figuren/*_anker_real.jpg)
@@ -257,10 +257,11 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     19: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning. She listens in silence, doubtful, lips pressed together, '
         'she does not speak; her eyes stay open and search her mother\'s face beside the camera, one slow breath, one slow blink. '
         f'{STIL} No text.',
-    20: 'Over-the-shoulder shot: a young woman with a low bun and a camel coat, seen from behind and out of focus, holds an open laptop still in front of '
-        f'her, its screen toward the camera; in the open doorway stands {ID["SELMA"]}, with the narrow apartment hallway behind her: cream walls, '
-        f'dark wooden door frames and a warm ceiling lamp. The older woman looks at her, composed, her lips closed the whole time, and blinks once. '
-        f'The laptop does not move. Static camera. {STIL} No text, no logos.',
+    # S1 (Regie-Skill): nur Bewegung, Aussehen hält das Schlüsselbild. Mit dem Identitäts-String im Bewegungs-Prompt malte FastWan Selma jünger (Versuch 1, 06.12.)
+    20: 'The camera does not move. In the left foreground, seen from behind and out of focus, the young woman holds the open laptop still, its screen '
+        'toward the camera, and does not turn her head. In the doorway the older woman stands still and looks at her, lips closed the whole time; she '
+        'blinks once, slowly. End with both women in the same places and the laptop unchanged. The older woman\'s face, her hijab and coat, the laptop '
+        f'and the hallway behind her do not change; the hallway stays empty. {STIL}',
     21: 'Extreme close-up of a woman\'s hand in the sleeve of a dark-green wool coat, slowly closing tighter around a small key ring until the knuckles '
         'turn pale. Behind it, out of focus, a narrow apartment hallway with a warm ceiling lamp. Slow push-in. Photorealistic cinematic film, '
         'natural skin texture. No text, no logos.',
@@ -590,6 +591,28 @@ def nasenring_weg(datei, fenster=(335, 385, 235, 290)):
     m[y0:y1, x0:x1] = cv2.dilate((lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     schreibe([cv2.inpaint(f, m, 5, cv2.INPAINT_TELEA) for f in fr], datei); print('nasenring_weg:', int(m.sum()), 'Pixel übermalt')
 
+def terminal_einsetzen(datei, mitte=(525, 1240), suche=260):
+    """E20 (w20_v2): FastWan löscht die 1–2 px hohe Terminal-Schrift aus k20, der Bildschirm wird schwarz im hellen Rahmen (06.12.2026).
+    Je Bild der fertigen Einstellung (1080x1920, nach kamera.py) die dunkle Fläche um `mitte` messen, Ecken über 5 Bilder per Median glätten,
+    terminal_1.png scharf einsetzen (scripts/schirm_einsetzen.py). Der Bildschirm leuchtet selbst und dimmt nicht mit der Flurlampe."""
+    import cv2; sys.path.insert(0, SCR); import schirm_einsetzen as se
+    c = cv2.VideoCapture(datei); fr = []
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        fr.append(f)
+    x, y = mitte; x0, y0 = x - suche, y - suche; Q = []
+    for f in fr:
+        v = cv2.cvtColor(f[y0:y + suche, x0:x + suche], cv2.COLOR_BGR2HSV)[..., 2]
+        _, lab, st, _ = cv2.connectedComponentsWithStats(cv2.morphologyEx((v < 60).astype(np.uint8), cv2.MORPH_OPEN, np.ones((5, 5), np.uint8)))
+        i = lab[suche, suche] or 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))   # Fläche unter der erwarteten Mitte, sonst die größte
+        Q.append(se.ecken((lab == i).astype(np.uint8)) + (x0, y0))
+    Q = np.array(Q); roh = Q.copy()
+    Q = np.median(np.lib.stride_tricks.sliding_window_view(np.pad(Q, ((2, 2), (0, 0), (0, 0)), mode='edge'), 5, axis=0), axis=-1)
+    x, y, w, h = se.TERMINAL; t = cv2.imread(INS + 'terminal_1.png')[y:y + h, x:x + w]
+    schreibe([se.einsetzen(f, t, q, 1.2, 1.01) for f, q in zip(fr, Q)], datei)
+    print('terminal_einsetzen:', len(fr), 'Bilder, Ecke Bild 0', np.round(Q[0], 1).tolist(), 'Ausreißer bis', round(float(np.abs(roh - Q).max()), 1), 'px')
+
 def zeitlupe(datei, n, von, bis):
     """Bilder von..bis (nach angleichen) per optischem Fluss (DIS, vor- und rückwärts) auf n Bilder gedehnt, statt linear zu überblenden.
     E11: in w11 und w11_v1 öffnet Yasmin während der Mailbox-Ansage den Mund; in w11 ab Bild 62 bleibt er zu (03.12.2026)."""
@@ -682,6 +705,7 @@ def einstellungen(m=None, nur=None):
                     *[x for k, v in KAMERA[sid].items() for x in ((f'--{k}',) if v is True else (f'--{k}', str(v)))])
                 klein = kam
             run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel, '--mischen', '.5')   # Real-ESRGAN x4, halb mit Lanczos gemischt (Haut sonst wachsartig)
+            if sid == 20: terminal_einsetzen(ziel)   # nach dem Hochrechnen: Schrift bleibt scharf
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"

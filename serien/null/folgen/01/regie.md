@@ -10,7 +10,7 @@ Regie-Durchgang über Fassung 3 (67,3 s) mit dem Skill `cinematic-director`. Pro
   - Kürzeste Einstellung 0,7 s.
 - **Stillinse:** keine. Nur wenn der Nutzer einen Regisseur nennt.
 - **Dialog:** nur Stufe 3–5. Das heißt: Zeile aus dem Off über einem Zuhörer, Stimme von hinten, oder nur Reaktion. Nie ein sichtbar sprechender Mund.
-- **Identität:** Strings in `../../bibel.md`, wortgleich in jedem Prompt (`ID['SELMA']` in `folge_f1.py`).
+- **Identität:** Strings in `../../bibel.md`, wortgleich in jedem Schlüsselbild-Prompt (`ID['SELMA']` in `folge_f1.py`). Bewegungs-Prompts nach S1: nur Veränderung plus Sperrsatz (siehe F1-Befund E20).
 
 ## Szenen und Beats
 
