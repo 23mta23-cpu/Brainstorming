@@ -54,7 +54,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
 CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07t', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17_v1', 'k18'),
-        18: ('w18', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
+        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
 # Schlüsselbilder (FLUX.2 klein) im realistischen Film-Look; Anker je Figur als Referenz (serien/null/figuren/*_anker_real.jpg)
@@ -565,6 +565,24 @@ def umbau2(datei, n, an=19, summen=(.9, 1.35, 1.8)):
     schreibe(out, datei)
     print(f'umbau2: {len(r)} Bilder rückwärts auf {n}, Display {st[k, cv2.CC_STAT_AREA]} px an ab Bild {an}')
 
+def nasenring_weg(datei, fenster=(335, 385, 235, 290)):
+    """E25 (w25): FastWan machte aus dem Schatten am rechten Nasenflügel einen goldenen Nasenring, in jedem Bild, im Schlüsselbild nicht
+    (Regie-QC 06.12.2026). Goldene Pixel im Fenster (y0, y1, x0, x1) über alle Bilder sammeln, größter Fleck + 3 px, in jedem Bild übermalen."""
+    import cv2
+    c = cv2.VideoCapture(datei); fr = []
+    while True:
+        ok, f = c.read()
+        if not ok: break
+        fr.append(f)
+    y0, y1, x0, x1 = fenster
+    hsv = np.array([cv2.cvtColor(f[y0:y1, x0:x1], cv2.COLOR_BGR2HSV) for f in fr]).astype(int)
+    gold = ((hsv[..., 0] >= 10) & (hsv[..., 0] <= 28) & (hsv[..., 1] > 95) & (hsv[..., 2] > 110)).any(0).astype(np.uint8)
+    anz, lab, st, _ = cv2.connectedComponentsWithStats(gold)
+    if anz < 2: return print('nasenring_weg: kein Gold gefunden')
+    m = np.zeros(fr[0].shape[:2], np.uint8)
+    m[y0:y1, x0:x1] = cv2.dilate((lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
+    schreibe([cv2.inpaint(f, m, 5, cv2.INPAINT_TELEA) for f in fr], datei); print('nasenring_weg:', int(m.sum()), 'Pixel übermalt')
+
 def zeitlupe(datei, n, von, bis):
     """Bilder von..bis (nach angleichen) per optischem Fluss (DIS, vor- und rückwärts) auf n Bilder gedehnt, statt linear zu überblenden.
     E11: in w11 und w11_v1 öffnet Yasmin während der Mailbox-Ansage den Mund; in w11 ab Bild 62 bleibt er zu (03.12.2026)."""
@@ -606,7 +624,8 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
     schreibe(out, ziel)
 
 EINBLENDUNG = {2: 'TAG 1 · 05\\:58', 14: '06\\:20'}
-AUSSCHNITT = {19: '376:668:104:30'}   # crop=B:H:x:y nach angleichen, zurück auf 480x832: in w19 schiebt sich ab Bild 35 links ein zweites Gesicht (Selma ohne Hijab) ins Bild
+AUSSCHNITT = {19: '376:668:104:30',   # crop=B:H:x:y nach angleichen, zurück auf 480x832: in w19 schiebt sich ab Bild 35 links ein zweites Gesicht (Selma ohne Hijab) ins Bild
+              18: '440:763:40:34'}    # w18_v1 (und w18_v2): am linken Rand (< 25 px) blitzen ein Gesicht und etwas Blaues auf (Schlitzbild, 06.12.2026)
 FARBE = {4: 'k03b', 23: 'k17', 25: 'k17'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
 NUR_FARBE = {23, 25}   # nur Lichtfarbe angleichen (25: gleicher Flur, gleiche Minute wie 23), Helligkeit bleibt: E23 war kalt-grün nach dem warmen Flur in E22 (Regie-QC F12, 06.12.2026), soll aber dunkel bleiben
 SPIEGELN = {17, 19}   # Blickachse (Regie-QC F7, 06.12.2026): in E20 steht Yasmin links, Selma rechts, also muss Yasmin nach rechts schauen.
@@ -644,6 +663,7 @@ def einstellungen(m=None, nur=None):
                 *(['--nur-farbe'] if sid in NUR_FARBE else []))
             if sid == 2: umbau2(klein, n)
             if sid == 11: zeitlupe(klein, n, 62, 88)
+            if sid == 25: nasenring_weg(klein)
             vf = ([f'crop={AUSSCHNITT[sid]}'] if sid in AUSSCHNITT else []) + (['hflip'] if sid in SPIEGELN else [])
             if vf:   # vor kamera.py, damit Tiefe und Drift auf dem fertigen Bildausschnitt rechnen
                 tmp = klein.replace('.mp4', '_a.mp4')
