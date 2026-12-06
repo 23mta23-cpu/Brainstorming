@@ -279,7 +279,7 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     11: {'zoom': .03, 'hand': .3, 'lichter': 2, 'eben': True, 'punkt': 40},   # Zeitlupe: Stadt bewegt sich langsamer, Funkeln und Lichter laufen normal
     # Wohnung (15–25): punkt 1 = kein Funkeln, sonst flackern Deckenlampen, Türgriffe und Spiegelungen
     # 17–19 eben: vor dem scharfen Flur/Zimmer gab die Parallaxe einen verschmierten Rand um Schultern und Mantel (s18, 03.12.2026)
-    # Leben (Regie 06.12.2026): Flurlampe setzt kurz aus (lampe: 18, 20–23, 25), Astschatten im Wind im Fenster von Deniz' Zimmer (blaetter: 17, 19).
+    # Leben (Regie 06.12.2026): Flurlampe setzt je Einstellung einmal kurz aus (lampe: 18, 20, 22, 23, 25), Astschatten im Wind im Fenster von Deniz' Zimmer (blaetter: 17, 19).
     # 15 ohne: Yasmin läuft selbst durchs Bild, und die Lampe dort ist die Zimmerlampe (die defekte ist die im Flur)
     17: {'zoom': .03, 'hand': 1, 'lichter': 0, 'eben': True, 'punkt': 1, 'blaetter': True},
     18: {'zoom': .05, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1, 'lampe': True},
@@ -291,7 +291,7 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
     14: {'zoom': .03, 'hand': .2, 'lichter': 0, 'eben': True, 'punkt': 40}, 15: {'zoom': .03, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1},
     # 20, 23: eben, sonst käme der Hintergrund aus einer festen Platte und Selma (Mitte des Bildes, im Flur weit weg) stünde darin still
     20: {'zoom': .04, 'hand': .5, 'lichter': 0, 'eben': True, 'punkt': 1, 'lampe': True},   # Lampe nicht im Bild: hellster Punkt = Türrahmen vor dem Flur, der Flur dahinter dunkelt mit
-    21: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1, 'lampe': True},
+    21: {'zoom': .05, 'hand': .3, 'lichter': 0, 'eben': True, 'punkt': 1},   # ohne Lampe: hier zählt nur die Hand am Schlüssel
     23: {'zoom': .03, 'hand': .8, 'lichter': 0, 'eben': True, 'punkt': 1, 'lampe': True},
 }
 INS = SP + '/f1rest/inserts/'   # Code-Inserts (inserts.html), unverändert aus Fassung 1
@@ -607,8 +607,8 @@ def standbild_film(bilder, n, ziel, wechsel=None, zoom=(1.0, 1.05), blende=0.0, 
 
 EINBLENDUNG = {2: 'TAG 1 · 05\\:58', 14: '06\\:20'}
 AUSSCHNITT = {19: '376:668:104:30'}   # crop=B:H:x:y nach angleichen, zurück auf 480x832: in w19 schiebt sich ab Bild 35 links ein zweites Gesicht (Selma ohne Hijab) ins Bild
-FARBE = {4: 'k03b', 23: 'k17'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
-NUR_FARBE = {23}   # nur Lichtfarbe angleichen, Helligkeit bleibt: E23 war kalt-grün nach dem warmen Flur in E22 (Regie-QC F12, 06.12.2026), soll aber dunkel bleiben
+FARBE = {4: 'k03b', 23: 'k17', 25: 'k17'}   # Farbziel statt des eigenen Schlüsselbilds: E4 an E3 angleichen (Sonnenaufgang wie E3 und E7, sonst wirkt E4 wie Mittag)
+NUR_FARBE = {23, 25}   # nur Lichtfarbe angleichen (25: gleicher Flur, gleiche Minute wie 23), Helligkeit bleibt: E23 war kalt-grün nach dem warmen Flur in E22 (Regie-QC F12, 06.12.2026), soll aber dunkel bleiben
 SPIEGELN = {17, 19}   # Blickachse (Regie-QC F7, 06.12.2026): in E20 steht Yasmin links, Selma rechts, also muss Yasmin nach rechts schauen.
                       # w17 drehte den Kopf nach links, w19 schaute nach links (beide aus k18). Beide gespiegelt: gleiche Richtung, gleicher Raum
 

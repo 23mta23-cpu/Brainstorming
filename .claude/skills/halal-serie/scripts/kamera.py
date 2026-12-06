@@ -79,15 +79,14 @@ for _ in range(int(round(LICHTER * n / 100))):
                 r_typ * rng.uniform(.7, 1.2), farben[rng.integers(len(farben))] * rng.uniform(.6, .9)))
 yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
 # --lampe: die hellste Stelle im oberen Drittel des Hintergrunds (Deckenlampe) setzt kurz aus wie eine alte Birne, ihr Lichthof auf den
-#          Wänden mit. Meist ruhig, alle 1–1,5 s ein Aussetzer von 2–4 Bildern. Nur wenn die Lampe im Bild ist (sonst flackert das Fenster)
+#          Wänden mit. Ein Aussetzer von 2–4 Bildern je Einstellung, irgendwo in der mittleren Hälfte: öfter wirkt über mehrere
+#          Flur-Einstellungen wie ein Horror-Effekt (Regie, 06.12.2026). Nur wenn die Lampe im Bild ist (sonst flackert das Fenster)
 lampe, fl = None, np.ones(n, np.float32)
 oben = hg.copy(); oben[H // 3:] = False
 if '--lampe' in a and oben.any():
     y0, x0 = np.unravel_index(np.argmax(np.where(oben, cv2.GaussianBlur(grau, (0, 0), 4), 0)), grau.shape)
     lampe = np.exp(-((xx - x0) ** 2 + (yy - y0) ** 2) / (2 * (W * .3) ** 2))
-    i = int(rng.integers(8, 20))
-    while i < n:
-        fl[i:i + int(rng.integers(2, 5))] = rng.uniform(.55, .8); i += int(rng.integers(24, 38))
+    i = int(rng.integers(n // 4, 3 * n // 4)); fl[i:i + int(rng.integers(2, 5))] = rng.uniform(.55, .8)
 # --blaetter: helle Flächen im Hintergrund (Fenster) bekommen weiche, wandernde Schatten wie unscharfe Äste im Wind vor dem Fenster
 blatt = None
 if '--blaetter' in a and hg.any():
