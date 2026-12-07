@@ -8,7 +8,7 @@
   python3 folge_f1.py ton          # Dialog + Musik (musik.wav) + Geräusche, Stereo -> out/f1_mix.wav
   python3 folge_f1.py untertitel   # Wortuntertitel aller Zeilen -> out/f1_untertitel.ass
   python3 folge_f1.py clips <auftrag.json> id[:versuch] …   # Auftrag für video.py
-  python3 folge_f1.py einstellungen [ids]   # Farbe, Hochrechnen mit langsamem Schub, Einblendungen -> R/s<id>.mp4
+  $SP/fluxenv/bin/python -I folge_f1.py einstellungen [ids]   # Farbe, Hochrechnen mit langsamem Schub, Einblendungen -> R/s<id>.mp4 (braucht cv2, im System-python3 fehlt es)
   python3 folge_f1.py ende         # Schnitt aller Einstellungen, Ton, Untertitel, Lautheit -> out/folge_f1.mp4
 Arbeitsordner (Schlüsselbilder, Clips, Stimm-Versuche) liegt außerhalb des Repos: SP.
 """
@@ -607,7 +607,7 @@ def augen_faerben(datei, ziel=(126, 121), weich=None):
     Verworfen: nur Bläuliches entfärben (danach beide Augen warm, also braun); nur die dunklen Pixel (heller Blaufleck blieb).
     weich: der Clip vor dem Hochrechnen. Die Augen (Ellipse 0,34 x 0,2 Augenabstände, weicher Rand) kommen dann aus der reinen Lanczos-Vergrößerung:
     Real-ESRGAN malt aus der rund 10 px großen Iris eckige weiße Formen, Dreiecke und Ringe (w20e_v7, 07.12.2026, F10). Geprüft an Bild 0 und 40:
-    animevideov3 und general-x4v3 (gemischt 0,5 und rein) zeigen sie, Lanczos nicht; der Rohclip hat sie nicht."""
+    animevideov3 gemischt 0,5 (wie in der Pipeline) und general-x4v3 gemischt 0,5 und rein zeigen sie, Lanczos nicht; der Rohclip hat sie nicht."""
     import cv2
     det = cv2.FaceDetectorYN.create(SP + '/models/yunet/face_detection_yunet_2023mar.onnx', '', (1080, 1920), .5)
     c = cv2.VideoCapture(datei); q = cv2.VideoCapture(weich) if weich else None; fr = []; d = None
