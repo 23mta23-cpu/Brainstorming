@@ -54,7 +54,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
 CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07t', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17_v1', 'k18'),
-        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20_v2', 'k20'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
+        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20e', 'k20e'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
 # Schlüsselbilder (FLUX.2 klein) im realistischen Film-Look; Anker je Figur als Referenz (serien/null/figuren/*_anker_real.jpg)
@@ -258,10 +258,11 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
         'she does not speak; her eyes stay open and search her mother\'s face beside the camera, one slow breath, one slow blink. '
         f'{STIL} No text.',
     # S1 (Regie-Skill): nur Bewegung, Aussehen hält das Schlüsselbild. Mit dem Identitäts-String im Bewegungs-Prompt malte FastWan Selma jünger (Versuch 1, 06.12.)
-    20: 'The camera does not move. In the left foreground, seen from behind and out of focus, the young woman holds the open laptop still, its screen '
-        'toward the camera, and does not turn her head. In the doorway the older woman stands still and looks at her, lips closed the whole time; she '
-        'blinks once, slowly. End with both women in the same places and the laptop unchanged. The older woman\'s face, her hijab and coat, the laptop '
-        f'and the hallway behind her do not change; the hallway stays empty. {STIL}',
+    # k20e (07.12.): von Yasmin sind nur Mantelrand und Hand am Laptop im Bild, darum nicht mehr beschrieben (sonst holt FastWan sie herein, F9)
+    20: 'The camera does not move. In the lower left foreground, out of focus, the open laptop is held still, its screen toward the camera. In the '
+        'doorway the older woman stands still and looks toward the laptop, lips closed the whole time; she blinks once, slowly. End with the woman and '
+        'the laptop in the same places. Her face, her hijab and coat, the laptop and the hallway behind her do not change; the hallway stays empty and '
+        f'no one else enters the frame. {STIL}',
     21: 'Extreme close-up of a woman\'s hand in the sleeve of a dark-green wool coat, slowly closing tighter around a small key ring until the knuckles '
         'turn pale. Behind it, out of focus, a narrow apartment hallway with a warm ceiling lamp. Slow push-in. Photorealistic cinematic film, '
         'natural skin texture. No text, no logos.',
@@ -305,7 +306,13 @@ KAMERA = {   # kamera.py: Zoom des Vordergrunds (Hintergrund 40 %), Handkamera, 
 INS = SP + '/f1rest/inserts/'   # Code-Inserts (inserts.html), unverändert aus Fassung 1
 os.environ.setdefault('ESRGAN', SP + '/models/realesrgan/realesr-general-x4v3.pth')   # Hochrechnen für realistischen Look
 
+# Ausschnitt aus einem fertigen Schlüsselbild (x, y, B, H). k20e (Regie-QC F1, 07.12.2026): in k20 hatte Selma im Clip nur 25 px Augenabstand,
+# FastWan malte ihr Gesicht bei jedem Seed runder. Hier 48 px (E18: 52 px); Laptop mit Terminal bleibt unten links, die Lampe oben im Flur.
+TEILBILD = {'k20e': ('k20', (236, 300, 400, 693))}
+
 def kbild(k):
+    if k in TEILBILD:   # bei jedem Aufruf neu geschnitten: billig, und nie veraltet
+        import cv2; q, (x, y, w, h) = TEILBILD[k]; cv2.imwrite(f'{R}/{k}.png', cv2.imread(kbild(q))[y:y + h, x:x + w])
     return f'{R}/{k}.png'
 
 def rohclip(sid):
@@ -616,25 +623,30 @@ def augen_faerben(datei, ziel=(126, 121)):
         fr.append(f)
     schreibe(fr, datei); print('augen_faerben:', len(fr), 'Bilder')
 
-E20_ECKEN = ((393.2, 1123.0), (779.9, 1182.0), (712.9, 1486.8), (316.1, 1398.8))   # rahmen_messen auf Bild 0 mit w20_v2 (06.12.2026)
+# Bild 0 der fertigen Einstellung (1080x1920): Innenkante des Laptop-Rahmens (ol, or, ur, ul) und je Kante (oben, rechts, unten, links) der
+# sichtbare Teil, als Anteile von Ecke j nach Ecke j+1. Werte für w20_v2 (06.12.2026): ul hinter Yasmins Mantel, unten nur links vom Daumen.
+E20_ECKEN = ((393.2, 1123.0), (779.9, 1182.0), (712.9, 1486.8), (316.1, 1398.8))
+E20_TEILE = ((.095, .949), (.092, .879), (.461, .726), (.735, .982))
 
-def rahmen_messen(f):
-    """Innenkante des weißen Laptop-Rahmens in E20 (1080x1920), Ecken (ol, or, ur, ul): je Kante Helligkeitsprofile quer zur Kante, stärkster
-    Sprung mit Subpixel, Gerade durch die Punkte (Huber), Ecken = Schnittpunkte. Suchbereiche rund ±60 px um die Lage mit w20_v2.
-    ul liegt hinter Yasmins Mantel (Schnitt der linken und unteren Kante); unten nur links vom Daumen, links nur über dem Mantel."""
+def rahmen_messen(f, ecken, teile, band=60):
+    """Innenkante eines hellen Laptop-Rahmens um einen dunklen Schirm, Ecken (ol, or, ur, ul) nahe `ecken`. Je Kante 25 Helligkeitsprofile
+    quer zur erwarteten Kante (±band px) im sichtbaren Teil, stärkster Sprung hell -> dunkel nach innen mit Subpixel, Gerade durch die
+    Punkte (Huber), Ecken = Schnittpunkte. Eine verdeckte Ecke ergibt sich so aus ihren beiden Kanten."""
     import cv2
     g = cv2.GaussianBlur(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY).astype(np.float32), (0, 0), 1.2)
-    def sprung(fest, von, bis, senkrecht, zeichen):   # zeichen +1: dunkel -> hell, −1: hell -> dunkel (in Suchrichtung)
-        p = g[von:bis, fest] if senkrecht else g[fest, von:bis]; d = np.diff(p) * zeichen; i = int(np.argmax(d))
-        if 0 < i < len(d) - 1: i += .5 * (d[i - 1] - d[i + 1]) / (d[i - 1] - 2 * d[i] + d[i + 1] + 1e-9)
-        return von + i + .5
-    o, r, u, l = (cv2.fitLine(np.float32(k), cv2.DIST_HUBER, 0, .01, .01).ravel() for k in (
-        [(x, sprung(x, 1095, 1215, True, -1)) for x in range(430, 761, 10)], [(sprung(y, 640, 830, False, 1), y) for y in range(1210, 1451, 10)],
-        [(x, sprung(x, 1395, 1470, True, 1)) for x in range(425, 531, 5)], [(sprung(y, 352, 440, False, -1), y) for y in range(1128, 1196, 4)]))
+    E = np.float32(ecken); s = np.arange(-band, band + 1, dtype=np.float32); L = []
+    for j, (t0, t1) in enumerate(teile):
+        a, b = E[j], E[(j + 1) % 4]; n = np.float32([a[1] - b[1], b[0] - a[0]]) / np.linalg.norm(b - a)
+        n *= np.sign(np.dot(E.mean(0) - a, n))   # nach innen
+        P = a + np.linspace(t0, t1, 25, dtype=np.float32)[:, None] * (b - a); X = P[:, None] + s[:, None] * n
+        d = -np.diff(cv2.remap(g, X[..., 0], X[..., 1], cv2.INTER_LINEAR), axis=1); i = d.argmax(1).astype(np.float32)
+        k = np.arange(len(i)); c = np.clip(i.astype(int), 1, d.shape[1] - 2); d0, d1, d2 = d[k, c - 1], d[k, c], d[k, c + 1]
+        i += np.where(c == i, .5 * (d0 - d2) / (d0 - 2 * d1 + d2 + 1e-9), 0)   # Subpixel, nicht am Rand des Profils
+        L.append(cv2.fitLine(P + (s[0] + i + .5)[:, None] * n, cv2.DIST_HUBER, 0, .01, .01).ravel())
     def schnitt(l1, l2):
         (vx1, vy1, x1, y1), (vx2, vy2, x2, y2) = l1, l2
         t = np.linalg.solve(np.array([[vx1, -vx2], [vy1, -vy2]]), np.array([x2 - x1, y2 - y1]))[0]; return x1 + t * vx1, y1 + t * vy1
-    return np.float32([schnitt(l, o), schnitt(o, r), schnitt(r, u), schnitt(u, l)])
+    return np.float32([schnitt(L[j - 1], L[j]) for j in range(4)])
 
 def terminal_einsetzen(datei, ecken0=None):
     """E20: FastWan löscht die 1–2 px hohe Terminal-Schrift aus k20, der Bildschirm wird schwarz im hellen Rahmen (06.12.2026).
@@ -650,9 +662,9 @@ def terminal_einsetzen(datei, ecken0=None):
         ok, f = c.read()
         if not ok: break
         fr.append(f)
-    E0 = np.float32(ecken0) if ecken0 is not None else rahmen_messen(fr[0])
+    E0 = np.float32(ecken0) if ecken0 is not None else rahmen_messen(fr[0], E20_ECKEN, E20_TEILE)
     assert np.abs(E0 - np.float32(E20_ECKEN)).max() < 40, f'Rahmen nicht gefunden: {np.round(E0, 1).tolist()}'
-    x0, y0 = (E0.min(0) - 40).astype(int).clip(0); x1, y1 = (E0.max(0) + 40).astype(int)
+    x0, y0 = (E0.min(0) - 40).astype(int).clip(0); x1, y1 = np.minimum((E0.max(0) + 40).astype(int), fr[0].shape[1::-1])   # Ecke darf außen liegen
     roi = lambda f, code: cv2.cvtColor(f[y0:y1, x0:x1], code)
     m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.fillConvexPoly(m, np.round(E0 - (x0, y0)).astype(np.int32), 1)
     m = cv2.dilate(m, np.ones((31, 31), np.uint8))   # Rahmen mit drin
