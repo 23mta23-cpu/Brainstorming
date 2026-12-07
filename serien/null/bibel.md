@@ -57,7 +57,10 @@ Die Entscheidung stützt sich auf Recherche vom 01.12.2026; Quellen im Chatberic
 
 **Identitäts-Strings** (Regie, 06.12.2026, nach `cinematic-director/references/continuity-bible.md`):
 - Wortgleich in jeden Schlüsselbild-Prompt der Figur kopieren. Nie umformulieren, nie für Nahaufnahmen kürzen.
-- Bild-zu-Video-Prompts (S1) tragen keinen String, nur Veränderung und einen Sperrsatz. Das Schlüsselbild hält das Aussehen (E20, 06.12.2026).
+- Bild-zu-Video-Prompts (S1): Ob der String hineingehört, hängt von der Gesichtsgröße im Clip (480 px breit) ab. Sperrsatz immer. Stand 07.12.2026, belegt an E20:
+  - Kleines Gesicht, etwa 25 px Augenabstand: kein String, nur Veränderung. Mit String wurde Selma rund 15 Jahre jünger (w20_v1).
+  - Ab etwa 48 px: String vorne, wie bei E18 (52 px). Ohne ihn alterte Selma um rund 15 Jahre, mit fallenden Lidern und weißem Rand am Kopftuch (w20e_v3). Mit ihm hält sie (w20e_v7).
+  - Nie ein Alterswort („older“) in den Bewegungs-Prompt: Es altert das Gesicht (w20e_alt_v0).
 - Aufbau: Alter, 2–3 Gesichtsmerkmale, genau eine Landmarke, Haar, Kleidung zuletzt (30–50 Wörter).
 - QC: zuerst die Landmarke prüfen. Fehlt sie oder stimmt sie nicht, ist die Figur gekippt (Fehlercode F1).
 - Selma, Yasmin, Behr: abgeleitet aus dem, was F1 zeigt (Selma aus E18/E22, nicht aus dem Anker).

@@ -54,7 +54,7 @@ SHOTS = [(1, 'insert', 'yasmin', 'y1', 1.8, .5, .3), (2, 'loft', None, None, 2.2
 # 21 Selmas Hand | 23 Selma von hinten. Gleiches Schlüsselbild für Schuss/Gegenschuss, Bewegung und Seed je Einstellung eigen.
 CLIP = {2: ('w02h', 'k02h'), 3: ('w03', 'k03b'), 4: ('w04', 'k03c'), 5: ('w05_v1', 'k04c'), 6: ('w06', 'k07'), 7: ('w07t', 'k07s'), 8: ('w08_v1m', 'k08m'),
         10: ('w10', 'k10c'), 11: ('w11', 'k11'), 12: ('w12', 'k12'), 14: ('w14', 'k14'), 15: ('w15', 'k15'), 17: ('w17_v1', 'k18'),
-        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20e', 'k20e'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
+        18: ('w18_v1', 'k17'), 19: ('w19', 'k18'), 20: ('w20e_v7', 'k20e'), 21: ('w21', 'k21'), 22: ('w22', 'k19'), 23: ('w23', 'k23'), 25: ('w25', 'k25')}
 TELEFON = {4, 5, 6, 7, 8, 11}   # Stimme durchs Telefon (300–3400 Hz): Kamera ist beim Zuhörer
 
 # Schlüsselbilder (FLUX.2 klein) im realistischen Film-Look; Anker je Figur als Referenz (serien/null/figuren/*_anker_real.jpg)
@@ -257,12 +257,13 @@ BEWEGUNG = {   # Fassung 3: Zuhörer mit geschlossenen Lippen, Sprecher nur von 
     19: f'Close-up of {klein(YAS)} in her brother\'s student room in the early morning. She listens in silence, doubtful, lips pressed together, '
         'she does not speak; her eyes stay open and search her mother\'s face beside the camera, one slow breath, one slow blink. '
         f'{STIL} No text.',
-    # S1 (Regie-Skill): nur Bewegung, Aussehen hält das Schlüsselbild. Mit dem Identitäts-String im Bewegungs-Prompt malte FastWan Selma jünger (Versuch 1, 06.12.)
-    # k20e (07.12.): von Yasmin sind nur Mantelrand und Hand am Laptop im Bild, darum nicht mehr beschrieben (sonst holt FastWan sie herein, F9)
-    20: 'The camera does not move. In the lower left foreground, out of focus, the open laptop is held still, its screen toward the camera. In the '
-        'doorway the older woman stands still and looks toward the laptop, lips closed the whole time; she blinks once, slowly. End with the woman and '
-        'the laptop in the same places. Her face, her hijab and coat, the laptop and the hallway behind her do not change; the hallway stays empty and '
-        f'no one else enters the frame. {STIL}',
+    # Identitäts-String je nach Gesichtsgröße im Clip (07.12.2026, siehe bibel.md): bei 25 px Augenabstand machte er Selma jünger (w20_v1), ohne ihn
+    # alterte sie bei 48 px um rund 15 Jahre, Lider zu, weißer Rand am Kopftuch (w20e_alt_v0 mit „the older woman“, w20e_v3 ohne Alterswort).
+    # Wie E18 (52 px, hält): String vorne, Blick zur Tochter neben der Kamera. Von Yasmin nur Mantelrand und Hand im Bild, also nicht beschrieben (F9)
+    20: f'{ID["SELMA"]}, stands in the doorway of an apartment hallway in the early morning. In the lower left foreground, out of focus, an open '
+        'laptop is held still, its screen toward the camera. She listens in silence, her lips pressed together the whole time, eyes open, her eyes on '
+        'her daughter beside the camera; she blinks once, slowly. The laptop, her hijab and coat and the hallway behind her do not change; the hallway '
+        f'stays empty and no one else enters the frame. {STIL} No text.',
     21: 'Extreme close-up of a woman\'s hand in the sleeve of a dark-green wool coat, slowly closing tighter around a small key ring until the knuckles '
         'turn pale. Behind it, out of focus, a narrow apartment hallway with a warm ceiling lamp. Slow push-in. Photorealistic cinematic film, '
         'natural skin texture. No text, no logos.',
@@ -598,20 +599,32 @@ def nasenring_weg(datei, fenster=(335, 385, 235, 290)):
     m[y0:y1, x0:x1] = cv2.dilate((lab == 1 + int(np.argmax(st[1:, cv2.CC_STAT_AREA]))).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (7, 7)))
     schreibe([cv2.inpaint(f, m, 5, cv2.INPAINT_TELEA) for f in fr], datei); print('nasenring_weg:', int(m.sum()), 'Pixel übermalt')
 
-def augen_faerben(datei, ziel=(126, 121)):
+def augen_faerben(datei, ziel=(126, 121), weich=None):
     """E20 (w20_v2, F16, 06.12.2026): FastWan malt Selmas Augen verschieden, bildlinks blau-violett, bildrechts braun. In E18 und E22 sind beide
     kühl grau-grün (dunkle Iris-Hälfte gemessen: E18 a* ≈ +1, b* ≈ −10; E22 a* ≈ −5, b* ≈ −4; Bibel: pale grey-green eyes).
     Je Bild YuNet-Augenpunkte; in a*/b* auf `ziel` ziehen (OpenCV-Lab, 128 = neutral: a* −2, b* −7), Helligkeit bleibt: die dunklen Pixel
     (Iris, Pupille) bis 0,13 Augenabstände und alles Bläulich-Violette (b* < −4) bis 0,2 Augenabstände um den Augenpunkt.
-    Verworfen: nur Bläuliches entfärben (danach beide Augen warm, also braun); nur die dunklen Pixel (heller Blaufleck blieb)."""
+    Verworfen: nur Bläuliches entfärben (danach beide Augen warm, also braun); nur die dunklen Pixel (heller Blaufleck blieb).
+    weich: der Clip vor dem Hochrechnen. Die Augen (Ellipse 0,34 x 0,2 Augenabstände, weicher Rand) kommen dann aus der reinen Lanczos-Vergrößerung:
+    Real-ESRGAN malt aus der rund 10 px großen Iris eckige weiße Formen, Dreiecke und Ringe (w20e_v7, 07.12.2026, F10). Geprüft an Bild 0 und 40:
+    animevideov3 und general-x4v3 (gemischt 0,5 und rein) zeigen sie, Lanczos nicht; der Rohclip hat sie nicht."""
     import cv2
     det = cv2.FaceDetectorYN.create(SP + '/models/yunet/face_detection_yunet_2023mar.onnx', '', (1080, 1920), .5)
-    c = cv2.VideoCapture(datei); fr = []; d = None
+    c = cv2.VideoCapture(datei); q = cv2.VideoCapture(weich) if weich else None; fr = []; d = None
     while True:
         ok, f = c.read()
         if not ok: break
         _, n = det.detect(f); d = n[np.argmax(n[:, 2] * n[:, 3])] if n is not None else d   # ohne Treffer: Augen vom Bild davor
         ed = np.hypot(*(d[6:8] - d[4:6])); r = max(4, int(.2 * ed)); yy, xx = np.mgrid[-r:r + 1, -r:r + 1]; ab = np.hypot(xx, yy)
+        if q is not None:   # gleiche Geometrie wie hochrechnen.py (abdecken, mittig zuschneiden)
+            k = q.read()[1]; s = max(f.shape[1] / k.shape[1], f.shape[0] / k.shape[0])
+            l = cv2.resize(k, (round(k.shape[1] * s), round(k.shape[0] * s)), interpolation=cv2.INTER_LANCZOS4)
+            y0, x0 = (l.shape[0] - f.shape[0]) // 2, (l.shape[1] - f.shape[1]) // 2; l = l[y0:y0 + f.shape[0], x0:x0 + f.shape[1]]
+            a = int(.36 * ed) + 1; py, px = np.mgrid[-a:a + 1, -a:a + 1].astype(np.float32); u = (d[6:8] - d[4:6]) / ed
+            for ex, ey in (d[4:6], d[6:8]):
+                x0, y0 = int(round(ex)) - a, int(round(ey)) - a; vx, vy = px + x0 + a - ex, py + y0 + a - ey   # zum genauen Augenpunkt
+                m = np.clip((1 - np.hypot((vx * u[0] + vy * u[1]) / (.34 * ed), (vy * u[0] - vx * u[1]) / (.2 * ed))) / .35, 0, 1)[..., None]
+                b = np.s_[y0:y0 + 2 * a + 1, x0:x0 + 2 * a + 1]; f[b] = (f[b] * (1 - m) + l[b] * m + .5).astype(np.uint8)
         iris, blau = np.clip(.13 * ed + .5 - ab, 0, 1), np.clip(r + .5 - ab, 0, 1)   # weiche Ränder
         for ex, ey in (d[4:6], d[6:8]):
             x0, y0 = int(round(ex)) - r, int(round(ey)) - r; w = f[y0:y0 + 2 * r + 1, x0:x0 + 2 * r + 1]
@@ -624,9 +637,11 @@ def augen_faerben(datei, ziel=(126, 121)):
     schreibe(fr, datei); print('augen_faerben:', len(fr), 'Bilder')
 
 # Bild 0 der fertigen Einstellung (1080x1920): Innenkante des Laptop-Rahmens (ol, or, ur, ul) und je Kante (oben, rechts, unten, links) der
-# sichtbare Teil, als Anteile von Ecke j nach Ecke j+1. Werte für w20_v2 (06.12.2026): ul hinter Yasmins Mantel, unten nur links vom Daumen.
-E20_ECKEN = ((393.2, 1123.0), (779.9, 1182.0), (712.9, 1486.8), (316.1, 1398.8))
-E20_TEILE = ((.095, .949), (.092, .879), (.461, .726), (.735, .982))
+# sichtbare Teil, als Anteile von Ecke j nach Ecke j+1. Werte für w20e_v7 (07.12.2026, gemessen und auf sich selbst zurückgeprüft: 0,8 px):
+# ur liegt unter dem Bildrand, ul links hinter Yasmins Mantel; unten nur zwischen Mantel und Bildrand, links nur über dem Mantel.
+# (w20_v2, 06.12.: Ecken ((393.2, 1123.0), (779.9, 1182.0), (712.9, 1486.8), (316.1, 1398.8)), Teile ((.095, .949), (.092, .879), (.461, .726), (.735, .982)))
+E20_ECKEN = ((102.7, 1348.4), (786.7, 1449.5), (641.5, 1985.0), (-15.4, 1837.8))
+E20_TEILE = ((.08, .92), (.08, .85), (.48, .72), (.82, .97))
 
 def rahmen_messen(f, ecken, teile, band=60):
     """Innenkante eines hellen Laptop-Rahmens um einen dunklen Schirm, Ecken (ol, or, ur, ul) nahe `ecken`. Je Kante 25 Helligkeitsprofile
@@ -676,12 +691,14 @@ def terminal_einsetzen(datei, ecken0=None):
                                     (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-7), m, 5)
         assert r > .9, f'ECC verliert den Laptop (Korrelation {r:.3f})'
         Q.append(cv2.perspectiveTransform(np.float32(E0 - (x0, y0))[None], np.linalg.inv(np.vstack([W, [0, 0, 1]])))[0] + (x0, y0))
-    def vorne(f):   # Schirm und sein blauer Rand haben kein Rot (R ≤ 5): alles mit Rot liegt davor (Mantel, Daumen, weißer Rahmen)
-        r, b = f[..., 2].astype(np.float32), f[..., 0].astype(np.float32)   # (Warm-Schwelle aus HSV zerfranste den dunklen Mantel, Daumen ist kaum gesättigt)
-        return cv2.GaussianBlur(np.maximum(np.clip((r - 6) / 54, 0, 1), np.clip((r - b - 20) / 30, 0, 1)), (0, 0), .7)
+    def vorne(f):   # was vor dem Schirm liegt (0..1): Mantel und Hand (warm), weißer Rahmen (alle Kanäle hell), blasser Daumen (Rot, nicht bläulich).
+        b, g, r = (f[..., k].astype(np.float32) for k in range(3))   # Schirm, blauer Rand und FastWans türkise Schriftreste (w20e_v7: R bis 100, B > R)
+        return cv2.GaussianBlur(np.maximum.reduce([np.clip((r - b - 20) / 30, 0, 1), np.clip((np.minimum(np.minimum(b, g), r) - 110) / 30, 0, 1),
+                                                    np.clip((r - 6) / 54, 0, 1) * np.clip((r - b + 10) / 20, 0, 1)]), (0, 0), .7)   # werden ersetzt
     x, y, w, h = se.TERMINAL; t = cv2.imread(INS + 'terminal_1.png')[y:y + h, x:x + w]
     schreibe([se.einsetzen(f, t, q, 1.2, 1.01, vorne(f)) for f, q in zip(fr, Q)], datei)
     print('terminal_einsetzen:', len(fr), 'Bilder, Ecken Bild 0', np.round(E0, 1).tolist(), 'Ecke ol im letzten', np.round(Q[-1][0], 1).tolist())
+    return Q   # für die Gegenprobe der Führung
 
 def zeitlupe(datei, n, von, bis):
     """Bilder von..bis (nach angleichen) per optischem Fluss (DIS, vor- und rückwärts) auf n Bilder gedehnt, statt linear zu überblenden.
@@ -775,7 +792,7 @@ def einstellungen(m=None, nur=None):
                     *[x for k, v in KAMERA[sid].items() for x in ((f'--{k}',) if v is True else (f'--{k}', str(v)))])
                 klein = kam
             run(PY, '-I', SCR + '/hochrechnen.py', klein, ziel, '--mischen', '.5')   # Real-ESRGAN x4, halb mit Lanczos gemischt (Haut sonst wachsartig)
-            if sid == 20: augen_faerben(ziel); terminal_einsetzen(ziel)   # nach dem Hochrechnen: Schrift bleibt scharf, Augen in Endgröße
+            if sid == 20: augen_faerben(ziel, weich=klein); terminal_einsetzen(ziel)   # nach dem Hochrechnen: Schrift bleibt scharf, Augen in Endgröße
             if sid in EINBLENDUNG:   # Zeiteinblendung oben links
                 tmp = ziel.replace('.mp4', '_t.mp4')
                 run('ffmpeg', '-v', 'error', '-y', '-i', ziel, '-vf', f"drawtext=fontfile={FONT}:text='{EINBLENDUNG[sid]}':fontsize=46:fontcolor=0xF2F5FF:x=72:y=250:"
